@@ -24,9 +24,9 @@ export function roundView(qs: ExamQuestion[], d: RoundState, patch: (p: Partial<
     opts: q.o.map((label, k) => {
       const on = d.pick === k, ok = d.checked && k === q.a, bad = d.checked && on && k !== q.a;
       return { label, on, mark: ok ? '✓' : bad ? '×' : String.fromCharCode(65 + k), markBg: ok ? SUCCESS.base : bad ? '#d14537' : on ? '#1a1d18' : '#fff', markFg: ok ? '#10180a' : bad || on ? '#fff' : '#1a1d18', markBd: ok ? SUCCESS.base : bad ? '#d14537' : '#1a1d18',
-        bg: ok ? '#f6f9ef' : bad ? '#fff6f5' : on ? '#fafbf8' : '#fff', bd: ok ? SUCCESS.base : bad ? '#d14537' : on ? '#1a1d18' : '#e1e5dc', pick: () => { if (!o.locked() && !d.checked) patch({ pick: k }); } };
+        bg: ok ? SUCCESS[100] : bad ? '#fff6f5' : on ? '#fafbf8' : '#fff', bd: ok ? SUCCESS.base : bad ? '#d14537' : on ? '#1a1d18' : '#e1e5dc', pick: () => { if (!o.locked() && !d.checked) patch({ pick: k }); } };
     }),
-    hasFb: d.checked, fbHead: right ? 'Correct.' : 'Not quite.', fbColor: right ? '#3f6a0a' : '#9a2b22', why: q.why,
+    hasFb: d.checked, fbHead: right ? 'Correct.' : 'Not quite.', fbColor: right ? SUCCESS.text : '#9a2b22', why: q.why,
     mainLabel: d.checked ? (d.qAt + 1 >= n ? o.finishLabel : 'Next question') : 'Check answer', mainOff: !d.checked && d.pick === null, hint: !d.checked && d.pick === null ? 'Pick one answer' : '', main,
     restart: () => patch(NEW_ROUND),
   };

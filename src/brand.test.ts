@@ -6,6 +6,7 @@ import { applyBrand, brandVars } from './brand';
 import { SUCCESS } from './styles/tokens/success';
 import { DEFAULT_BRAND } from '../supabase/functions/_shared/instances/brand.ts';
 import clearstream from '../supabase/functions/_shared/instances/clearstream.ts';
+import myprofessionalme from '../supabase/functions/_shared/instances/myprofessionalme.ts';
 
 const colours = readFileSync('src/styles/tokens/colors.css', 'utf8');
 const cssValue = (name: string) => new RegExp('--' + name + ':\\s*([^;]+);').exec(colours)?.[1].trim();
@@ -31,7 +32,28 @@ describe('brand', () => {
     applyBrand(DEFAULT_BRAND, { family: 'x', href: 'https://fonts.example/barlow.css' }, document.documentElement);
     expect(document.head.querySelector('link')?.getAttribute('href')).toBe('https://fonts.example/barlow.css');
   });
-  it('gives Clearstream the default brand until D.1', () => {
-    expect(clearstream.brand).toEqual(DEFAULT_BRAND);
+  it('gives Clearstream its own blue brand, Barlow and rounder corners', () => {
+    const root = document.documentElement;
+    applyBrand(clearstream.brand, clearstream.font, root, clearstream.radius);
+    expect(root.style.getPropertyValue('--brand-accent')).toBe('#245ca6');
+    expect(root.style.getPropertyValue('--brand-accent-hover')).toBe('#00a5c0');
+    expect(root.style.getPropertyValue('--font-sans')).toContain("'Barlow'");
+    expect(document.head.querySelector('link')?.getAttribute('href')).toBe('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap');
+    expect(root.style.getPropertyValue('--radius-md')).toBe('10px');
+    expect(root.style.getPropertyValue('--radius-lg')).toBe('15px');
+  });
+  it('leaves the corners alone when an instance has no radius', () => {
+    applyBrand(DEFAULT_BRAND, { family: 'x', href: null }, document.documentElement);
+    expect(document.documentElement.style.getPropertyValue('--radius-md')).toBe('');
+  });
+  it('keeps the done status green whatever the brand', () => {
+    expect(colours).toMatch(/--status-accepted-dot:\s*var\(--success\);/);
+    expect(clearstream.brand.accent).not.toBe(SUCCESS.base);
+  });
+  it('has a default font that equals --font-sans in typography.css', () => {
+    const typography = readFileSync('src/styles/tokens/typography.css', 'utf8');
+    const squeeze = (family?: string) => family?.replace(/\s*,\s*/g, ',').trim();
+    expect(squeeze(/--font-sans:\s*([^;]+);/.exec(typography)?.[1])).toBe(squeeze(myprofessionalme.font.family));
+    expect(myprofessionalme.font.href).toContain('IBM+Plex+Sans');
   });
 });

@@ -14,7 +14,7 @@ const bold = { fontWeight: 600 } as const;
 function Body({ b, mode, title }: { b: Block; mode: BlockMode; title: string }) {
   switch (b.block) {
     case 'text': return <>{(b.h.trim() || mode === 'edit') && <div style={{ ...bold, fontSize: 16 }}>{line(b.h, 'No heading')}</div>}<div style={{ whiteSpace: 'pre-wrap' }}>{line(b.t, 'Write the text')}</div></>;
-    case 'callout': return <div style={{ borderLeft: '3px solid #3f6a0a', paddingLeft: 10, whiteSpace: 'pre-wrap' }}>{line(b.t, 'Write the callout')}</div>;
+    case 'callout': return <div style={{ borderLeft: '3px solid var(--brand-accent-text)', paddingLeft: 10, whiteSpace: 'pre-wrap' }}>{line(b.t, 'Write the callout')}</div>;
     case 'accordion': return <>{b.panels.map(([title, body], i) => <div key={i} style={{ borderTop: i ? '1px solid #eef0ea' : 0, padding: '4px 0' }}><div style={bold}>▸ {line(title, 'Panel title')}</div><div>{line(body, 'Panel text')}</div></div>)}</>;
     case 'check': return (
       <><div style={bold}>{line(b.question.q, 'Write the question')}</div>
@@ -37,8 +37,8 @@ export default function CourseBlock({ b, mode }: { b: BlockView; mode: BlockMode
   const box = { width: '100%', boxSizing: 'border-box' as const, textAlign: 'left' as const, font: 'inherit', fontSize: 13.5, color: '#1a1d18', background: '#fff', borderRadius: 6, padding: '10px 12px' };
   if (mode === 'play') return <div style={{ ...box, border: '1px solid #e1e5dc' }}>{body}</div>;
   return (
-    <div role="button" tabIndex={0} aria-label={'Select ' + b.name.toLowerCase()} aria-pressed={b.on} onClick={b.pick} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.pick(); } }} style={{ ...box, cursor: 'pointer', border: '1px solid ' + (b.on ? '#3f6a0a' : '#e1e5dc'), boxShadow: b.on ? '0 0 0 2px #dfe9cf' : 'none' }}>
-      <div style={{ fontSize: 11, fontWeight: 600, color: '#5a6058', textTransform: 'uppercase', letterSpacing: '.04em', marginBottom: 4 }}>{b.name}{b.ai && <span style={{ marginLeft: 8, color: '#3f6a0a' }}>· AI draft · check it</span>}</div>{body}
+    <div role="button" tabIndex={0} aria-label={'Select ' + b.name.toLowerCase()} aria-pressed={b.on} onClick={b.pick} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.pick(); } }} style={{ ...box, cursor: 'pointer', border: '1px solid ' + (b.on ? 'var(--brand-accent-text)' : '#e1e5dc'), boxShadow: b.on ? '0 0 0 2px #dfe9cf' : 'none' }}>
+      <div style={{ fontSize: 11, fontWeight: 600, color: '#5a6058', textTransform: 'uppercase', letterSpacing: '.04em', marginBottom: 4 }}>{b.name}{b.ai && <span style={{ marginLeft: 8, color: 'var(--brand-accent-text)' }}>· AI draft · check it</span>}</div>{body}
     </div>
   );
 }

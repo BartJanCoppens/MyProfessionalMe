@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Cover } from '../logic/covers';
 
-const tick: CSSProperties = { width: 18, height: 18, borderRadius: '50%', background: 'var(--brand-accent)', color: '#10180a', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' };
+const tick: CSSProperties = { width: 18, height: 18, borderRadius: '50%', background: 'var(--success)', color: '#10180a', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' };
 const play: CSSProperties = { width: 38, height: 38, borderRadius: '50%', background: 'var(--brand-accent)', color: '#10180a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, paddingLeft: 2, flex: 'none' };
 const phone: CSSProperties = { width: 32, height: 56, borderRadius: 5, background: '#2b2f29', border: '1px solid rgba(255,255,255,.14)' };
 const blinkDot: CSSProperties = { width: 5, height: 5, borderRadius: '50%', background: '#fff', animation: 'pmBlink 1.2s infinite' };

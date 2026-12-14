@@ -43,7 +43,7 @@ function Slide({ sl, at }: { sl: SlidesView; at: StepAt }) {
       <div key={at.index} data-testid="slide" data-template={sl.template} style={{ animation: at.index ? arrival(sl) : undefined, border: '1px solid #e1e5dc', borderRadius: 8, background: '#fff', overflow: 'hidden' }}>
         {firm && <div aria-hidden="true" style={{ height: 6, background: 'var(--brand-accent)' }} />}
         <div style={{ padding: '14px 18px', display: 'flex', flexDirection: 'column', gap: 10, minHeight: 150 }}>
-          <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: firm ? '#4c7a10' : '#1a1d18' }}>{s.title}</h3>
+          <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: firm ? 'var(--brand-accent-deep)' : '#1a1d18' }}>{s.title}</h3>
           {s.svg && <SafeSvg svg={s.svg} label={s.title} />}
           <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 4, fontSize: 14 }}>
             {s.bullets.slice(0, shown).map((b, k) => <li key={k}>{b}</li>)}

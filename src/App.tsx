@@ -60,7 +60,7 @@ function Workspace({ auth }: { auth: Auth }) {
 
 function LoadError({ message, onRetry, onSignOut }: { message: string; onRetry: () => void; onSignOut: () => void }) {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: '#f3f5f0', fontFamily: "'IBM Plex Sans',system-ui,sans-serif", fontSize: 13, color: '#1a1d18' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: '#f3f5f0', fontFamily: 'var(--font-sans)', fontSize: 13, color: '#1a1d18' }}>
       <div style={{ maxWidth: 420, background: '#fff', border: '1px solid #e1e5dc', borderRadius: 6, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ fontWeight: 600, fontSize: 18 }}>Your learning data did not load</div>
         <div style={{ color: '#5a6058', textWrap: 'pretty' }}>{message}</div>
@@ -150,7 +150,7 @@ function Shell({ auth, subject, options, select, reload, content, reloadContent 
   useEffect(() => { if (planOf) ensurePlan(logicRef.current, planOf); }, [planOf]);
 
   return (
-    <div data-pm-motion={vm.motionAttr} style={{ display: 'flex', minHeight: '100vh', background: '#f3f5f0', color: '#1a1d18', fontFamily: "'IBM Plex Sans',system-ui,sans-serif", fontSize: 13, lineHeight: 1.45 }}>
+    <div data-pm-motion={vm.motionAttr} style={{ display: 'flex', minHeight: '100vh', background: '#f3f5f0', color: '#1a1d18', fontFamily: 'var(--font-sans)', fontSize: 13, lineHeight: 1.45 }}>
       <Sidebar vm={vm} auth={auth} teamOverdue={(team.members || []).filter((m) => memberSummary(m, state.maps, today, cfg.businessLine || INSTANCE.defaultLine).overdue > 0).length} canPick={options.length > 1} onPick={() => setPicking(true)} onBackToMe={() => select(auth.profile!.id)} />
       <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
         <header style={{ height: 60, background: '#fff', borderBottom: '1px solid #e1e5dc', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '0 32px', position: 'sticky', top: 0, zIndex: 5 }}>

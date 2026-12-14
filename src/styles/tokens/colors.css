@@ -6,7 +6,7 @@
   --brand-shell:#171a16; --brand-shell-active:rgba(134,188,37,.14); --brand-ring:0 0 0 3px rgba(134,188,37,.45);
 
   /* ---- Success (done / ok / correct): a status, so it does not follow the brand; mirrored in success.ts ---- */
-  --success:#86BC25; --success-deep:#4c7a10; --success-text:#3f6a0a; --success-200:#eef7dc; --success-300:#c9e39a; --success-400:#b7d58a;
+  --success:#86BC25; --success-deep:#4c7a10; --success-text:#3f6a0a; --success-50:#fbfdf6; --success-100:#f6f9ef; --success-200:#eef7dc; --success-300:#c9e39a; --success-400:#b7d58a;
 
   /* ---- Brand green (aliases of the brand) ---- */
   --tc-green:var(--brand-accent); --tc-green-hover:var(--brand-accent-hover); --tc-green-deep:var(--brand-accent-deep); --tc-green-text:var(--brand-accent-text);

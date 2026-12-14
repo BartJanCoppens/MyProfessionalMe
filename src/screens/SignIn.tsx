@@ -6,7 +6,7 @@ import { manageUsers, PASSWORD_HINT, PASSWORD_RULE, supabase } from '../lib/supa
 
 function Frame({ title, lead, children }: { title: string; lead: ReactNode; children: ReactNode }) {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: '#f3f5f0', fontFamily: "'IBM Plex Sans',system-ui,sans-serif", fontSize: 13, color: '#1a1d18' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: '#f3f5f0', fontFamily: 'var(--font-sans)', fontSize: 13, color: '#1a1d18' }}>
       <div style={{ width: '100%', maxWidth: 400, display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <BrandMark />

@@ -1,11 +1,10 @@
-@import url('./tokens/fonts.css');
 @import url('./tokens/colors.css');
 @import url('./tokens/typography.css');
 @import url('./tokens/spacing.css');
 @import url('./tokens/motion.css');
 
-body{margin:0;background:#f3f5f0;color:#1a1d18;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;line-height:1.45}
-a{color:#4c7a10;text-decoration:none}a:hover{text-decoration:underline}
+body{margin:0;background:#f3f5f0;color:#1a1d18;font-family:var(--font-sans);font-size:13px;line-height:1.45}
+a{color:var(--brand-accent-deep);text-decoration:none}a:hover{text-decoration:underline}
 *{box-sizing:border-box}
 @keyframes pmPop{from{transform:scale(0)}}
 @keyframes pmSpin{to{transform:rotate(360deg)}}

@@ -6,10 +6,11 @@ const varName = (key: string) => '--brand-' + key.replace(/[A-Z]|\d+/g, (m) => '
 
 export const brandVars = (brand: Brand): Record<string, string> => Object.fromEntries(Object.entries(brand).map(([key, value]) => [varName(key), value]));
 
-// Sets the instance's colours and font on the root before the first render, and links the font file when the instance has one.
-export function applyBrand(brand: Brand, font: { family: string; href: string | null }, root: HTMLElement): void {
+// Sets the instance's colours, font and (when it has them) corner radii on the root before the first render, and links the font file when the instance has one.
+export function applyBrand(brand: Brand, font: { family: string; href: string | null }, root: HTMLElement, radius?: { md: string; lg: string }): void {
   for (const [name, value] of Object.entries(brandVars(brand))) root.style.setProperty(name, value);
   root.style.setProperty('--font-sans', font.family);
+  if (radius) { root.style.setProperty('--radius-md', radius.md); root.style.setProperty('--radius-lg', radius.lg); }
   if (!font.href) return;
   const link = root.ownerDocument.createElement('link');
   link.rel = 'stylesheet';
@@ -18,7 +19,10 @@ export function applyBrand(brand: Brand, font: { family: string; href: string | 
 }
 
 // The instance's accent at an opacity, for canvas, SVG and generated colour ramps that cannot use a CSS variable.
-export function accentAlpha(alpha: number): string {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(INSTANCE.brand.accent.slice(i, i + 2), 16));
+export function accentAlpha(alpha: number): string { return hexAlpha(INSTANCE.brand.accent, alpha); }
+
+// Any #rrggbb at an opacity, for the same places.
+export function hexAlpha(hex: string, alpha: number): string {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   return `rgba(${r},${g},${b},${alpha})`;
 }

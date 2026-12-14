@@ -141,9 +141,9 @@ function Copilot({ vm }: { vm: VM }) {
           <>
             <ChatBubble role="assistant">{vm.cpReply}</ChatBubble>
             {vm.cpHasOps && (
-              <div style={{ border: '1px dashed var(--brand-accent)', borderRadius: 6, background: '#fbfdf6', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ border: '1px dashed var(--brand-accent)', borderRadius: 6, background: 'var(--brand-accent-50)', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {vm.cpOps.map((op) => (
-                  <div key={op.verb + op.text} style={{ fontSize: 12.5, display: 'flex', gap: 8 }}><span style={{ fontWeight: 600, color: '#3f6a0a', flex: 'none' }}>{op.verb}</span><span style={{ textWrap: 'pretty' }}>{op.text}</span></div>
+                  <div key={op.verb + op.text} style={{ fontSize: 12.5, display: 'flex', gap: 8 }}><span style={{ fontWeight: 600, color: 'var(--brand-accent-text)', flex: 'none' }}>{op.verb}</span><span style={{ textWrap: 'pretty' }}>{op.text}</span></div>
                 ))}
                 <div style={{ display: 'flex', gap: 8 }}>
                   <Button size="sm" onClick={vm.cpApply}>Apply all</Button>

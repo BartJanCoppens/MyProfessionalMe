@@ -1,5 +1,14 @@
 import type { Instance } from './types.ts';
-import { DEFAULT_BRAND } from './brand.ts';
+import type { Brand } from './types.ts';
+
+// From https://www.clearstream.com/ (14 Dec 2026, research.md section 1): accent, accentHover, accentDeep, accentText, accentInk, shell.
+// Derived, not from the source: accent50 to accent400 (#245ca6 mixed with white at 96, 92, 86, 56 and 40 %), accentMid (halfway between accent and accentDeep),
+// shellActive and ring (the accent at .18 and .45). The secondary purple and magenta (#564294, #ba408f) are left unused.
+const CLEARSTREAM_BRAND: Brand = {
+  accent: '#245ca6', accentHover: '#00a5c0', accentDeep: '#1d4a85', accentText: '#1d4a85', accentMid: '#215396', accentInk: '#ffffff',
+  accent50: '#f6f8fb', accent100: '#edf2f8', accent200: '#e0e8f3', accent300: '#9fb7d8', accent400: '#7c9dca',
+  shell: '#111111', shellActive: 'rgba(36,92,166,.18)', ring: '0 0 0 3px rgba(36,92,166,.45)',
+};
 
 const instance: Instance = {
   id: 'clearstream',
@@ -27,8 +36,11 @@ const instance: Instance = {
       elearn: { idea: 'Writing a clear status update for a colleague or client', title: 'Writing a clear status update' },
     },
   },
-  brand: DEFAULT_BRAND, // D.1: Clearstream colours
-  font: { family: "'IBM Plex Sans', system-ui, sans-serif", href: null }, // D.1: Barlow
+  brand: CLEARSTREAM_BRAND,
+  // Barlow is an open font (SIL OFL) that stands in for Clearstream's licensed DIN Pro; it loads from Google Fonts by URL and no font file is kept here.
+  font: { family: "'Barlow', 'Helvetica Neue', Arial, sans-serif", href: 'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap' },
+  // Clearstream's cards and images round at 15 px and its small controls at about 10 px.
+  radius: { md: '10px', lg: '15px' },
 };
 
 export default instance;

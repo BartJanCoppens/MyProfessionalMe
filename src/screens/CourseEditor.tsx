@@ -18,7 +18,7 @@ function Outline({ c }: { c: Course }) {
       {c.lessons.map((l) => (
         <div key={l.n} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
           <button type="button" aria-current={l.on ? 'true' : undefined} onClick={l.pick} style={{ flex: 1, minWidth: 0, textAlign: 'left', font: 'inherit', fontSize: 13, padding: '6px 8px', borderRadius: 5, cursor: 'pointer',
-            border: '1px solid ' + (l.on ? '#3f6a0a' : '#e1e5dc'), background: l.on ? '#f1f6ea' : '#fff', color: '#1a1d18' }}>
+            border: '1px solid ' + (l.on ? 'var(--brand-accent-text)' : '#e1e5dc'), background: l.on ? '#f1f6ea' : '#fff', color: '#1a1d18' }}>
             <div style={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{l.n}. {l.title}</div><div style={{ fontSize: 11.5, color: '#5a6058' }}>{l.meta}</div>
           </button>
           {!c.readOnly && <MoveButtons what={'lesson ' + l.n} noUp={l.noUp} noDown={l.noDown} up={l.up} down={l.down} />}

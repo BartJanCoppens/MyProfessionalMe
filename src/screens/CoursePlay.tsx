@@ -12,7 +12,7 @@ import QuestionRound from './QuestionRound';
 const bold: CSSProperties = { fontWeight: 600 };
 const col: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 8 };
 const muted: CSSProperties = { fontSize: 12.5, color: '#5a6058' };
-const Verdict = ({ v }: { v: { text: string; good: boolean } }) => <Feedback role="status" color={v.good ? '#3f6a0a' : '#9a2b22'}>{v.text}</Feedback>;
+const Verdict = ({ v }: { v: { text: string; good: boolean } }) => <Feedback role="status" color={v.good ? 'var(--success-text)' : '#9a2b22'}>{v.text}</Feedback>;
 
 function Accordion({ panels }: { panels: Extract<Play, { kind: 'accordion' }>['panels'] }) {
   const id = useId();

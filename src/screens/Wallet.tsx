@@ -62,7 +62,7 @@ export default function Wallet({ vm }: { vm: VM }) {
             <div style={{ fontSize: 12, color: '#3d423b' }}>{wc.dates}</div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginTop: 'auto' }}>
               <StatusChip status={wc.st} label={wc.stLabel} />
-              {/^https?:\/\//.test(wc.link) && <a href={wc.link} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: '#4c7a10' }}>Open certificate</a>}
+              {/^https?:\/\//.test(wc.link) && <a href={wc.link} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: 'var(--brand-accent-deep)' }}>Open certificate</a>}
               {wc.renew && <Button size="sm" variant="secondary" onClick={wc.renew.run}>{wc.renew.label}</Button>}
               {wc.remove && <LinkButton tone="muted" onClick={wc.remove.run}>{wc.remove.label}</LinkButton>}
             </div>
@@ -76,7 +76,7 @@ export default function Wallet({ vm }: { vm: VM }) {
             <button key={ww.id} type="button" onClick={ww.open} style={{ appearance: 'none', textAlign: 'left', font: 'inherit', color: 'inherit', cursor: 'pointer', background: '#fff', border: '1px solid #e1e5dc', borderRadius: 6, padding: '10px 12px', display: 'grid', gridTemplateColumns: 'minmax(0,1.4fr) minmax(120px,1fr) auto', gap: 14, alignItems: 'center' }}>
               <span style={{ minWidth: 0 }}><span style={{ display: 'block', fontWeight: 600 }}>◆ {ww.name}</span><span style={{ display: 'block', ...small }}>{ww.sub}</span></span>
               <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: ww.barW, background: 'var(--brand-accent)' }} /></span><span style={{ fontSize: 11.5, color: '#5a6058' }}>{ww.prog}</span></span>
-              <span style={{ fontSize: 12.5, fontWeight: 600, color: '#4c7a10' }}>Open →</span>
+              <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--brand-accent-deep)' }}>Open →</span>
             </button>
           ))}
         </div>

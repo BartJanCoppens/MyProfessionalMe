@@ -19,7 +19,7 @@ function Cards({ cards }: { cards: [string, string][] }) {
     <div style={box}>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#5a6058' }}><span>{at + 1} / {cards.length}</span><span>{flip ? 'Answer' : 'Question'}</span></div>
       <button type="button" onClick={() => setFlip(!flip)} aria-label="Flip the card" style={{ appearance: 'none', font: 'inherit', cursor: 'pointer', minHeight: 130, borderRadius: 8, padding: 16, textAlign: 'center', fontSize: 16, fontWeight: 500,
-        border: '1px solid ' + (flip ? '#c9e39a' : '#1a1d18'), background: flip ? '#f6f9ef' : '#fff', color: '#1a1d18', textWrap: 'pretty' }}>{flip ? card[1] : card[0]}</button>
+        border: '1px solid ' + (flip ? 'var(--brand-accent-300)' : '#1a1d18'), background: flip ? 'var(--brand-accent-100)' : '#fff', color: '#1a1d18', textWrap: 'pretty' }}>{flip ? card[1] : card[0]}</button>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
         <Button size="sm" variant="secondary" onClick={() => { setAt(last ? 0 : at + 1); setFlip(false); }}>{last ? 'Start again' : 'Next card'}</Button>
         <span style={{ fontSize: 12, color: '#5a6058' }}>Flip the card, then move on. Nothing is rated.</span>

@@ -9,6 +9,7 @@ import type { Item, Logic } from './model';
 import type { ExamContent, FlashContent, TeachContent, TeachResult } from './types';
 import { jsonObject } from './logic/json';
 import { INSTANCE } from './instance';
+import { SUCCESS } from './styles/tokens/success';
 
 const when = (d: Date, now: Date) => (d.toDateString() === now.toDateString() ? 'later today' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }));
 const viewOnly = (L: Logic, what: string) => 'Only ' + first(L.subject.name) + ' can ' + what + '.';
@@ -29,7 +30,7 @@ export function flashVals(L: Logic, it: Item, c: FlashContent) {
     ro, note: ro ? viewOnly(L, 'study this deck') : '',
     sub: c.cards.length + ' cards · ' + dueCards(c, { due }, now).length + ' due now · spaced repetition',
     active: !ro && !fin, finished: !ro && fin, pos: d.at + 1 + ' / ' + queue.length, side: d.flip ? 'Answer' : 'Question',
-    face: fin || !card ? '' : d.flip ? card[1] : card[0], bg: d.flip ? '#f6f9ef' : '#fff', bd: d.flip ? '#c9e39a' : '#1a1d18',
+    face: fin || !card ? '' : d.flip ? card[1] : card[0], bg: d.flip ? INSTANCE.brand.accent100 : '#fff', bd: d.flip ? INSTANCE.brand.accent300 : '#1a1d18',
     showRate: !ro && !fin && d.flip, showFlip: !ro && !fin && !d.flip,
     flip: () => { if (!ro) patchDraft(L, it.id, { flip: !d.flip }); },
     again: () => rate('again'), good: () => rate('good'), easy: () => rate('easy'),
@@ -48,8 +49,8 @@ export function examVals(L: Logic, it: Item, c: ExamContent) {
     sub: c.qs.length + ' questions from a bank of ' + c.bank + ' · ' + c.real + (best != null ? ' · best ' + best + ' %' : ''),
     active: !ro && !r.finished, finished: !ro && r.finished,
     frac: (score?.pct ?? 0) / 100, scoreLabel: score ? score.pct + ' %' + (best != null && best > score.pct ? ' · best ' + best + ' %' : '') : '',
-    verdict: score ? examVerdict(score.pct) : '', verdictColor: score && score.pct >= READY_PCT ? '#3f6a0a' : '#9a3d0c',
-    topics: (score?.byTopic ?? []).map((t) => ({ label: t.label, v: t.v + ' %', w: Math.max(4, t.v) + '%', c: t.v > 0 ? INSTANCE.brand.accent : '#d14537' })),
+    verdict: score ? examVerdict(score.pct) : '', verdictColor: score && score.pct >= READY_PCT ? SUCCESS.text : '#9a3d0c',
+    topics: (score?.byTopic ?? []).map((t) => ({ label: t.label, v: t.v + ' %', w: Math.max(4, t.v) + '%', c: t.v > 0 ? SUCCESS.base : '#d14537' })),
   };
 }
 
@@ -94,6 +95,6 @@ export function teachVals(L: Logic, it: Item, c: TeachContent) {
     text, setText: (e: { target: { value: string } }) => { if (!ro) patchDraft(L, it.id, { text: e.target.value.slice(0, 2000) }); }, busy: d.busy,
     sendLabel: d.busy ? 'Reading your answer' : res ? 'Try again' : 'Get feedback', count: wordCount(text) + ' of ' + MAX_WORDS + ' words', send: () => sendTeach(L, it, c, text),
     hasRes: !!res, scoreLabel: res ? 'Understanding · ' + res.score + ' of ' + c.crit.length : '', by: res ? BY[res.by] : '', feedback: res?.feedback ?? '', follow: res?.follow ?? '',
-    crit: res ? c.crit.flatMap((k, i) => (i < res.hits.length ? [{ label: k[0], mark: res.hits[i] ? '✓' : '○', bg: res.hits[i] ? '#f6f9ef' : '#fff', bd: res.hits[i] ? '#c9e39a' : '#d5dacf', fg: res.hits[i] ? '#3f6a0a' : '#5a6058' }] : [])) : [],
+    crit: res ? c.crit.flatMap((k, i) => (i < res.hits.length ? [{ label: k[0], mark: res.hits[i] ? '✓' : '○', bg: res.hits[i] ? SUCCESS[100] : '#fff', bd: res.hits[i] ? SUCCESS[300] : '#d5dacf', fg: res.hits[i] ? SUCCESS.text : '#5a6058' }] : [])) : [],
   };
 }

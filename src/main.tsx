@@ -6,7 +6,7 @@ import { INSTANCE } from './instance';
 import { applyBrand } from './brand';
 
 document.title = INSTANCE.appName;
-applyBrand(INSTANCE.brand, INSTANCE.font, document.documentElement);
+applyBrand(INSTANCE.brand, INSTANCE.font, document.documentElement, INSTANCE.radius);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

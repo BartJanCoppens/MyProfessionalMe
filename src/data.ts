@@ -3,6 +3,7 @@ import { INSTANCE } from './instance';
 import { seed } from '#instance-seed';
 import type { Learn, Mapping, CloudKey, CloudMeta, AvatarSpec, Signal, RagPreset, RagModel, Bundle, LearnMeta, Media, QuizQ } from './types';
 import { SUCCESS } from './styles/tokens/success';
+import { hexAlpha } from './brand';
 
 export const DOMAINS: [string, string, string][] = [
   ['tech','Job technical skills','Tech skills'],['acad','Academic background','Academic'],['pers','Personal growth','Personal'],
@@ -24,7 +25,7 @@ export const STATE_LABEL: Record<string, string> = { accepted:'Completed', 'in-p
 export const OB_TONE: Record<string, string> = { mandatory:'neutral', advised:'blue', chosen:'green', open:'muted' };
 export const OB_LABEL: Record<string, string> = { mandatory:'Mandatory', advised:'Advised', chosen:'Chosen by me', open:'Open' };
 export const HEAT = ['#eef0ec', SUCCESS[200], SUCCESS[300], SUCCESS[400], SUCCESS.base, SUCCESS.deep];
-export const AV_SWATCHES: [string, string, string][] = [['#1a1d18','#fff','Ink'],[INSTANCE.brand.accent,INSTANCE.brand.accentInk,'Green'],['#2f7fc1','#fff','Blue'],['#8a5a8c','#fff','Plum'],['#4c7a10','#fff','Moss']];
+export const AV_SWATCHES: [string, string, string][] = [['#1a1d18','#fff','Ink'],[INSTANCE.brand.accent,INSTANCE.brand.accentInk,'Green'],['#2f7fc1','#fff','Blue'],['#8a5a8c','#fff','Plum'],[INSTANCE.brand.accentDeep,'#fff','Moss']];
 export const AVATARS: Record<string, AvatarSpec> = {
  L38:{ persona:'Marc Verhoeven', role:'Procurement director, energy utility', initials:'MV', brief:'Polite, well prepared and relentless. Reopens scope that was agreed in the last steering committee.', skills:['Assertiveness','Clarity','Listening'], target:4, attempts:[] },
  L39:{ persona:'Noah Claes', role:'Analyst, eight months in', initials:'NC', brief:'Capable and well liked. Missed two deadlines and thinks the plan was unrealistic.', skills:['Directness','Empathy','Next steps'], target:4, attempts:[] },
@@ -65,7 +66,7 @@ export const LENSES: [string, string, string, boolean, string, string, string][]
  ['bl','Business line','#1a1d18',true,'Everyone whose contract sits in the business line, at their current stage.','Mandatory or advised.','business_line'],
  ['ind','Industry','#2f7fc1',true,'People with 300 or more charged hours in the sector over the last 12 months, from staffing data.','Mandatory or advised. Keep mandatory for sector regulation.','industry'],
  ['tec','Technology','#b5762a',true,'People who hold the skill tag, or charged hours on a project that uses the technology.','Mandatory or advised.','technology'],
- ['amb','Ambition','#4c7a10',false,'People who saved a matching ambition in My profile, matched on its text and domains.','Suggested only. Ambitions are personal and never create obligations.','ambition'],
+ ['amb','Ambition',INSTANCE.brand.accentDeep,false,'People who saved a matching ambition in My profile, matched on its text and domains.','Suggested only. Ambitions are personal and never create obligations.','ambition'],
  ['pro','Profile','#8a5a8c',false,'People who chose to share a personality profile with their counsellor. Unshared profiles are never read.','Suggested only. Personality data never makes a learning mandatory and never affects readiness.','profile']
 ];
 // audience key, name, reach (people)
@@ -85,7 +86,7 @@ export const SIGNALS: Signal[] = seed.signals.filter((g) => AUD_INFO[g.op.aud] &
 export const CLOUD_META: Record<CloudKey, CloudMeta> = {
  proj:{ label:'Projects', long:'From project evaluations', laneLabel:'Project-led path', laneSub:'advice from your evaluations', color:'#2f7fc1', text:'#1d5a8f', wash:'rgba(47,127,193,.14)', anchor:3, frac:.55, screen:'projects', goLabel:'Open projects →' },
  pers:{ label:'Personality', long:'From personality profiles', laneLabel:'Personal style path', laneSub:'from your profiles', color:'#8a5a8c', text:'#6e4370', wash:'rgba(138,90,140,.14)', anchor:2, frac:.55, screen:'profile', goLabel:'Open profiles →' },
- amb:{ label:'Ambitions', long:'Toward your ambitions', laneLabel:'Ambition path', laneSub:'your ambitions and interests', color:'#4c7a10', text:'#3f6a0a', wash:'rgba(76,122,16,.14)', anchor:4, frac:.72, screen:'profile', goLabel:'Open ambitions →' }
+ amb:{ label:'Ambitions', long:'Toward your ambitions', laneLabel:'Ambition path', laneSub:'your ambitions and interests', color:INSTANCE.brand.accentDeep, text:INSTANCE.brand.accentText, wash:hexAlpha(INSTANCE.brand.accentDeep, .14), anchor:4, frac:.72, screen:'profile', goLabel:'Open ambitions →' }
 };
 
 

@@ -310,7 +310,7 @@ export class Logic {
     const list = items.filter((it) => it.dom === d[0]), R = (k: number) => 52 + k * 43, RX = (k: number) => R(k) * 1.55;
     const hub = this.polar(540, 330, 272, 186, i, 9);
     const rings = [5, 4, 3, 2, 1].map((k) => ({ k, rx: RX(k), ry: R(k), stroke: k === tgt ? '#1a1d18' : k === cur ? INSTANCE.brand.accent : '#e1e5dc', sw: k === tgt || k === cur ? 1.5 : 1, dash: k === tgt && k !== cur ? '4 3' : 'none',
-      lyP: this.pct(330 - R(k), 660), label: 'L' + k + (k === cur ? ' · now' : k === tgt ? ' · target' : ''), lw: k === cur || k === tgt ? 600 : 500, lc: k === cur ? '#3f6a0a' : k === tgt ? '#1a1d18' : '#8b918a' }));
+      lyP: this.pct(330 - R(k), 660), label: 'L' + k + (k === cur ? ' · now' : k === tgt ? ' · target' : ''), lw: k === cur || k === tgt ? 600 : 500, lc: k === cur ? INSTANCE.brand.accentText : k === tgt ? '#1a1d18' : '#8b918a' }));
     const nodes: { id: string; x: number; y: number; lxP: string; lyP: string; tf: string; ta: 'left' | 'right' | 'center'; title: string; full: string; sub: string; ringOp: number; fill: string; stroke: string; sw: number; dash: string; op: number; delay: string; isAvatar: boolean; orbX: number; orbO: string; onClick: () => void }[] = [];
     [1, 2, 3, 4, 5].forEach((k) => {
       const lv = list.filter((it) => it.lvl === k), m = lv.length;
@@ -318,7 +318,7 @@ export class Logic {
         const a = (-66 + 312 * (j + 0.5 + (k % 2 ? 0.22 : -0.22) * (m > 1 ? 1 : 0)) / m) * Math.PI / 180, x = 540 + RX(k) * Math.cos(a), y = 330 + R(k) * Math.sin(a), off = m > 3 && j % 2 ? 40 : 17;
         const lx = 540 + (RX(k) + off) * Math.cos(a), ly = 330 + (R(k) + off) * Math.sin(a), anchor = this.anchorFor(a), isSel = !!sel && sel.type === 'node' && sel.id === it.id;
         nodes.push({ id: it.id, x, y, lxP: this.pct(lx, 1080), lyP: this.pct(ly, 660), tf: this.tfFor(anchor), ta: this.taFor(anchor), title: it.title, full: it.title + ' · ' + it.meta, sub: it.format + ' · ' + it.hoursLabel + ' · ' + it.obLabel,
-          ringOp: isSel ? 1 : 0, fill: FILL[it.state], stroke: it.ob === 'chosen' ? '#4c7a10' : it.ob === 'open' ? '#b3b8ae' : '#1a1d18', sw: it.ob === 'mandatory' ? 2.2 : it.ob === 'open' ? 1 : 1.5, dash: it.ob === 'advised' ? '3 2' : 'none',
+          ringOp: isSel ? 1 : 0, fill: FILL[it.state], stroke: it.ob === 'chosen' ? INSTANCE.brand.accentDeep : it.ob === 'open' ? '#b3b8ae' : '#1a1d18', sw: it.ob === 'mandatory' ? 2.2 : it.ob === 'open' ? 1 : 1.5, dash: it.ob === 'advised' ? '3 2' : 'none',
           op: !sel || sel.type !== 'node' || isSel ? 1 : 0.35, delay: (120 + nodes.length * 45) + 'ms', isAvatar: it.isAvatar, orbX: x + 15, orbO: x + 'px ' + y + 'px', onClick: () => this.setState({ sel: isSel ? null : { type: 'node', id: it.id, dom: d[0] } }) });
       });
     });
@@ -350,18 +350,18 @@ export class Logic {
       const list = items.filter((it) => it.dom === d[0]);
       const hubRel = !sel || (sel.type === 'hub' && sel.id === d[0]) || (sel.type === 'node' && sel.dom === d[0]) || !!(cs && cs.w[d[0]]);
       const hubSel = !!sel && sel.type === 'hub' && sel.id === d[0];
-      edges.push({ x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: sel && hubRel ? '#4c7a10' : '#b3b8ae', w: sel && hubRel ? 2 : 1.3, op: hubRel ? 1 : 0.15 });
+      edges.push({ x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: sel && hubRel ? INSTANCE.brand.accentDeep : '#b3b8ae', w: sel && hubRel ? 2 : 1.3, op: hubRel ? 1 : 0.15 });
       const n = list.length;
       list.forEach((it, j) => {
         const ang = p.a + (j - (n - 1) / 2) * 0.46; const rad = n > 3 ? 56 + (j % 2) * 24 : 62;
         const x = p.x + rad * Math.cos(ang), y = p.y + rad * Math.sin(ang);
         const isSel = !!sel && sel.type === 'node' && sel.id === it.id;
         const rel = !sel || hubSel || isSel || !!(cs && cs.ids.includes(it.id));
-        edges.push({ x1: p.x, y1: p.y, x2: x, y2: y, stroke: isSel ? '#4c7a10' : '#c8cdc3', w: isSel ? 2 : 1, op: rel ? 1 : 0.15 });
+        edges.push({ x1: p.x, y1: p.y, x2: x, y2: y, stroke: isSel ? INSTANCE.brand.accentDeep : '#c8cdc3', w: isSel ? 2 : 1, op: rel ? 1 : 0.15 });
         const r = 4.5 + it.lvl * 1.4;
         nodes.push({
           delay: (i * 70 + 180 + j * 30) + 'ms', isAvatar: it.isAvatar, orbX: x + r + 4.5, orbO: x + 'px ' + y + 'px', orbD: (-(i + j) * 0.7) + 's', id: it.id, x, y, r, ring: r + 3, ringOp: isSel ? 1 : 0, fill: FILL[it.state],
-          stroke: it.ob === 'mandatory' ? '#1a1d18' : it.ob === 'advised' ? '#1a1d18' : it.ob === 'chosen' ? '#4c7a10' : '#b3b8ae',
+          stroke: it.ob === 'mandatory' ? '#1a1d18' : it.ob === 'advised' ? '#1a1d18' : it.ob === 'chosen' ? INSTANCE.brand.accentDeep : '#b3b8ae',
           sw: it.ob === 'mandatory' ? 2 : it.ob === 'advised' ? 1.3 : 1, dash: it.ob === 'advised' ? '3 2' : 'none',
           op: rel ? 1 : 0.3, title: it.title + ' · ' + it.meta, onClick: () => this.setState({ sel: { type: 'node', id: it.id, dom: d[0] } }),
         });
@@ -480,7 +480,7 @@ export class Logic {
       levelSub: LEVELS[d0.lvl - 1] + ' · L' + d0.lvl + ' in ' + d0.domLabel + '. You are at L' + myLvl + '; ' + this.nextStage() + ' expects L' + TARGET[d0.di] + '.',
       ladder: LEVELS.map((lab, i) => {
         const n = i + 1; const isThis = n === d0.lvl, mine = n <= myLvl, tgt = n === TARGET[d0.di];
-        return { n, label: lab, note: isThis ? 'This learning' : tgt ? this.nextStage() : mine ? 'Reached' : '', bg: isThis ? '#1a1d18' : mine ? '#eef7dc' : '#fff', fg: isThis ? '#fff' : mine ? '#3f6a0a' : '#8b918a', bd: isThis ? '#1a1d18' : tgt ? '#1a1d18' : mine ? '#c9e39a' : '#e1e5dc' };
+        return { n, label: lab, note: isThis ? 'This learning' : tgt ? this.nextStage() : mine ? 'Reached' : '', bg: isThis ? '#1a1d18' : mine ? INSTANCE.brand.accent200 : '#fff', fg: isThis ? '#fff' : mine ? INSTANCE.brand.accentText : '#8b918a', bd: isThis ? '#1a1d18' : tgt ? '#1a1d18' : mine ? INSTANCE.brand.accent300 : '#e1e5dc' };
       }),
       // Ratings and notes come from colleagues once they are stored; none are seeded.
       rating: 'Ratings and notes are not available yet', notes: [] as { initials: string; who: string; text: string }[],
@@ -873,7 +873,7 @@ export class Logic {
       const list = map.filter((m) => m[1] === st); const mand = list.filter((m) => m[2] === 'mandatory').length; const hrs = list.reduce((a, m) => a + byId[m[0]].hours, 0); const over = s.overStage === st;
       return {
         name: st, summary: list.length + ' learnings' + (canMand ? ' · ' + mand + ' mandatory' : '') + ' · ' + Math.round(hrs) + ' h · ' + peopleText(this.reachAt(audKey, st)),
-        bg: over ? '#fbfdf6' : '#fff', bd: over ? INSTANCE.brand.accent : '#e1e5dc', bdStyle: over ? 'dashed' : 'solid', ring: s.mapStage === st ? INSTANCE.brand.ring : 'none',
+        bg: over ? INSTANCE.brand.accent50 : '#fff', bd: over ? INSTANCE.brand.accent : '#e1e5dc', bdStyle: over ? 'dashed' : 'solid', ring: s.mapStage === st ? INSTANCE.brand.ring : 'none',
         items: list.map((m) => {
           const it = byId[m[0]]; const isSel = s.mapSel === m[0]; const dim = !!s.mapSel && !isSel && !!byId[s.mapSel] && byId[s.mapSel].dom !== it.dom; const also = otherAuds(m[0]).length; const isMand = canMand && m[2] === 'mandatory';
           return {

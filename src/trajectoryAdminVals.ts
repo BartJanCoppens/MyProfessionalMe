@@ -88,7 +88,7 @@ export function trajectoryAdminVals(L: Logic) {
   const list = visible.map((x) => {
     const tot = totals(x, byId), on = !!t && x.id === t.id;
     return {
-      id: x.id, name: x.name, on, pick: () => L.setState((st) => ({ trjSel: x.id, trjStep: null, trjPanel: { ...st.trjPanel, focus: null, editing: null, confirm: false, applying: false } })), bg: on ? '#f6f9ef' : '#fff', bar: on ? `inset 3px 0 0 ${INSTANCE.brand.accent}` : 'none',
+      id: x.id, name: x.name, on, pick: () => L.setState((st) => ({ trjSel: x.id, trjStep: null, trjPanel: { ...st.trjPanel, focus: null, editing: null, confirm: false, applying: false } })), bg: on ? INSTANCE.brand.accent100 : '#fff', bar: on ? `inset 3px 0 0 ${INSTANCE.brand.accent}` : 'none',
       meta: [x.issuer, x.steps.length + ' steps', fmtHours(tot.tot) + (tot.cpd ? ' · ' + tot.cpd + ' CPD units' : ''), x.months + ' months'].filter(Boolean).join(' · '),
       st: x.status === 'live' ? 'accepted' : x.status === 'retired' ? 'na' : 'not-started', stLabel: statusLabel(x.status), enrolLabel: enrolLabel(x.enrol),
       auds: x.maps.length ? x.maps.map((m) => ({ color: lensOf(m[0])?.[2] ?? '#d5dacf', label: (AUD_INFO[m[0]]?.name ?? m[0]) + ' · ' + m[1] + ' · ' + (m[2] === 'mandatory' ? 'mandatory' : 'suggested') })) : [{ color: '#d5dacf', label: 'Not mapped yet' }],

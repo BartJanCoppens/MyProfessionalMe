@@ -99,7 +99,7 @@ function Constellation({ vm }: { vm: VM }) {
           {vm.cHubs.map((h) => (
             <div key={h.id}>
               <div style={{ position: 'absolute', left: h.xP, top: h.yP, transform: 'translate(-50%,-50%)', fontSize: '.85em', fontWeight: 600, color: '#1a1d18', opacity: h.op, transition: 'opacity .15s' }}>{h.cur}</div>
-              <Hover as="button" type="button" onClick={h.zoom} title={h.zoomTitle} hoverStyle={{ borderColor: 'var(--brand-accent)', background: '#fbfdf6' }}
+              <Hover as="button" type="button" onClick={h.zoom} title={h.zoomTitle} hoverStyle={{ borderColor: 'var(--brand-accent)', background: 'var(--brand-accent-50)' }}
                 style={{ position: 'absolute', left: 'calc(' + h.xP + ' + 1.05em)', top: 'calc(' + h.yP + ' - 1.05em)', transform: 'translate(-50%,-50%)', width: '1.5em', height: '1.5em', borderRadius: '50%', border: '1px solid #d5dacf', background: '#fff', color: '#1a1d18',
                   fontFamily: 'inherit', fontSize: '1em', fontWeight: 600, lineHeight: 1, padding: 0, cursor: 'zoom-in', pointerEvents: 'auto', opacity: h.op, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>+</Hover>
               <div onClick={h.zoom} style={{ position: 'absolute', left: h.lxP, top: h.lyP, transform: h.tf, textAlign: h.ta, maxWidth: '11em', opacity: h.op, transition: 'opacity .15s', lineHeight: 1.2, pointerEvents: 'auto', cursor: 'zoom-in' }}>
@@ -174,7 +174,7 @@ function Road({ vm }: { vm: VM }) {
     <div style={card}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '12px 18px', borderBottom: '1px solid #eef0ea', background: '#fafbf8' }}>
         <div><div style={{ fontSize: 11.5, fontWeight: 600 }}>Behind you</div><div style={{ fontSize: 12, color: '#5a6058' }}>{vm.roadBehind}</div></div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 600, color: '#3f6a0a' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 600, color: 'var(--brand-accent-text)' }}>
           <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--brand-accent)', animation: 'pmDot 2.4s ease-in-out infinite' }} />Today · 28 Oct 2026
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

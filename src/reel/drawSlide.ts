@@ -26,7 +26,7 @@ export function drawSlideFrame(ctx: CanvasRenderingContext2D, plan: SlidePlan, t
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
   if (plan.firm) { ctx.fillStyle = INSTANCE.brand.accent; ctx.fillRect(0, 0, w, 16); }
   if (!s) return;
-  text(ctx, s.title, PAD, 56, 48, 600, plan.firm ? '#4c7a10' : '#1a1d18');
+  text(ctx, s.title, PAD, 56, 48, 600, plan.firm ? INSTANCE.brand.accentDeep : '#1a1d18');
   const img = s.drawing ? images[s.index] : null, shown = s.cues.length ? 1 + s.cues.filter((c) => c <= t - s.start).length : s.bullets.length;
   if (ready(img)) ctx.drawImage(img, w - PAD - DRAWING_W, 150, DRAWING_W, DRAWING_W * (img.naturalHeight / img.naturalWidth));
   const width = ready(img) ? w - PAD * 2 - DRAWING_W - 40 : w - PAD * 2;

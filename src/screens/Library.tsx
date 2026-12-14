@@ -40,7 +40,7 @@ export function LibraryScreen({ vm }: { vm: VM }) {
                 style={{ flex: 'none', width: 128, aspectRatio: '9/16', borderRadius: 6, background: '#171a16', color: '#fff', padding: 10, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer', transition: 'box-shadow .15s' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: 10.5, fontWeight: 600, padding: '1px 7px', borderRadius: 999, background: 'rgba(255,255,255,.1)' }}>{rl.len}</span>
-                  {rl.done && <span style={{ width: 16, height: 16, borderRadius: '50%', background: 'var(--brand-accent)', color: '#10180a', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>}
+                  {rl.done && <span style={{ width: 16, height: 16, borderRadius: '50%', background: 'var(--success)', color: '#10180a', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>}
                 </div>
                 <div style={{ alignSelf: 'center', width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(255,255,255,.25)', background: 'rgba(255,255,255,.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, paddingLeft: 2 }}>▶</div>
                 <div style={{ minWidth: 0 }}><div style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.25, textWrap: 'pretty' }}>{rl.title}</div><div style={{ fontSize: 10.5, color: '#a9b0a5', marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{rl.by}</div></div>
@@ -75,7 +75,7 @@ export function LibraryScreen({ vm }: { vm: VM }) {
               </div>
             )}
             {it.isMedia && <div style={{ fontSize: 12, color: '#3d423b' }}>{it.mediaLine}</div>}
-            {it.isPeer && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: '#3f6a0a', fontWeight: 500 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--brand-accent)', flex: 'none' }} />{it.peerLine}</div>}
+            {it.isPeer && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: 'var(--brand-accent-text)', fontWeight: 500 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--brand-accent)', flex: 'none' }} />{it.peerLine}</div>}
             <div style={{ flex: 1 }} />
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
               <StatusChip status={it.state} label={it.stateLabel} icon={it.stateIcon} />

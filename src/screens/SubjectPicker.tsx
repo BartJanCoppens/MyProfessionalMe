@@ -14,8 +14,8 @@ export default function SubjectPicker({ options, current, onSelect, onClose }: {
         {shown.map((o) => {
           const on = o.id === current;
           return (
-            <Hover key={o.id} as="button" type="button" onClick={() => { onSelect(o.id); onClose(); }} hoverStyle={{ background: on ? '#eef7dc' : '#fafbf8' }}
-              style={{ textAlign: 'left', padding: '10px 14px', border: 0, borderBottom: '1px solid #eef0ea', background: on ? '#eef7dc' : '#fff', color: '#1a1d18',
+            <Hover key={o.id} as="button" type="button" onClick={() => { onSelect(o.id); onClose(); }} hoverStyle={{ background: on ? 'var(--brand-accent-200)' : '#fafbf8' }}
+              style={{ textAlign: 'left', padding: '10px 14px', border: 0, borderBottom: '1px solid #eef0ea', background: on ? 'var(--brand-accent-200)' : '#fff', color: '#1a1d18',
                 fontFamily: 'inherit', fontSize: 13, fontWeight: on ? 600 : 500, cursor: 'pointer' }}>
               {o.label}
             </Hover>

@@ -37,4 +37,6 @@ export type Instance = {
   copy: InstanceCopy;
   brand: Brand;
   font: { family: string; href: string | null };
+  // Corner radii for the --radius-md and --radius-lg tokens; left out, the token files' values stay.
+  radius?: { md: string; lg: string };
 };

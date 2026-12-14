@@ -47,7 +47,7 @@ function MotionOutput({ m, readOnly }: { m: NonNullable<ST['motion']>; readOnly:
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {m.note && <div style={{ fontSize: 12.5, color: '#5a6058' }}>{m.note}</div>}
-      {m.made && <div style={{ fontSize: 12, fontWeight: 600, color: '#3f6a0a' }}>{m.made}</div>}
+      {m.made && <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--success-text)' }}>{m.made}</div>}
       {m.scripted && !readOnly && <div><Button size="sm" variant="secondary" onClick={m.scripted.run}>{m.scripted.label}</Button></div>}
       {m.alt && (readOnly ? <div style={{ fontSize: 13 }}>{m.alt.value}</div> : (
         <>
@@ -76,7 +76,7 @@ function GameOutput({ g, readOnly }: { g: NonNullable<ST['game']>; readOnly: boo
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {g.note && <div style={{ fontSize: 12.5, color: '#5a6058' }}>{g.note}</div>}
-      {g.made && <div style={{ fontSize: 12, fontWeight: 600, color: '#3f6a0a' }}>{g.made}</div>}
+      {g.made && <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--success-text)' }}>{g.made}</div>}
       {g.review && <div style={{ fontSize: 12.5, color: '#5a6058' }}>{g.review}</div>}
       {g.made && !readOnly && <div><LinkButton tone="muted" onClick={g.restart}>Build it again</LinkButton></div>}
     </div>

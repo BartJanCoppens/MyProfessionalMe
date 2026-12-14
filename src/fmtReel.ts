@@ -32,9 +32,9 @@ export function reelView(c: ReelContent, o: ReelOpts) {
     ai: !!o.ai,
     opts: opts.map((_, i) => {
       const k = (i + shift) % opts.length, picked = o.answer === k, ok = k === a;
-      return { label: opts[k], bd: picked ? (ok ? SUCCESS.base : '#9a2b22') : '#d5dacf', bg: picked ? (ok ? '#fbfdf6' : '#fff6f5') : '#fff', pick: () => o.pick(k) };
+      return { label: opts[k], bd: picked ? (ok ? SUCCESS.base : '#9a2b22') : '#d5dacf', bg: picked ? (ok ? SUCCESS[50] : '#fff6f5') : '#fff', pick: () => o.pick(k) };
     }),
-    hasFb: o.answer != null, fb: right ? 'Right. The reel is complete.' : 'Not quite. Watch the reel again and try once more.', fbColor: right ? '#3f6a0a' : '#9a2b22',
+    hasFb: o.answer != null, fb: right ? 'Right. The reel is complete.' : 'Not quite. Watch the reel again and try once more.', fbColor: right ? SUCCESS.text : '#9a2b22',
     ...playedGuard(o),
   };
 }

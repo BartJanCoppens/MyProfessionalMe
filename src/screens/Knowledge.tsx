@@ -164,7 +164,7 @@ function Overview({ kb }: { kb: KB }) {
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {s.sugg.map((sg) => (
                 <Hover key={sg.label} as="button" type="button" onClick={sg.add} hoverStyle={{ background: '#f1f8e4' }}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px', borderRadius: 999, border: '1px dashed var(--brand-accent)', background: '#fbfdf6', color: '#3f6a0a', fontFamily: 'inherit', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px', borderRadius: 999, border: '1px dashed var(--brand-accent)', background: 'var(--brand-accent-50)', color: 'var(--brand-accent-text)', fontFamily: 'inherit', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                   + {sg.label}<span style={{ fontWeight: 400, color: '#5a6058' }}>{sg.conf}</span>
                 </Hover>
               ))}
@@ -294,7 +294,7 @@ function Files({ kb }: { kb: KB }) {
         </div>
         <div style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
           <div style={{ padding: '8px 14px', borderBottom: '1px solid #eef0ea', display: 'flex', justifyContent: 'space-between', gap: 10, fontFamily: mono, fontSize: 12, color: '#5a6058' }}><span>{fv.path}</span><span>type: {fv.type}</span></div>
-          <pre style={{ margin: 0, padding: '12px 14px', background: '#f3f5f0', borderBottom: '1px solid #eef0ea', fontFamily: mono, fontSize: 12, lineHeight: 1.55, color: '#3f6a0a', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{fv.front}</pre>
+          <pre style={{ margin: 0, padding: '12px 14px', background: '#f3f5f0', borderBottom: '1px solid #eef0ea', fontFamily: mono, fontSize: 12, lineHeight: 1.55, color: 'var(--brand-accent-text)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{fv.front}</pre>
           <pre style={{ margin: 0, padding: '12px 14px', fontFamily: mono, fontSize: 12, lineHeight: 1.55, color: '#1a1d18', whiteSpace: 'pre-wrap', wordBreak: 'break-word', flex: 1 }}>{fv.body}</pre>
         </div>
       </div>

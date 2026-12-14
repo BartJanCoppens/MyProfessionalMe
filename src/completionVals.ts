@@ -109,14 +109,14 @@ function quizVals(L: Logic, it: Item) {
         opts: q.opts.map((o, oi) => {
           const picked = p === oi, shown = st.checked && picked;
           return { label: o, picked, pick: () => pick(qi, oi),
-            bd: shown ? (oi === q.a ? SUCCESS.base : '#9a2b22') : picked ? '#1a1d18' : '#d5dacf', bg: shown ? (oi === q.a ? '#fbfdf6' : '#fff6f5') : picked ? '#f4f6f1' : '#fff' };
+            bd: shown ? (oi === q.a ? SUCCESS.base : '#9a2b22') : picked ? '#1a1d18' : '#d5dacf', bg: shown ? (oi === q.a ? SUCCESS[50] : '#fff6f5') : picked ? '#f4f6f1' : '#fff' };
         }),
       };
     }),
     canCheck: !ro && all && !st.checked, check, retry,
     hasResult: st.checked,
     result: right === Q.length ? 'All three right. The practice is complete.' : right + ' of ' + Q.length + ' right. Look at ' + (Q.length - right === 1 ? 'the marked question' : 'the marked questions') + ' against the brief, then try again.',
-    resultColor: right === Q.length ? '#3f6a0a' : '#9a2b22',
+    resultColor: right === Q.length ? SUCCESS.text : '#9a2b22',
   };
 }
 

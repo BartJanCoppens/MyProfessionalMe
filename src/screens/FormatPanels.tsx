@@ -41,7 +41,7 @@ function FlashPanel({ fl }: { fl: NonNullable<Det['fl']> }) {
           </>
         )}
         {fl.finished && (
-          <div style={{ border: '1px solid #c9e39a', background: '#f6f9ef', borderRadius: 6, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ border: '1px solid var(--brand-accent-300)', background: 'var(--brand-accent-100)', borderRadius: 6, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ fontWeight: 600 }}>Done for today</div>
             <div style={{ fontSize: 12.5, color: '#3d423b' }}>{fl.summary}</div>
             <div><LinkButton onClick={fl.restart}>Study the deck again</LinkButton></div>

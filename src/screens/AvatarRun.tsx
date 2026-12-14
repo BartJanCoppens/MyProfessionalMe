@@ -19,7 +19,7 @@ export default function AvatarRun({ av, run }: { av: AvatarVals; run: Run }) {
       {open && <AvatarStage av={av} runId={run.runId!} heard={run.heard} />}
       <ol role="log" aria-live="polite" aria-label="The conversation" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13.5 }}>
         {run.lines.map((l, k) => (
-          <li key={k} style={{ alignSelf: l.who === 'learner' ? 'flex-end' : 'flex-start', maxWidth: '85%', background: l.who === 'learner' ? '#eef0ec' : '#f6f9ef', borderRadius: 8, padding: '7px 11px' }}>
+          <li key={k} style={{ alignSelf: l.who === 'learner' ? 'flex-end' : 'flex-start', maxWidth: '85%', background: l.who === 'learner' ? '#eef0ec' : 'var(--brand-accent-100)', borderRadius: 8, padding: '7px 11px' }}>
             {l.held ? <i style={small}>{HELD_MARKER}</i> : l.text}
           </li>
         ))}

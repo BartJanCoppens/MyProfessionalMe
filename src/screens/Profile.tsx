@@ -124,7 +124,7 @@ export default function ProfileScreen({ vm, fileRef, chatRef }: Props) {
             {vm.chat.map((m, i) => <ChatBubble key={i} role={m.role}>{m.text}</ChatBubble>)}
             {vm.chatBusy && <ChatBubble role="assistant"><span style={{ color: '#8b918a' }}>Writing a reply</span></ChatBubble>}
             {vm.hasProposal && (
-              <div style={{ border: '1px dashed var(--brand-accent)', borderRadius: 6, background: '#fbfdf6', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ border: '1px dashed var(--brand-accent)', borderRadius: 6, background: 'var(--brand-accent-50)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ fontSize: 12, fontWeight: 600 }}>Save to your profile?</div>
                 {vm.proposalItems.map((pi) => (
                   <div key={pi.kind + pi.text} style={{ display: 'flex', gap: 8, alignItems: 'baseline', fontSize: 12.5 }}>

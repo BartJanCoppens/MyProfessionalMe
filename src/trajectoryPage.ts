@@ -12,6 +12,7 @@ import { READY_PCT } from './logic/formats';
 import { act, credentialEarned, enrolmentOf, keysOf } from './trajectoryCtx';
 import type { Ctx } from './trajectoryCtx';
 import { SUCCESS } from './styles/tokens/success';
+import { INSTANCE } from './instance';
 
 // The design's yearly hours budget: the app has no per-stage or per-line goal.
 const YEARLY_HOURS = 80;
@@ -74,7 +75,7 @@ function stepVm(c: Ctx, t: Trajectory, i: number, p: StepProgress, enrolled: boo
     title: stepTitle(st, (id) => c.byId[id]?.title ?? 'A learning that is no longer in the library'),
     meta: [it ? it.format + ' · ' + it.source : null, h ? fmtHours(h) + (st.k === 'elect' ? ' at least' : '') : null, 'target ' + monthLabel(start + (st.win || 1)), st.k === 'exam' ? examHint(c, t) || null : null, optional].filter(Boolean).join(' · '),
     cBg: done ? SUCCESS.base : isNext ? '#1a1d18' : '#fff', cFg: done ? '#10180a' : isNext ? '#fff' : '#1a1d18', cBd: required ? '1.5px solid #1a1d18' : '1.5px dashed #8b918a',
-    lineBg: done ? SUCCESS.base : '#e1e5dc', bg: isNext ? '#fbfdf6' : '#fff', op: p.locked ? 0.7 : 1,
+    lineBg: done ? SUCCESS.base : '#e1e5dc', bg: isNext ? INSTANCE.brand.accent50 : '#fff', op: p.locked ? 0.7 : 1,
     lockText: p.locked ? lockText(t, st) : '',
     opts: st.k === 'elect' ? (st.opts || []).filter((id) => c.byId[id]).map((id) => ({ title: c.byId[id].title, sub: c.byId[id].format + ' · ' + c.byId[id].hoursLabel + ' · ' + c.byId[id].stateLabel, open: () => c.L.openDetail(id, 'trajectory') })) : [],
     act: stepAct(c, t, st, p, enrolled, isNext),

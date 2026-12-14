@@ -28,10 +28,10 @@ export const drawingOf = (items: readonly unknown[]): MotionDrawing | null => (i
 // Horizon's slide colours (--s-*) mapped to this app's tokens, for a light card: the prompt and the scripted flow use them.
 export const COLOURS: [role: string, token: string][] = [
   ['accent: the one thing that matters most', `var(--tc-green, ${INSTANCE.brand.accent})`],
-  ['light accent: highlights and accent fills', 'var(--tc-green-300, #c9e39a)'],
-  ['secondary accent: supporting marks', 'var(--tc-green-deep, #4c7a10)'],
-  ['tinted fill', 'var(--tc-green-200, #eef7dc)'],
-  ['faint tinted fill', 'var(--tc-green-100, #f6f9ef)'],
+  ['light accent: highlights and accent fills', `var(--tc-green-300, ${INSTANCE.brand.accent300})`],
+  ['secondary accent: supporting marks', `var(--tc-green-deep, ${INSTANCE.brand.accentDeep})`],
+  ['tinted fill', `var(--tc-green-200, ${INSTANCE.brand.accent200})`],
+  ['faint tinted fill', `var(--tc-green-100, ${INSTANCE.brand.accent100})`],
   ['primary text', 'var(--tc-ink, #1a1d18)'],
   ['secondary labels', 'var(--tc-ink-3, #5a6058)'],
   ['rules and outlines', 'var(--tc-line-strong, #b9bfb5)'],

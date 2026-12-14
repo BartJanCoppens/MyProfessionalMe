@@ -4,8 +4,9 @@
 import { AI_MADE } from '../logic/provenance';
 import { reelFrameAt } from '../logic/reelFrame';
 import type { CutPlan } from '../logic/reelFrame';
+import { INSTANCE } from '../instance';
 
-export const FONT = "'IBM Plex Sans', system-ui, sans-serif";
+export const FONT = INSTANCE.font.family;
 
 // Words wrapped to lines of at most `width` pixels, as the context measures them.
 export function lines(ctx: CanvasRenderingContext2D, text: string, width: number): string[] {

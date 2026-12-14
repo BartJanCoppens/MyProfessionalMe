@@ -99,7 +99,7 @@ export function CertDock({ vm }: { vm: VM }) {
             <span style={{ fontSize: 11.5, color: '#5a6058' }}>{ck.prog}</span>
           </span>
           <span style={{ fontSize: 12.5, color: '#3d423b', textWrap: 'pretty' }}>{ck.next}</span>
-          <span style={{ fontSize: 12.5, fontWeight: 600, color: '#4c7a10' }}>Open →</span>
+          <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--brand-accent-deep)' }}>Open →</span>
         </Hover>
       ))}
     </div>
