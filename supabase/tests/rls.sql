@@ -2,12 +2,6 @@
 begin;
 create temp table results (n serial, check_name text, expected text, actual text) on commit drop;
 grant all on results to authenticated, anon; grant usage, select on sequence results_n_seq to authenticated, anon;
--- Fixture lines and stages (Clearstream plan): the cases name the current instance's lines and stages. On an instance
--- with other values they are added here, inside this rolled-back transaction, at positions from 100; where they exist
--- already (the current instance), nothing changes.
-insert into public.business_lines (name, position) values ('Consulting', 100), ('Audit', 101), ('Tax & Legal', 102) on conflict do nothing;
-insert into public.career_stages (name, position) values ('Analyst', 100), ('Consultant', 101), ('Senior consultant', 102), ('Manager', 103),
-  ('Senior manager', 104), ('Director', 105), ('Partner', 106) on conflict do nothing;
 -- The live System Admin (looked up, not hard-coded) for the checks that need one.
 select set_config('test.sa', (select user_id::text from public.user_roles where role = 'system_admin' order by created_at limit 1), true);
 insert into auth.users (id, email) values
