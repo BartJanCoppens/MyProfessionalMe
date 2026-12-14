@@ -3,6 +3,7 @@
 // The writes live in createSave.ts, the bundles and "Draft with AI" in createGrounding.ts.
 import type { ChangeEvent } from 'react';
 import { LEARN_BY, LEVELS, REVIEW_STAGES, REVIEW_WHO, RUBRIC, STAGES } from './data';
+import { INSTANCE } from './instance';
 import type { Logic } from './model';
 import type { AppState } from './types';
 import { itemsPanel, viewItems } from './createItems';
@@ -120,7 +121,7 @@ function createScreen(L: Logic) {
     loading: !s.create && !s.createError, error: s.createError, retry: () => L.reloadCreate(), busy: s.createBusy,
     readOnly: L.subject.readOnly, readOnlyNote: 'Create & share shows your own work, not ' + L.subject.name + '’s. Go back to yourself to create, submit or review.',
     lead: 'Make something for your colleagues: ' + MAKEABLE_FORMATS.slice(0, -1).join(', ') + ' or ' + MAKEABLE_FORMATS[MAKEABLE_FORMATS.length - 1] + '. Review requirements depend on the line, format, domain and audience: by default two peer reviews, an expert check and a quality and risk check before it reaches the library.',
-    canCreate, noGrantText: 'You have no creation rights yet. Ask an admin for creation rights: a Domain Admin or General Admin gives you rules such as “Consulting or Tax & Legal · Podcast”.',
+    canCreate, noGrantText: 'You have no creation rights yet. Ask an admin for creation rights: a Domain Admin or General Admin gives you rules such as “' + [...new Set([INSTANCE.lines[0], INSTANCE.lines[INSTANCE.lines.length - 1]])].join(' or ') + ' · Podcast”.',
     myRules: d.rules.map((r) => ruleSentence(r)),
     goNew: () => (d.rules.length ? setState({ createTab: 'new', editing: null, nw: fresh(), nwKb: [], nwKbQ: '', studio: HUB }) : L.say('Ask an admin for creation rights first')),
     // The full flow, as the design shows it. Peers come from the author's business line (the design said "same domain").

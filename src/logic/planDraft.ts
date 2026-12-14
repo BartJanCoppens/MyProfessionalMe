@@ -1,6 +1,7 @@
 // Drafting a placeholder's material in a studio (Studios Phase 7, Task 7.5). Pure: which studio makes a format, the draft the module's brief gives it, the
 // lines the AI is told about goals and depth, and the creation grant a placeholder gives the editors of its trajectory (placeholderRules mirrors
 // private.plan_draft_matches, which private.may_create reads; planDraft.sync.test.ts compares them).
+import { INSTANCE } from '../instance';
 import type { Bundle, DraftBrief, NewDraft } from '../types';
 import { noItems, marked } from './items';
 import type { RuleParts } from './contribution';
@@ -21,7 +22,7 @@ export function briefDraft({ t, step, module, plan, line, bundles, sources, key 
   const found = module.sources.flatMap((c) => { const p = citedPassage(c, live); return p ? [p] : []; });
   const brief: DraftBrief = { trajectoryId: t.id, stepId: step.id, goals: module.goals.slice(), depth: module.depth, passages: found.map((p) => p.text).slice(0, BRIEF_PASSAGES), sources: module.sources.map((c) => c.label) };
   return { line: t.business_line ?? line, aud: '', type: format, title: module.title.slice(0, 120), dom: domainCode(step.dom) || PLACEHOLDER_DOMAIN, lvl: String(DEPTH_LEVEL[module.depth]),
-    stage: stageName(plan.brief?.stage) ?? 'Consultant', take: (module.goals[0] ?? '').slice(0, 400), outline: module.goals.slice(), sources: brief.sources, ai: false, aiNote: '', items: noItems(),
+    stage: stageName(plan.brief?.stage) ?? INSTANCE.stages[1], take: (module.goals[0] ?? '').slice(0, 400), outline: module.goals.slice(), sources: brief.sources, ai: false, aiNote: '', items: noItems(),
     shape: {}, produce: {}, cast: {}, key, brief };
 }
 

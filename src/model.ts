@@ -41,6 +41,7 @@ import type { AiUseKey } from './logic/ai';
 import { jsonObject } from './logic/json';
 import { plural } from './logic/values';
 import { INSTANCE } from './instance';
+import { seed } from '#instance-seed';
 import { aboutPeople, peopleText } from './logic/reach';
 
 const opt = (v: string, l: string) => ({ value: v, label: l });
@@ -474,7 +475,7 @@ export class Logic {
     if (!paths.length) paths = [{ bl: 'No path', stage: 'open to everyone', ob: '' }];
     const det = {
       ...d0, ...fmtVals(this, d0),
-      ...outcomesOf(LEARN_META[d0.id]?.content, OUTCOMES[d0.dom]),
+      ...outcomesOf(LEARN_META[d0.id]?.content, OUTCOMES[d0.dom] ?? []),
       levelSub: LEVELS[d0.lvl - 1] + ' · L' + d0.lvl + ' in ' + d0.domLabel + '. You are at L' + myLvl + '; ' + this.nextStage() + ' expects L' + TARGET[d0.di] + '.',
       ladder: LEVELS.map((lab, i) => {
         const n = i + 1; const isThis = n === d0.lvl, mine = n <= myLvl, tgt = n === TARGET[d0.di];
@@ -707,7 +708,7 @@ export class Logic {
   }
   sysPrompt() {
     const who = this.subject;
-    return 'You are the growth assistant inside MyProfessionalMe, the learning platform of a consulting, audit, tax and legal firm. You talk with ' + who.name + ', ' + (who.stage || 'a professional') + ' in ' + this.bl() + '. Help them put their interests and ambitions into words. Plain, warm, matter-of-fact English. At most 70 words. One question at a time. No emoji, no exclamation marks, no lists.\n'
+    return 'You are the growth assistant inside ' + INSTANCE.appName + ', the learning platform of ' + INSTANCE.orgPhrase + '. You talk with ' + who.name + ', ' + (who.stage || 'a professional') + ' in ' + this.bl() + '. Help them put their interests and ambitions into words. Plain, warm, matter-of-fact English. At most 70 words. One question at a time. No emoji, no exclamation marks, no lists.\n'
       + 'Known ambitions: ' + (who.data.ambitions.map((a) => a.text + ' (' + a.horizon + ')').join('; ') || 'none yet') + '.\nKnown interests: ' + (who.data.interests.map((i) => i.label).join(', ') || 'none yet') + '.\n'
       + 'Domain codes: ' + DOMAINS.map((d) => d[0] + '=' + d[1]).join(', ') + '.\n'
       + 'Reply ONLY with JSON: {"reply": string, "interests": [{"label": string, "domain": code}], "ambition": null or {"text": string, "horizon": "1 year"|"3 years"|"5 years", "domains": [codes]}}. Propose an interest or ambition only when they clearly stated it in their last message and it is not already known; otherwise use [] and null. Interest labels are short noun phrases; ambitions start with a verb.';
@@ -801,7 +802,7 @@ export class Logic {
   async readAs(P: Persona, st: Stack) {
     if (this.state.readBusy) return; this.setState({ readBusy: true });
     const lines = st.layers.map((l) => l.lens + ' (' + l.aud + '): ' + (l.titles.length ? l.titles.join(', ') : 'nothing')).join('\n');
-    const res = await this.viaAi('learners_eye', { messages: [{ role: 'user', content: 'You are ' + P[2] + ', ' + P[3] + ' at a consulting, audit, tax and legal firm. This is the learning your firm has lined up for you this year, stacked from every audience you belong to:\n' + lines + '\nTotal ' + Math.round(st.tot) + ' h of an 80 h budget; mandatory ' + Math.round(st.mand) + ' h of a 40 h budget. Arrives twice: ' + (st.dups.map((d) => d.title).join(', ') || 'none') + '.\nReply ONLY with JSON {"text": your honest first-person reaction, 2 sentences, at most 45 words, plain, no emoji, no exclamation marks, "fix": one concrete change for the curriculum team, at most 25 words, naming the audience and the learning}.' }], max_tokens: 300 }, (t) => {
+    const res = await this.viaAi('learners_eye', { messages: [{ role: 'user', content: 'You are ' + P[2] + ', ' + P[3] + ' at ' + INSTANCE.orgPhrase + '. This is the learning your firm has lined up for you this year, stacked from every audience you belong to:\n' + lines + '\nTotal ' + Math.round(st.tot) + ' h of an 80 h budget; mandatory ' + Math.round(st.mand) + ' h of a 40 h budget. Arrives twice: ' + (st.dups.map((d) => d.title).join(', ') || 'none') + '.\nReply ONLY with JSON {"text": your honest first-person reaction, 2 sentences, at most 45 words, plain, no emoji, no exclamation marks, "fix": one concrete change for the curriculum team, at most 25 words, naming the audience and the learning}.' }], max_tokens: 300 }, (t) => {
       const r = jsonObject(t) as Read | null; return r && r.text ? r : null;
     });
     const read: Read = res ? { text: String(res.text), fix: String(res.fix || ''), ai: true } : { ...this.scriptedRead(P, st), ai: false };
@@ -819,16 +820,14 @@ export class Logic {
       STAGES.forEach((st) => LEARN.forEach((r) => { const ks = Object.keys(maps).filter((k) => AUD_INFO[k] && (maps[k] || []).some((m) => m[0] === r[0] && m[1] === st)); if (ks.length > 1) hits.push(r[1] + ' at ' + st + ' (' + ks.map((k) => AUD_INFO[k].name).join(', ') + ')'); }));
       return { reply: hits.length ? 'These arrive twice for anyone in both audiences: ' + hits.slice(0, 3).join('; ') + '. Business-line mappings already reach everyone, so the narrower copy can usually go.' : 'Nothing arrives twice at the same stage right now.', ops: has('ind:whole', 'L2') ? [{ op: 'remove', aud: 'ind:whole', lid: 'L2' }] : [] };
     }
-    if (/business dev|bizdev|sell/.test(t)) return { reply: 'A starter path for people who want to win work: scope negotiation and workshop facilitation at Senior consultant, data storytelling one stage earlier. All suggested, since ambitions never create obligations.', ops: ([{ op: 'add', aud: 'amb:bizdev', lid: 'L32', stage: 'Senior consultant' }, { op: 'add', aud: 'amb:bizdev', lid: 'L33', stage: 'Senior consultant' }, { op: 'add', aud: 'amb:bizdev', lid: 'L37', stage: 'Consultant' }] as Op[]).filter((o) => !has('amb:bizdev', o.lid)) };
-    if (/energy/.test(t)) return { reply: 'Energy & utilities seniors have sector strategy and the regulation item, but nothing on negotiation, while 23 of 41 evaluations mention procurement reopening scope. I would add scope negotiation as advised.', ops: has('ind:energy', 'L32') ? [] : [{ op: 'add', aud: 'ind:energy', lid: 'L32', stage: 'Senior consultant', ob: 'advised' }] };
-    if (/public|lighter|light/.test(t)) return { reply: 'Public sector has no mappings yet, so analysts there only receive the business-line path. A light start is one advised item on reading annual accounts; nothing mandatory.', ops: has('ind:public', 'L31') ? [] : [{ op: 'add', aud: 'ind:public', lid: 'L31', stage: 'Analyst', ob: 'advised' }] };
+    for (const [pattern, answer] of seed.copilotScripts) if (pattern.test(t)) return answer(has);
     return { reply: 'I can add, remove or re-weight learnings for any audience. Name the audience and the stage, for example “Energy & utilities seniors” or “people with a people-leader ambition”.', ops: [] };
   }
   async askCp(raw: string) {
     const text = (raw || '').trim(); if (!text || this.state.cpBusy) return;
     this.setState({ cpBusy: true, cpInput: '', cpReply: '', cpOpsP: null });
     const s = this.state;
-    const sys = 'You are the curriculum copilot of a consulting, audit, tax and legal firm. Learnings are mapped to audiences at career stages. Audiences (key = name): ' + Object.keys(AUD_INFO).map((k) => k + ' = ' + AUD_INFO[k].name + ' (' + lensOf(k)[1] + ', ' + AUD_INFO[k].reach + ' people)').join('; ') + '. Stages: ' + STAGES.join(', ') + '. Ambition and Profile audiences can only be advised, never mandatory.\nLearnings: ' + LEARN.map((r) => r[0] + ' ' + r[1] + ' (' + r[2] + ', L' + r[3] + ', ' + r[6] + ' h)').join('; ') + '.\nCurrent mappings: ' + Object.keys(s.maps).filter((k) => AUD_INFO[k] && s.maps[k].length).map((k) => k + ': ' + s.maps[k].map((m) => m[0] + '@' + m[1] + '/' + m[2]).join(' ')).join(' | ') + '.\nYearly budget: 80 h total, 40 h mandatory.\nReply ONLY with JSON {"reply": string, at most 60 words, plain matter-of-fact English, no emoji, "ops": [{"op": "add"|"remove"|"setOb", "aud": key, "lid": id, "stage": stage, "ob": "mandatory"|"advised"}]}. Propose at most 5 ops and only when the request asks for a change.';
+    const sys = 'You are the curriculum copilot of ' + INSTANCE.orgPhrase + '. Learnings are mapped to audiences at career stages. Audiences (key = name): ' + Object.keys(AUD_INFO).map((k) => k + ' = ' + AUD_INFO[k].name + ' (' + lensOf(k)[1] + ', ' + AUD_INFO[k].reach + ' people)').join('; ') + '. Stages: ' + STAGES.join(', ') + '. Ambition and Profile audiences can only be advised, never mandatory.\nLearnings: ' + LEARN.map((r) => r[0] + ' ' + r[1] + ' (' + r[2] + ', L' + r[3] + ', ' + r[6] + ' h)').join('; ') + '.\nCurrent mappings: ' + Object.keys(s.maps).filter((k) => AUD_INFO[k] && s.maps[k].length).map((k) => k + ': ' + s.maps[k].map((m) => m[0] + '@' + m[1] + '/' + m[2]).join(' ')).join(' | ') + '.\nYearly budget: 80 h total, 40 h mandatory.\nReply ONLY with JSON {"reply": string, at most 60 words, plain matter-of-fact English, no emoji, "ops": [{"op": "add"|"remove"|"setOb", "aud": key, "lid": id, "stage": stage, "ob": "mandatory"|"advised"}]}. Propose at most 5 ops and only when the request asks for a change.';
     let res = await this.viaAi('curriculum_copilot', { system: sys, messages: [{ role: 'user', content: text }], max_tokens: 700 }, (t) => {
       const r = jsonObject(t) as { reply: string; ops?: Op[] } | null; return r && r.reply ? r : null;
     });

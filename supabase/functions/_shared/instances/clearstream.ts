@@ -4,7 +4,7 @@ const instance: Instance = {
   id: 'clearstream',
   appName: 'MyProfessionalMe',
   tagline: 'Clearstream · Learning & growth',
-  orgPhrase: 'a triparty collateral management business', // A.4
+  orgPhrase: 'Clearstream, the post-trade services provider of Deutsche Börse Group',
   lines: ['Triparty Collateral Management'],
   defaultLine: 'Triparty Collateral Management',
   stages: ['Analyst', 'Associate', 'Senior associate', 'Associate vice president', 'Vice president', 'Director', 'Managing director'],
@@ -15,7 +15,16 @@ const instance: Instance = {
   technologies: [],
   lineAccess: null,
   issuers: ['ICMA', 'ISLA', 'Internal academy', 'Microsoft', 'Other'],
-  copy: {}, // A.4
+  copy: {
+    examLinks: ['Azure data engineer', 'None'],
+    // Hypothetical examples of how to use each studio: no facts about Clearstream.
+    studioIdeas: {
+      podcast: { idea: 'How a team hands over a task so nothing gets lost', title: 'A clear handover' },
+      game: { idea: 'A detective game: spot what is wrong on suspicious documents', title: 'Document detective' },
+      flash: { idea: 'Key terms for a new joiner', title: 'Key terms for a new joiner' },
+      elearn: { idea: 'Writing a clear status update for a colleague or client', title: 'Writing a clear status update' },
+    },
+  },
   brand: {
     // A.5 and D.1 fill Clearstream's colours; these are today's values until then.
     accent: '#86BC25', accentHover: '#78aa1e', accentDeep: '#4c7a10', accentText: '#3f6a0a', accentMid: '#5c8a12', accentInk: '#10180a',

@@ -6,11 +6,16 @@ import { db, op } from './test/fakeSupabase';
 import { harness, person, systemAdmin } from './test/harness';
 import { KB_ACCESS } from './data';
 import MapScreen from './screens/Map';
+import CreateScreen from './screens/Create';
+import KnowledgeScreen from './screens/Knowledge';
+import { AdminLibraryScreen, AddLearningDrawer } from './screens/Admin';
+import { LibraryScreen } from './screens/Library';
 import AdminMappingScreen from './screens/Mapping';
 import UsersScreen from './screens/Users';
 import { readConfig } from './config';
 
 vi.mock('#instance', async () => ({ default: (await import('../supabase/functions/_shared/instances/clearstream.ts')).default }));
+vi.mock('#instance-seed', async () => ({ seed: (await import('../supabase/functions/_shared/instances/clearstream.seed.ts')).seed }));
 
 const LINE = 'Triparty Collateral Management';
 const STAGES = ['Analyst', 'Associate', 'Senior associate', 'Associate vice president', 'Vice president', 'Director', 'Managing director'];
@@ -47,6 +52,27 @@ describe('under the clearstream instance', () => {
     expect(screen.queryByText('Partner')).toBeNull();
     expect(screen.getAllByText('Capital Markets Infrastructure').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Reach not known yet').length).toBeGreaterThan(0);
+  });
+
+  it('the map, Library, Create, Knowledge and Admin library name none of the first company\'s words, and the line is Triparty Collateral Management', () => {
+    const subject = person({ businessLine: LINE, stage: 'Analyst' });
+    const state = { create: { contributions: [], reviews: [], rules: [{ id: 1, user_id: 'u1', lines: [], formats: [], domains: [], audiences: [] }], policies: [], peers: 0 } };
+    const shown = (screenId: string, view: (h: ReturnType<typeof harness>) => React.ReactElement) => {
+      const h = harness({ subject, access: systemAdmin(), config: { businessLine: LINE }, state: { screen: screenId as never, ...state } });
+      const { container } = render(view(h));
+      const text = container.textContent ?? '';
+      cleanup();
+      return text;
+    };
+    const all = [
+      shown('map', (h) => <MapScreen vm={h.vm()} />),
+      shown('library', (h) => <LibraryScreen vm={h.vm()} />),
+      shown('create', (h) => <CreateScreen c={h.vm().create!} />),
+      shown('adminKb', (h) => <KnowledgeScreen kb={h.vm().kb!} />),
+      shown('adminLib', (h) => <><AdminLibraryScreen vm={h.vm()} /><AddLearningDrawer vm={{ ...h.vm(), drawerOpen: true }} /></>),
+    ].join('\n');
+    ['Consulting', 'Tax & Legal', 'Audit', 'ITAA', 'IBR', 'Belgian', 'consulting, audit'].forEach((w) => expect(all, w).not.toContain(w));
+    expect(all).toContain('Triparty Collateral Management');
   });
 
   it('readConfig falls back to the instance line, and there is no line-access entry', () => {

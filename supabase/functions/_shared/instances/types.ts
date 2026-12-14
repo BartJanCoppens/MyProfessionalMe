@@ -5,8 +5,13 @@ export type Brand = {
   shell: string; shellActive: string; ring: string;
 };
 
-// Text the instance words differently. Filled in Task A.4.
-export type InstanceCopy = Record<string, string>;
+// Text the instance words differently: the choices and example ideas of the studios that name a company's own exams and topics.
+export type InstanceCopy = {
+  // The "link to a trajectory exam" choices of the flash card and exam studio.
+  examLinks: readonly string[];
+  // The example idea and title of the studios whose example names a topic of one company (by studio id).
+  studioIdeas: Record<'podcast' | 'game' | 'flash' | 'elearn', { idea: string; title: string }>;
+};
 
 // key, name, reach (people; null while not known)
 export type AudienceRow = [key: string, name: string, reach: number | null];

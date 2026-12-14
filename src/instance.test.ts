@@ -54,6 +54,29 @@ describe('clearstream', () => {
   });
 });
 
+describe('the copy of each instance', () => {
+  it('myprofessionalme: every field equals the literal it replaced', () => {
+    expect({ appName: mpm.appName, tagline: mpm.tagline, orgPhrase: mpm.orgPhrase, copy: mpm.copy }).toEqual({
+      appName: 'MyProfessionalMe', tagline: 'Learning & growth', orgPhrase: 'a consulting, audit, tax and legal firm',
+      copy: {
+        examLinks: ['ITAA accreditation', 'Azure data engineer', 'None'],
+        studioIdeas: {
+          podcast: { idea: 'How Pillar Two changes the year-end close', title: 'Pillar Two lands in the close' },
+          game: { idea: 'A detective game: spot what is wrong on suspicious invoices, based on the Belgian VAT invoice rules', title: 'Invoice detective' },
+          flash: { idea: 'Belgian VAT invoice essentials', title: 'Belgian VAT invoice essentials' },
+          elearn: { idea: 'Cross-border services: where VAT is due and how to invoice it', title: 'Cross-border services: where is the VAT due?' },
+        },
+      },
+    });
+  });
+  it('clearstream: its own phrase, no tax wording', () => {
+    expect(clearstream.orgPhrase).toBe('Clearstream, the post-trade services provider of Deutsche Börse Group');
+    expect(clearstream.appName).toBe('MyProfessionalMe');
+    expect(JSON.stringify(clearstream.copy)).not.toMatch(/ITAA|VAT|Belgian|Pillar|IBR/);
+    expect(Object.keys(clearstream.copy.studioIdeas).sort()).toEqual(Object.keys(mpm.copy.studioIdeas).sort());
+  });
+});
+
 describe('INSTANCE', () => {
   it('is myprofessionalme in the test run', () => expect(INSTANCE.id).toBe('myprofessionalme'));
 });

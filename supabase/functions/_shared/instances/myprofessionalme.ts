@@ -16,7 +16,15 @@ const instance: Instance = {
   technologies: [['tec:data', 'Data & Azure', 118], ['tec:sap', 'SAP', 64], ['tec:ai', 'Generative AI', 142]],
   lineAccess: { key: 'tl', label: "Creators in the bundle's line" },
   issuers: ['ITAA', 'ACCA', 'IBR-IRE', 'Microsoft', 'Internal academy', 'Other'],
-  copy: {},
+  copy: {
+    examLinks: ['ITAA accreditation', 'Azure data engineer', 'None'],
+    studioIdeas: {
+      podcast: { idea: 'How Pillar Two changes the year-end close', title: 'Pillar Two lands in the close' },
+      game: { idea: 'A detective game: spot what is wrong on suspicious invoices, based on the Belgian VAT invoice rules', title: 'Invoice detective' },
+      flash: { idea: 'Belgian VAT invoice essentials', title: 'Belgian VAT invoice essentials' },
+      elearn: { idea: 'Cross-border services: where VAT is due and how to invoice it', title: 'Cross-border services: where is the VAT due?' },
+    },
+  },
   brand: {
     accent: '#86BC25', accentHover: '#78aa1e', accentDeep: '#4c7a10', accentText: '#3f6a0a', accentMid: '#5c8a12', accentInk: '#10180a',
     accent50: '#fbfdf6', accent100: '#f6f9ef', accent200: '#eef7dc', accent300: '#c9e39a', accent400: '#b7d58a',

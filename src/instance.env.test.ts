@@ -24,4 +24,12 @@ describe('data.ts under the clearstream instance', () => {
     const c = await importUnderInstance('clearstream', () => import('./config'));
     expect(c.readConfig('?bl=Audit').businessLine).toBe(LINE);
   });
+  it('gives a new draft a stage of the instance, not the first company\'s', async () => {
+    const stage = await importUnderInstance('clearstream', async () => {
+      const [{ blankDraft }, { briefDraft }, { emptyPlan }, { blankTrajectory }] = [await import('./createSave'), await import('./logic/planDraft'), await import('./logic/trajectoryPlan'), await import('./logic/trajectoryEdit')];
+      const module = { title: 'T', goals: [], depth: 'applied', sources: [] }, step = { id: 's', fmt: 'Reel', dom: '' };
+      return [blankDraft(null, null).stage, briefDraft({ t: blankTrajectory(LINE), step, module, plan: emptyPlan(), line: LINE, bundles: [], sources: [], key: 'k' } as never).stage];
+    });
+    expect(stage).toEqual(['Senior associate', 'Associate']);
+  });
 });

@@ -34,7 +34,7 @@ export const newKey = () => Math.random().toString(36).slice(2);
 export function blankDraft(rules: RuleParts[] | null, myLine: string | null): NewDraft {
   const r = rules && rules[0];
   const line = !r ? myLine || '' : r.lines.length ? (myLine && r.lines.includes(myLine) ? myLine : r.lines[0]) : myLine || INSTANCE.defaultLine;
-  const base: NewDraft = { line, aud: r?.audiences[0] || '', type: '', title: '', dom: r?.domains[0] || 'prof', lvl: '2', stage: 'Senior consultant', take: '',
+  const base: NewDraft = { line, aud: r?.audiences[0] || '', type: '', title: '', dom: r?.domains[0] || 'prof', lvl: '2', stage: INSTANCE.stages[2], take: '',
     outline: [], sources: [], ai: false, aiNote: '', items: noItems(), key: newKey() };
   return { ...base, ...changeFormat(base, uploadFormat(rules ?? [], base), rules ?? undefined) };
 }

@@ -2,6 +2,9 @@
 import { DIFFICULTIES, LANGUAGES, RUN_MINUTES, SCORINGS } from '../supabase/functions/_shared/avatarRules.ts';
 import type { StudioDef } from './logic/studios';
 import { COMPLETION_QUESTION, COURSE_LENGTH } from './logic/courseContent';
+import { INSTANCE } from './instance';
+
+const IDEAS = INSTANCE.copy.studioIdeas;
 
 export const STUDIO_STEPS = ['Idea & sources', 'Shape it', 'Draft', 'Produce', 'Preview & test', 'Check & send'];
 export const STUDIOS: StudioDef[] = [
@@ -24,14 +27,14 @@ export const STUDIOS: StudioDef[] = [
    columns: ['Scene, or Check', 'Voice-over, or the check question', 'On-screen text, or the options · the right one first, split by " · "'] },
  { id: 'podcast', name: 'Podcast Studio', out: 'Podcast', format: 'Podcast', available: true, compact: false, glyph: '◉', time: 'about 25 min', dom: 'reg', lvl: 3, min: 3, cast: 'voices', pv: 'podcast',
    tag: 'An episode with chapters and a transcript: interview, two hosts or solo',
-   idea: 'How Pillar Two changes the year-end close', title: 'Pillar Two lands in the close',
+   idea: IDEAS.podcast.idea, title: IDEAS.podcast.title,
    qs: [['Format?', ['Interview with an expert', 'Two AI hosts', 'Solo talk']], ['Length?', ['10 min', '20 min', '30 min'], 'draft'], ['Who listens?', ['Tax specialists', 'Finance-facing consultants', 'Everyone'], 'draft']],
    items: [['Chapter 1 · 0:00', 'Why Pillar Two lands in the close, not only in tax'], ['Host', 'Most finance teams think this is a tax problem. Why is it a close problem?'], ['Guest', 'Half of the data sits in consolidation, the other half in local ledgers nobody maps.'],
      ['Chapter 2 · 0:30', 'Three things to fix before the first filing'], ['Host', 'What should a team fix first?'], ['Guest', 'Entity data, deferred taxes and a sign-off owner. In that order.']],
    rows: [], build: ['Writing the script', 'Voicing each speaker', 'Timing the chapters'], columns: ['Chapter or speaker', 'Chapter title or words'] },
  { id: 'game', name: 'Game Studio', out: 'Game', format: 'Game', available: true, compact: false, glyph: '◆◆', time: 'about 30 min', dom: 'reg', lvl: 2, min: 3, cast: null, pv: 'game',
    tag: 'Describe a game; the AI builds it to play in a sealed frame and checks it against the house rules',
-   idea: 'A detective game: spot what is wrong on suspicious invoices, based on the Belgian VAT invoice rules', title: 'Invoice detective',
+   idea: IDEAS.game.idea, title: IDEAS.game.title,
    qs: [['What does the player do?', ['Solve a mystery', 'Beat the clock', 'Make choices in a story', 'Compete in a quiz'], 'build'], ['Does the AI play a role?', ['Game master', 'Opponent', 'Suspect to question', 'No AI role']], ['Leaderboard?', ['Firm-wide', 'My team only', 'None']]],
    items: [['Concept', 'You audit a supplier suspected of a fake-invoice scheme. Every invoice hides one flaw.', 'Win: find four flaws before the supplier’s manager leaves'], ['Round 1', 'Invoice 2026-031 shows the supplier’s name and address, but no VAT number.', 'Supplier VAT number missing'], ['Round 2', 'Invoice 2026-032 carries the delivery date but no invoice date.', 'Invoice date missing'], ['Round 3', 'Two invoices carry the same number, 2026-033.', 'Invoice number not unique'], ['Round 4', 'A book is invoiced at 21 % VAT.', 'Wrong rate: books are taxed at 6 %']],
    rows: [['Look', ['Film noir', 'Clean office', 'Comic'], 'build'], ['Timer', ['None', '60 s per round'], 'build']], build: ['Writing the game content · from your rounds · no AI', 'Building the screens', 'Writing the game logic', 'Checking against the house rules'] },
@@ -61,8 +64,8 @@ export const STUDIOS: StudioDef[] = [
    rows: [['Template', ['Firm template', 'Plain'], 'redraft']], build: null },
  { id: 'flash', name: 'Flash card & Exam Studio', out: 'Flash cards · Practice exam', format: 'Flash cards', alsoFormats: ['Practice exam'], available: true, compact: true, glyph: '?', time: 'about 10 min', dom: 'reg', lvl: 2, min: 4, cast: null, pv: 'flash',
    tag: 'Decks and exam-style question banks',
-   idea: 'Belgian VAT invoice essentials', title: 'Belgian VAT invoice essentials',
-   qs: [['What are you making?', ['Flash-card deck', 'Practice exam', 'Both']], ['Difficulty?', ['Foundation', 'Practitioner', 'Advanced']], ['Link to a trajectory exam?', ['ITAA accreditation', 'Azure data engineer', 'None']]],
+   idea: IDEAS.flash.idea, title: IDEAS.flash.title,
+   qs: [['What are you making?', ['Flash-card deck', 'Practice exam', 'Both']], ['Difficulty?', ['Foundation', 'Practitioner', 'Advanced']], ['Link to a trajectory exam?', [...INSTANCE.copy.examLinks]]],
    items: [['Card', 'Standard Belgian VAT rate', '21 %'], ['Card', 'Reduced Belgian VAT rates', '6 % and 12 %'], ['Card', 'VAT rate on books in Belgium', '6 %'], ['Card', 'Must a Belgian B2B invoice show the supplier’s VAT number?', 'Yes'], ['Card', 'Since when is structured e-invoicing mandatory for Belgian B2B?', '1 January 2026'], ['Card', 'Network used for Belgian e-invoices', 'Peppol']],
    rows: [['Repetition', ['Spaced: 3, 8, 21 days', 'Daily review']], ['Exam mode', ['Timed', 'Untimed']]], build: null },
  { id: 'case', name: 'Case Studio', out: 'Case exercise', format: 'Case exercise', available: true, compact: false, glyph: '▤', time: 'about 20 min', dom: 'tech', lvl: 3, min: 4, cast: null, pv: 'case',
@@ -73,7 +76,7 @@ export const STUDIOS: StudioDef[] = [
    rows: [['Names', ['Removed', 'Fully fictional'], 'redraft']], build: null },
  { id: 'elearn', name: 'E-learning Studio', out: 'E-learning', format: 'E-learning', available: true, compact: false, glyph: '▦', time: 'about 45 min', dom: 'reg', lvl: 2, min: 2, cast: null, pv: 'elearn', produce: 'course',
    tag: 'A course of scrolling lessons, with learnings from the other studios',
-   idea: 'Cross-border services: where VAT is due and how to invoice it', title: 'Cross-border services: where is the VAT due?',
+   idea: IDEAS.elearn.idea, title: IDEAS.elearn.title,
    qs: [['Who is it for?', ['Consultants who invoice clients', 'Finance and billing teams', 'Tax specialists'], 'draft'], [COMPLETION_QUESTION, ['All lessons viewed', 'Score of 80 % or more', 'Both']], [COURSE_LENGTH, ['15 min', '30 min', '60 min']]],
    items: [['Lesson 1', 'Where is a service taxed?', 'The general B2B and B2C rules, and the main exceptions'], ['Lesson 2', 'Reverse charge on the invoice', 'What the invoice must say and who pays the VAT'], ['Lesson 3', 'Reporting it', 'The intra-Community listing and how to file it']],
    rows: [], build: null, columns: ['Lesson number', 'Lesson title', 'Summary · one sentence'] },
