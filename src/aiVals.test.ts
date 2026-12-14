@@ -214,6 +214,15 @@ describe('labels and the live path in the app', () => {
     expect(h.state.cpReply).toBe('Add negotiation.');
     expect(h.vm().cpMode).toBe('AI assistant');
   });
+  it('writes each audience reach into the copilot prompt', async () => {
+    vi.mocked(store.askAi).mockResolvedValueOnce('{"reply":"ok","ops":[]}' as never);
+    const h = harness({ access: systemAdmin(), config: { liveAssistant: true }, state: { screen: 'adminMap', aiLive: ['curriculum_copilot'] } });
+    await h.L().askCp('x');
+    const system = (vi.mocked(store.askAi).mock.calls[0][1] as { system: string }).system;
+    const audiences = system.slice(system.indexOf('Audiences'), system.indexOf('. Stages:')).split('; ');
+    expect(audiences.slice(0, 3)).toEqual(['Audiences (key = name): Consulting = Consulting (Business line, 508 people)', 'Audit = Audit (Business line, 412 people)', 'Tax & Legal = Tax & Legal (Business line, 366 people)']);
+    expect(audiences.at(-1)).toBe('pro:yellow = Sunshine yellow first (Profile, 83 people)');
+  });
 });
 
 describe('guard rails on the page and in the app', () => {
