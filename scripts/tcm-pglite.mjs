@@ -76,6 +76,21 @@ await db.exec(fix);
 check('the fix leaves an owner-edited passage alone', (await bundleRow()).data.chunks[17][1] === 'Edited by the owner');
 await db.exec(`update public.knowledge_bundles set data = '${JSON.stringify(fixed.data).replace(/'/g, "''")}'::jsonb where id = '${TCM.bundle.id}'`);
 
+// The AI-label fix, on a bundle as first applied (the description without the sentence).
+const labelFix = read('clearstream-tcm-fix-ai-label.sql');
+const labelled = (await bundleRow()).data.desc;
+const oldDesc = labelled.replace(' Made with AI from the listed public sources and reviewed by the owner.', '');
+await db.exec(`update public.knowledge_bundles set data = jsonb_set(data, '{desc}', to_jsonb('${oldDesc.replace(/'/g, "''")}'::text)) where id = '${TCM.bundle.id}'`);
+const unlabelled = await bundleRow();
+await db.exec(labelFix);
+const relabelled = await bundleRow();
+check('the label fix restores the regenerated description and touches nothing else', relabelled.data.desc === labelled && String(relabelled.updated_at) === String(unlabelled.updated_at)
+  && JSON.stringify({ ...relabelled.data, desc: 0 }) === JSON.stringify({ ...unlabelled.data, desc: 0 }));
+await db.exec(`update public.knowledge_bundles set data = jsonb_set(data, '{desc}', '"Edited by the owner"') where id = '${TCM.bundle.id}'`);
+await db.exec(labelFix);
+check('the label fix leaves an owner-edited description alone', (await bundleRow()).data.desc === 'Edited by the owner');
+await db.exec(`update public.knowledge_bundles set data = '${JSON.stringify(fixed.data).replace(/'/g, "''")}'::jsonb where id = '${TCM.bundle.id}'`);
+
 await db.exec("update public.learnings set title = 'Made by someone else' where id = 'L103'");
 const refused = await raises(tcm);
 check('an id that holds another row makes it refuse, and nothing changes', refused.includes('already holds another row')

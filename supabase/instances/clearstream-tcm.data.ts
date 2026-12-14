@@ -69,7 +69,7 @@ export const TCM: TcmContent = {
   bundle: {
     id: 'B101',
     name: 'Triparty collateral management: public sources',
-    desc: "Public sources · awaiting the owner's review. Paraphrased passages from ten public pages on triparty repo and collateral management, Eurosystem collateral, market infrastructure standards and securities lending; each passage names its source number and the day it was opened.",
+    desc: "Public sources · awaiting the owner's review. Paraphrased passages from ten public pages on triparty repo and collateral management, Eurosystem collateral, market infrastructure standards and securities lending; each passage names its source number and the day it was opened. Made with AI from the listed public sources and reviewed by the owner.",
     topic: 'cmi.tri',
     topics2: ['cmi.fmi', 'cmi.sfin'],
     tags: ['triparty', 'repo', 'collateral', 'securities lending', 'ECMS', 'SCoRE', 'PFMI'],
