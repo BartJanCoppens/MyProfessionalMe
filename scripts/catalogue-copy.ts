@@ -1,10 +1,10 @@
 // Dry run of the catalogue copy to Clearstream (C.1). Read-only: two SELECTs on the linked project through `supabase db query`.
 // Writes the three lists (copy / review / exclude) as markdown to the path given. No SQL is generated or run against any target.
 //   node --experimental-strip-types scripts/catalogue-copy.ts <output.md>
-import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import clearstream from '../supabase/functions/_shared/instances/clearstream.ts';
 import myprofessionalme from '../supabase/functions/_shared/instances/myprofessionalme.ts';
+import { query } from './live-query.ts';
 import { buildCopyRules, classifyCatalogue, type BundleRow, type CopyEntry, type LearningRow } from '../src/logic/catalogueCopy.ts';
 
 const output = process.argv[2];
@@ -12,8 +12,6 @@ if (!output) {
   console.error('Usage: catalogue-copy.ts <output.md>');
   process.exit(2);
 }
-
-const query = <T>(sql: string): T[] => JSON.parse(execFileSync('supabase', ['db', 'query', '--linked', '--agent=no', '-o', 'json', sql], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).replace(/^[^[]*/, ''));
 
 // src/data.ts cannot load outside the bundler, so the one CLIENT_WORDS list is read from its source line.
 const clientWordsLine = readFileSync(new URL('../src/data.ts', import.meta.url), 'utf8').match(/export const CLIENT_WORDS = (\[.*?\]);/);
