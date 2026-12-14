@@ -2,6 +2,12 @@
 begin;
 create temp table results (n serial, check_name text, expected text, actual text) on commit drop;
 grant all on results to authenticated, anon; grant usage, select on sequence results_n_seq to authenticated, anon;
+-- Fixture lines and stages (Clearstream plan): the cases name the current instance's lines and stages. On an instance
+-- with other values they are added here, inside this rolled-back transaction, at positions from 100; where they exist
+-- already (the current instance), nothing changes.
+insert into public.business_lines (name, position) values ('Consulting', 100), ('Audit', 101), ('Tax & Legal', 102) on conflict do nothing;
+insert into public.career_stages (name, position) values ('Analyst', 100), ('Consultant', 101), ('Senior consultant', 102), ('Manager', 103),
+  ('Senior manager', 104), ('Director', 105), ('Partner', 106) on conflict do nothing;
 -- The live System Admin (looked up, not hard-coded) for the checks that need one.
 select set_config('test.sa', (select user_id::text from public.user_roles where role = 'system_admin' order by created_at limit 1), true);
 insert into auth.users (id, email) values
@@ -4667,6 +4673,116 @@ insert into public.course_reflections (user_id, learning_id, block_id, text) val
 delete from auth.users where id = '00000000-0000-0000-0000-0000000c0001';
 insert into results (check_name, expected, actual) select 'CR deleting the account removes its reflections', '0', count(*)::text from public.course_reflections;
 insert into results (check_name, expected, actual) select 'CR the table carries four policies, one per action, all on the owner', '4/true', count(*)||'/'||bool_and(qual is null or qual like '%auth.uid%') from pg_policies where tablename = 'course_reflections';
+reset role;
+-- IN: lines and stages are per-instance data (20261214100000): reference tables read by everyone signed in and written by
+-- no client; every line or stage column refers to them (foreign key, or a trigger for arrays, audiences and maps); no
+-- function, constraint, default or policy names a line or stage.
+set local request.jwt.claims = '';
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000001a1','t.in.audit@test.local'), ('00000000-0000-0000-0000-0000000001a2','t.in.taxlegal@test.local');
+update public.profiles set business_line = 'Audit' where id = '00000000-0000-0000-0000-0000000001a1';
+update public.profiles set business_line = 'Tax & Legal' where id = '00000000-0000-0000-0000-0000000001a2';
+insert into public.knowledge_bundles (id, business_line, access, data) values ('BIN1', 'Audit', 'tl', '{}'::jsonb);
+insert into public.learnings (id, title, domain, level, format, hours, business_line, status) values ('LIN1', 'T instance learning', 'prof', 2, 'E-learning', 1, null, 'published');
+do $$ begin
+  begin update public.profiles set business_line = 'Nowhere' where id = '00000000-0000-0000-0000-0000000001a1';
+    insert into results (check_name, expected, actual) values ('IN profiles.business_line outside business_lines', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN profiles.business_line outside business_lines', 'blocked', 'blocked: '||sqlstate); end;
+  begin update public.profiles set career_stage = 'Nowhere' where id = '00000000-0000-0000-0000-0000000001a1';
+    insert into results (check_name, expected, actual) values ('IN profiles.career_stage outside career_stages', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN profiles.career_stage outside career_stages', 'blocked', 'blocked: '||sqlstate); end;
+  begin insert into public.user_roles (user_id, role, business_line) values ('00000000-0000-0000-0000-0000000001a1', 'domain_admin', 'Nowhere');
+    insert into results (check_name, expected, actual) values ('IN user_roles.business_line outside business_lines', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN user_roles.business_line outside business_lines', 'blocked', 'blocked: '||sqlstate); end;
+  begin update public.learnings set business_line = 'Nowhere' where id = 'LIN1';
+    insert into results (check_name, expected, actual) values ('IN learnings.business_line outside business_lines', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN learnings.business_line outside business_lines', 'blocked', 'blocked: '||sqlstate); end;
+  begin update public.knowledge_bundles set business_line = 'Nowhere' where id = 'BIN1';
+    insert into results (check_name, expected, actual) values ('IN knowledge_bundles.business_line outside business_lines', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN knowledge_bundles.business_line outside business_lines', 'blocked', 'blocked: '||sqlstate); end;
+  begin insert into public.contributions (author_id, business_line, type, title, domain, takeaway) values ('00000000-0000-0000-0000-0000000001a1', 'Nowhere', 'Reel', 'T IN line', 'tech', 'x');
+    insert into results (check_name, expected, actual) values ('IN contributions.business_line outside business_lines', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN contributions.business_line outside business_lines', 'blocked', 'blocked: '||sqlstate); end;
+  begin insert into public.contributions (author_id, business_line, audience_stage, type, title, domain, takeaway) values ('00000000-0000-0000-0000-0000000001a1', 'Audit', 'Nowhere', 'Reel', 'T IN stage', 'tech', 'x');
+    insert into results (check_name, expected, actual) values ('IN contributions.audience_stage outside career_stages', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN contributions.audience_stage outside career_stages', 'blocked', 'blocked: '||sqlstate); end;
+  begin insert into public.curriculum_mappings (audience, learning_id, stage, obligation) values ('ind:energy', 'LIN1', 'Nowhere', 'advised');
+    insert into results (check_name, expected, actual) values ('IN curriculum_mappings.stage outside career_stages', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN curriculum_mappings.stage outside career_stages', 'blocked', 'blocked: '||sqlstate); end;
+  begin insert into public.trajectories (id, name, credential, months, business_line) values ('TIN1', 'T IN', 'Certificate', 12, 'Nowhere');
+    insert into results (check_name, expected, actual) values ('IN trajectories.business_line outside business_lines', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN trajectories.business_line outside business_lines', 'blocked', 'blocked: '||sqlstate); end;
+  begin insert into public.creator_rules (user_id, lines) values ('00000000-0000-0000-0000-0000000001a1', '{Nowhere}');
+    insert into results (check_name, expected, actual) values ('IN creation rule on an unknown line', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN creation rule on an unknown line', 'blocked', 'blocked: '||sqlstate||' '||sqlerrm); end;
+  begin insert into public.review_policies (lines, peers) values ('{Nowhere}', 1);
+    insert into results (check_name, expected, actual) values ('IN review policy on an unknown line', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN review policy on an unknown line', 'blocked', 'blocked: '||sqlstate||' '||sqlerrm); end;
+  begin insert into public.curriculum_mappings (audience, learning_id, stage, obligation) values ('Nowhere', 'LIN1', (select name from public.career_stages order by position limit 1), 'advised');
+    insert into results (check_name, expected, actual) values ('IN mapping on an unknown audience', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN mapping on an unknown audience', 'blocked', 'blocked: '||sqlstate||' '||sqlerrm); end;
+  begin insert into public.trajectories (id, name, credential, months, maps) values ('TIN2', 'T IN', 'Certificate', 12, jsonb_build_array(jsonb_build_array('ind:energy', 'Nowhere', 'advised')));
+    insert into results (check_name, expected, actual) values ('IN trajectory map on an unknown stage', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN trajectory map on an unknown stage', 'blocked', 'blocked: '||sqlstate||' '||sqlerrm); end;
+  begin insert into public.trajectories (id, name, credential, months, maps) values ('TIN3', 'T IN', 'Certificate', 12,
+      jsonb_build_array(jsonb_build_array('Nowhere', (select name from public.career_stages order by position limit 1), 'advised')));
+    insert into results (check_name, expected, actual) values ('IN trajectory map on an unknown audience', 'blocked', 'allowed');
+  exception when foreign_key_violation then insert into results (check_name, expected, actual) values ('IN trajectory map on an unknown audience', 'blocked', 'blocked: '||sqlstate||' '||sqlerrm); end;
+end $$;
+with i as (insert into public.curriculum_mappings (audience, learning_id, stage, obligation) values ('ind:energy', 'LIN1', (select name from public.career_stages order by position limit 1), 'advised') returning 1)
+  insert into results (check_name, expected, actual) select 'IN mapping on ind:energy accepted', '1 rows', count(*)||' rows' from i;
+with i as (insert into public.trajectories (id, name, credential, months, business_line, maps) values ('TIN4', 'T IN', 'Certificate', 12, 'Audit',
+    jsonb_build_array(jsonb_build_array('Audit', 'Manager', 'mandatory'), jsonb_build_array('tec:data', 'Analyst', 'advised'))) returning 1)
+  insert into results (check_name, expected, actual) select 'IN trajectory maps on a line and a technology accepted', '1 rows', count(*)||' rows' from i;
+with i as (insert into public.contributions (author_id, business_line, type, title, domain, takeaway) values ('00000000-0000-0000-0000-0000000001a1', 'Audit', 'Reel', 'T IN default stage', 'tech', 'x') returning audience_stage)
+  insert into results (check_name, expected, actual) select 'IN a contribution without a stage gets the stage at position 1', (select name from public.career_stages where position = 1), min(audience_stage) from i;
+insert into results (check_name, expected, actual) select 'IN career_stages keep the old enum order',
+  string_agg(name, ',' order by array_position(array['Analyst','Consultant','Senior consultant','Manager','Senior manager','Director','Partner'], name)),
+  string_agg(name, ',' order by position) from public.career_stages where position < 100 and name = any (array['Analyst','Consultant','Senior consultant','Manager','Senior manager','Director','Partner']);
+-- No function body, constraint, column default or policy of the schema quotes a line or stage name of this database
+-- (its own and the fixture's, which are the current instance's names).
+insert into results (check_name, expected, actual) select 'IN no function, constraint, default or policy names a line or stage', '', coalesce(string_agg(distinct o, '; '), '')
+  from (select name from public.business_lines union select name from public.career_stages) v, lateral (
+    select p.oid::regprocedure::text as o from pg_proc p where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace) and strpos(p.prosrc, quote_literal(v.name)) > 0
+    union all select conrelid::regclass::text||'.'||conname from pg_constraint where connamespace in ('public'::regnamespace, 'private'::regnamespace) and strpos(pg_get_constraintdef(oid), quote_literal(v.name)) > 0
+    union all select adrelid::regclass::text||'.'||adnum from pg_attrdef d join pg_class c on c.oid = d.adrelid where c.relnamespace in ('public'::regnamespace, 'private'::regnamespace) and strpos(pg_get_expr(adbin, adrelid), quote_literal(v.name)) > 0
+    union all select polrelid::regclass::text||'.'||polname from pg_policy where strpos(coalesce(pg_get_expr(polqual, polrelid), '')||coalesce(pg_get_expr(polwithcheck, polrelid), ''), quote_literal(v.name)) > 0) x;
+insert into results (check_name, expected, actual) select 'IN business_lines and career_stages carry one read policy each, for authenticated', '2/2', count(*)||'/'||count(*) filter (where cmd = 'SELECT' and roles = '{authenticated}' and qual = 'true')
+  from pg_policies where schemaname = 'public' and tablename in ('business_lines', 'career_stages');
+-- Signed in (a learner without a role): reads both lists, writes neither
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000001a1","role":"authenticated"}';
+insert into results (check_name, expected, actual) select 'IN a learner reads the business lines', 'true', (count(*) >= 1)::text from public.business_lines;
+insert into results (check_name, expected, actual) select 'IN a learner reads the career stages', 'true', (count(*) >= 1)::text from public.career_stages;
+do $$ begin
+  begin insert into public.business_lines (name, position) values ('T IN line', 900);
+    insert into results (check_name, expected, actual) values ('IN a client adds a business line', 'blocked', 'allowed');
+  exception when others then insert into results (check_name, expected, actual) values ('IN a client adds a business line', 'blocked', 'blocked: '||sqlstate); end;
+  begin update public.career_stages set position = position where true;
+    insert into results (check_name, expected, actual) values ('IN a client edits a career stage', 'blocked', 'allowed');
+  exception when others then insert into results (check_name, expected, actual) values ('IN a client edits a career stage', 'blocked', 'blocked: '||sqlstate); end;
+  begin delete from public.business_lines where true;
+    insert into results (check_name, expected, actual) values ('IN a client removes a business line', 'blocked', 'allowed');
+  exception when others then insert into results (check_name, expected, actual) values ('IN a client removes a business line', 'blocked', 'blocked: '||sqlstate); end;
+end $$;
+-- 'tl' bundles: creators in the bundle's own line read them (an Audit learner reads the Audit 'tl' bundle, a Tax & Legal one does not)
+insert into results (check_name, expected, actual) select 'IN an Audit learner reads the Audit tl bundle', '1', count(*)::text from public.knowledge_bundles where id = 'BIN1';
+insert into results (check_name, expected, actual) select 'IN an Audit learner reads no tl bundle of another line', '0', count(*)::text from public.knowledge_bundles where access = 'tl' and business_line is distinct from 'Audit';
+set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000001a2","role":"authenticated"}';
+insert into results (check_name, expected, actual) select 'IN a Tax & Legal learner does not read the Audit tl bundle', '0', count(*)::text from public.knowledge_bundles where id = 'BIN1';
+-- A Domain Admin (a1, Consulting) may edit their own line's audience only; lenses stay with System and General Admins
+set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
+insert into results (check_name, expected, actual) select 'IN can_edit_audience: a Domain Admin on own line, other line, a lens', 'true/false/false',
+  private.can_edit_audience('Consulting')||'/'||private.can_edit_audience('Audit')||'/'||private.can_edit_audience('ind:energy');
+reset role;
+set local role anon;
+do $$ begin
+  begin perform 1 from public.business_lines;
+    insert into results (check_name, expected, actual) values ('IN anon reads the business lines', 'blocked', 'allowed');
+  exception when others then insert into results (check_name, expected, actual) values ('IN anon reads the business lines', 'blocked', 'blocked: '||sqlstate); end;
+  begin perform 1 from public.career_stages;
+    insert into results (check_name, expected, actual) values ('IN anon reads the career stages', 'blocked', 'allowed');
+  exception when others then insert into results (check_name, expected, actual) values ('IN anon reads the career stages', 'blocked', 'blocked: '||sqlstate); end;
+end $$;
 reset role;
 select check_name, expected, actual, case when actual like expected||'%' or (expected='blocked' and actual like 'blocked%') then 'PASS' else 'FAIL' end as result from results order by n;
 rollback;

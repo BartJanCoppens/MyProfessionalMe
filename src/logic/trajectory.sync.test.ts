@@ -39,7 +39,9 @@ describe('step proof rule: TypeScript and the database agree', () => {
 
 describe('who a mandatory map binds: TypeScript and the database agree', () => {
   it('SQL allows mandatory on business lines, ind: and tec:, as canBeMandatory', () => {
-    expect(membership).toContain("(m ->> 2) = 'advised' or (m ->> 0) in ('Consulting', 'Audit', 'Tax & Legal') or (m ->> 0) ~ '^(ind|tec):[a-z]+$'");
+    // The latest trajectory_maps_ok (20261214100000): a line is any audience that is not a lens (lines are data).
+    const latestMapsOk = Object.keys(migrations).sort().reverse().map((f) => migrations[f]).find((t) => t.includes('function private.trajectory_maps_ok('))!.replace(/\s+/g, ' ');
+    expect(latestMapsOk).toContain("(m ->> 2) = 'advised' or (m ->> 0) !~ '^(ind|tec|amb|pro):[a-z]+$' or (m ->> 0) ~ '^(ind|tec):[a-z]+$'");
     expect(canBeMandatory('tec:data') && canBeMandatory('ind:energy') && canBeMandatory('Audit')).toBe(true);
     expect(canBeMandatory('amb:sust') || canBeMandatory('pro:blue')).toBe(false);
   });
