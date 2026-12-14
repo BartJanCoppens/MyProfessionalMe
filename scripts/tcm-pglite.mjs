@@ -57,6 +57,25 @@ const once = await snapshot();
 await db.exec(tcm);
 check('a second run changes nothing', (await snapshot()) === once);
 
+// The review fix of passage 18, on a bundle as first applied (old text) that the owner has since marked indexed.
+const fix = read('clearstream-tcm-fix-18.sql');
+const [newText, oldText] = [...fix.matchAll(/'(ICMA contrasts[^']*)'/g)].map((m) => m[1]);
+const bundleRow = async () => (await rows(`select * from public.knowledge_bundles where id = '${TCM.bundle.id}'`))[0];
+const fixed = await bundleRow();
+check('the fix holds the regenerated passage 18 text', fixed.data.chunks[17][1] === newText && TCM.passages[17][1].startsWith('ICMA contrasts'));
+await db.exec(`update public.knowledge_bundles set data = jsonb_set(jsonb_set(data, '{chunks,17,1}', to_jsonb('${oldText}'::text)), '{status}', '"indexed"') where id = '${TCM.bundle.id}'`);
+const before = await bundleRow();
+await db.exec(fix);
+const after = await bundleRow();
+check('the fix changes only passage 18, not status or updated_at', after.data.chunks[17][1] === newText && after.data.status === 'indexed'
+  && String(after.updated_at) === String(before.updated_at) && JSON.stringify({ ...after.data, status: 'draft' }) === JSON.stringify(fixed.data));
+await db.exec(fix);
+check('a second run of the fix changes nothing', JSON.stringify(await bundleRow()) === JSON.stringify(after));
+await db.exec(`update public.knowledge_bundles set data = jsonb_set(data, '{chunks,17,1}', '"Edited by the owner"') where id = '${TCM.bundle.id}'`);
+await db.exec(fix);
+check('the fix leaves an owner-edited passage alone', (await bundleRow()).data.chunks[17][1] === 'Edited by the owner');
+await db.exec(`update public.knowledge_bundles set data = '${JSON.stringify(fixed.data).replace(/'/g, "''")}'::jsonb where id = '${TCM.bundle.id}'`);
+
 await db.exec("update public.learnings set title = 'Made by someone else' where id = 'L103'");
 const refused = await raises(tcm);
 check('an id that holds another row makes it refuse, and nothing changes', refused.includes('already holds another row')

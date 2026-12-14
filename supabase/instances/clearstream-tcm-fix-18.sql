@@ -1,0 +1,7 @@
+-- Review fix (C.3/C.4 fix round 1): passage 18 of bundle B101 (chunks index 17, source 3) restores "most", as on the ICMA page. Run once on the
+-- Clearstream project instead of re-running clearstream-tcm.sql. It changes only that passage's text, and only while it still holds the old text
+-- (a no-op if already fixed or edited by the owner); status, updated_at and every other field stay as they are.
+update public.knowledge_bundles
+set data = jsonb_set(data, '{chunks,17,1}', to_jsonb('ICMA contrasts Europe and the US: tri-party agents settle about two thirds of outstanding US repo against about 10% in Europe. In most European tri-party systems there has always been true term repo, using direct substitution and variation margining, whereas US term repos were traditionally unwound each morning and re-arranged in the afternoon, which left the agents with large intraday credit exposures. (Source 3, retrieved 14 Dec 2026)'::text))
+where id = 'B101'
+  and data #>> '{chunks,17,1}' = 'ICMA contrasts Europe and the US: tri-party agents settle about two thirds of outstanding US repo against about 10% in Europe. European tri-party systems have true term repo, using direct substitution and variation margining, whereas US term repos were traditionally unwound each morning and re-arranged in the afternoon, which left the agents with large intraday credit exposures. (Source 3, retrieved 14 Dec 2026)';

@@ -599,6 +599,7 @@ The `myprofessionalme` file holds today's literals. The `clearstream` file holds
   - "Made with AI" where AI drafted;
   - the bundle is the only grounding.
 - **Publishing:** an entry is published only after the owner's review in the normal review flow.
+- **After the owner confirms the bundle** it is set to Indexed before bodies are made. L101 to L108 are a worklist: delete each placeholder once its published body exists. Never re-run `clearstream-tcm.sql` after that (corrections go in a targeted fix file, e.g. `clearstream-tcm-fix-18.sql`).
 - [ ] Done when the eight entries exist as "Needs review" and the owner has the review list.
 
 **Review Focus owned:** 5.
