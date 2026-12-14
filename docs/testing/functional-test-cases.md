@@ -887,3 +887,15 @@ Each one first had an `it.fails` test, named in the case above. All seven were f
 | AIP-08 | Creator | An AI action running | Click another AI action; edit a block meanwhile | The second does nothing (one at a time); the edit is kept and the new blocks go after the existing ones | `courseAiDraft.test.ts` |
 | AIP-09 | Creator | An AI draft block | Edit one of its fields | The "AI draft" marker goes | `courseAiDraft.test.ts` |
 | AIP-10 | Admin in View as | The course editor | Look for AI actions | None (no buttons, no shelf) | `courseAiDraft.test.ts` › who may use it; `screens/CourseAi.test.tsx` |
+
+## 30. Lines and stages as per-instance data (INS), System Admin, Domain Admin, Learner, anyone (Clearstream plan Task A.1, 14 Dec 2026)
+
+| ID | Role | Given | Action | Expected | Test |
+|---|---|---|---|---|---|
+| INS-01 | Learner | Signed in | Read the business lines and career stages | Both lists; not signed in: refused; no client adds, edits or removes a line or stage | `supabase/tests/rls.sql` (IN) |
+| INS-02 | Anyone writing data | A line or stage that is not in this instance's lists ("Nowhere") | Save a profile, role, learning, bundle, contribution, mapping stage or trajectory with it | Refused (foreign key); a creation rule, review policy, mapping audience or trajectory map with it is refused by a trigger; a mapping on `ind:energy` and maps on a line and a technology are accepted | `supabase/tests/rls.sql` (IN) |
+| INS-03 | Creator | A contribution saved without a stage | Save | It gets the stage at position 1 (Consultant here) | `supabase/tests/rls.sql` (IN) |
+| INS-04 | Domain Admin | Domain Admin of one line | Edit mappings | Their own line's audience only; other lines and lenses stay with System and General Admins | `supabase/tests/rls.sql` (IN) |
+| INS-05 | Learner | A 'tl' bundle in a line | Open bundles | Creators in that line read it; creators in another line do not | `supabase/tests/rls.sql` (IN) |
+| INS-06 | Maintainer | The schema after the conversion | Look for line or stage names | No function, constraint, default or policy names one; no migration after `20261119130000` quotes one of any instance; the stages keep the old enum order | `supabase/tests/rls.sql` (IN); `logic/migrationValues.sync.test.ts` |
+| INS-07 | Maintainer | The migrations up to `20261119130000` with data on every line | Run the conversion on PGlite | Only the intended schema differences; row counts and values of every converted column unchanged | `npm run db:snapshot before`, then `npm run db:snapshot after` |
