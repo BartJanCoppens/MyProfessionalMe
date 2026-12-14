@@ -61,7 +61,8 @@ export default {
     if (body.action === 'create') {
       const email = (body.email || '').trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, 'Enter a valid email address');
-      const { data: lines } = await admin.from('business_lines').select('name');
+      const { data: lines, error: linesError } = await admin.from('business_lines').select('name');
+      if (linesError) return fail(500, 'Could not read the business lines');
       const unknownLine = lineIsKnown(body.business_line, lines || []);
       if (unknownLine) return fail(400, unknownLine);
       if (!manages(body.business_line)) return fail(403, 'You can only add users to your own business line');

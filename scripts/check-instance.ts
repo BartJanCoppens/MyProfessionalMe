@@ -15,7 +15,13 @@ if (!id || !/^[a-z]+$/.test(id) || !target) {
 }
 
 const instanceFile = new URL('../supabase/functions/_shared/instances/' + id + '.ts', import.meta.url);
-const { default: instance } = await import(pathToFileURL(instanceFile.pathname).href);
+let instance: { id: string; lines: readonly string[]; stages: readonly string[] };
+try {
+  instance = (await import(pathToFileURL(instanceFile.pathname).href)).default;
+} catch {
+  console.error('Unknown instance "' + id + '"');
+  process.exit(2);
+}
 
 const sql = "select 'business_lines' as t, name, position from public.business_lines union all select 'career_stages', name, position from public.career_stages";
 let rows: ({ t: string } & ReferenceRow)[];
