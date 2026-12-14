@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 
 const root = resolve(import.meta.dirname, '..');
 const instanceDir = join(root, 'supabase/functions/_shared/instances');
-const ids = readdirSync(instanceDir).filter((f) => f.endsWith('.ts') && !f.endsWith('.seed.ts') && f !== 'types.ts').map((f) => f.slice(0, -3));
+const ids = readdirSync(instanceDir).filter((f) => f.endsWith('.ts') && !f.endsWith('.seed.ts') && f !== 'types.ts' && f !== 'brand.ts').map((f) => f.slice(0, -3));
 const load = async (id) => (await import(pathToFileURL(join(instanceDir, id + '.ts')).href)).default;
 
 const filesOf = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? filesOf(join(dir, n)) : [join(dir, n)]));

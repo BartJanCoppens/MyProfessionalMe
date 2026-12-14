@@ -1,4 +1,5 @@
 import type { Instance } from './types.ts';
+import { DEFAULT_BRAND } from './brand.ts';
 
 // Today's values of the MyProfessionalMe instance.
 const instance: Instance = {
@@ -26,11 +27,7 @@ const instance: Instance = {
       elearn: { idea: 'Cross-border services: where VAT is due and how to invoice it', title: 'Cross-border services: where is the VAT due?' },
     },
   },
-  brand: {
-    accent: '#86BC25', accentHover: '#78aa1e', accentDeep: '#4c7a10', accentText: '#3f6a0a', accentMid: '#5c8a12', accentInk: '#10180a',
-    accent50: '#fbfdf6', accent100: '#f6f9ef', accent200: '#eef7dc', accent300: '#c9e39a', accent400: '#b7d58a',
-    shell: '#171a16', shellActive: 'rgba(134,188,37,.14)', ring: '0 0 0 3px rgba(134,188,37,.45)',
-  },
+  brand: DEFAULT_BRAND,
   font: { family: "'IBM Plex Sans', system-ui, sans-serif", href: null },
 };
 

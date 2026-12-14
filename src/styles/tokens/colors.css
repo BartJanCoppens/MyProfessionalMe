@@ -1,8 +1,17 @@
 :root{
-  /* ---- Brand green ---- */
-  --tc-green:#86BC25; --tc-green-hover:#78aa1e; --tc-green-deep:#4c7a10; --tc-green-text:#3f6a0a;
-  --tc-green-mid:#5c8a12; --tc-green-ink:#10180a; --tc-green-50:#fbfdf6; --tc-green-100:#f6f9ef;
-  --tc-green-200:#eef7dc; --tc-green-300:#c9e39a; --tc-green-400:#b7d58a;
+  /* ---- Brand (set per instance by src/brand.ts; these are the defaults) ---- */
+  --brand-accent:#86BC25; --brand-accent-hover:#78aa1e; --brand-accent-deep:#4c7a10; --brand-accent-text:#3f6a0a;
+  --brand-accent-mid:#5c8a12; --brand-accent-ink:#10180a; --brand-accent-50:#fbfdf6; --brand-accent-100:#f6f9ef;
+  --brand-accent-200:#eef7dc; --brand-accent-300:#c9e39a; --brand-accent-400:#b7d58a;
+  --brand-shell:#171a16; --brand-shell-active:rgba(134,188,37,.14); --brand-ring:0 0 0 3px rgba(134,188,37,.45);
+
+  /* ---- Success (done / ok / correct): a status, so it does not follow the brand; mirrored in success.ts ---- */
+  --success:#86BC25; --success-deep:#4c7a10; --success-text:#3f6a0a; --success-200:#eef7dc; --success-300:#c9e39a; --success-400:#b7d58a;
+
+  /* ---- Brand green (aliases of the brand) ---- */
+  --tc-green:var(--brand-accent); --tc-green-hover:var(--brand-accent-hover); --tc-green-deep:var(--brand-accent-deep); --tc-green-text:var(--brand-accent-text);
+  --tc-green-mid:var(--brand-accent-mid); --tc-green-ink:var(--brand-accent-ink); --tc-green-50:var(--brand-accent-50); --tc-green-100:var(--brand-accent-100);
+  --tc-green-200:var(--brand-accent-200); --tc-green-300:var(--brand-accent-300); --tc-green-400:var(--brand-accent-400);
 
   /* ---- Ink & neutrals ---- */
   --tc-ink:#1a1d18; --tc-ink-hover:#2b2f29; --tc-ink-2:#555c54; --tc-ink-3:#5a6058; --tc-ink-4:#6b716a; --tc-ink-5:#8b918a;
@@ -13,10 +22,10 @@
   --tc-canvas-node:#c8cdc3; --tc-canvas-profile:#cfd4c9; --tc-canvas-edge:#b3b8ae;
 
   /* ---- Dark shell ---- */
-  --tc-shell:#171a16; --tc-shell-text:#c9cec5; --tc-shell-nav:#b5bbb1; --tc-shell-sub:#a9afa5; --tc-shell-muted:#858c82;
+  --tc-shell:var(--brand-shell); --tc-shell-text:#c9cec5; --tc-shell-nav:#b5bbb1; --tc-shell-sub:#a9afa5; --tc-shell-muted:#858c82;
   --tc-shell-fill-1:rgba(255,255,255,.05); --tc-shell-fill-2:rgba(255,255,255,.08); --tc-shell-fill-3:rgba(255,255,255,.10);
   --tc-shell-line-1:rgba(255,255,255,.06); --tc-shell-line-2:rgba(255,255,255,.08); --tc-shell-line-3:rgba(255,255,255,.16);
-  --tc-shell-line-4:rgba(255,255,255,.25); --tc-shell-active:rgba(134,188,37,.14);
+  --tc-shell-line-4:rgba(255,255,255,.25); --tc-shell-active:var(--brand-shell-active);
 
   /* ---- Status hues ---- */
   --tc-amber:#e0a100;  --tc-amber-text:#7a5000;  --tc-amber-bg:#fdf3dc; --tc-amber-bg-soft:#fdf7e6; --tc-amber-line:#f0dca3;
@@ -37,6 +46,6 @@
   --status-in-progress-bg:var(--tc-amber-bg);      --status-in-progress-fg:var(--tc-amber-text);   --status-in-progress-dot:var(--tc-amber);
   --status-submitted-bg:var(--tc-blue-bg);         --status-submitted-fg:var(--tc-blue-text);      --status-submitted-dot:var(--tc-blue);
   --status-clarification-bg:var(--tc-orange-bg);   --status-clarification-fg:var(--tc-orange-text); --status-clarification-dot:var(--tc-orange);
-  --status-accepted-bg:var(--tc-green-200);        --status-accepted-fg:var(--tc-green-text);      --status-accepted-dot:var(--tc-green);
+  --status-accepted-bg:var(--success-200);         --status-accepted-fg:var(--success-text);       --status-accepted-dot:var(--success);
   --status-na-bg:var(--tc-line-faint);             --status-na-fg:var(--tc-ink-4);                 --status-na-dot:var(--tc-dot-na);
 }
