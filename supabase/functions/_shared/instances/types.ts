@@ -3,6 +3,8 @@ export type Brand = {
   accent: string; accentHover: string; accentDeep: string; accentText: string; accentMid: string; accentInk: string;
   accent50: string; accent100: string; accent200: string; accent300: string; accent400: string;
   shell: string; shellActive: string; ring: string;
+  // The accent for marks on the dark shell (progress bar, active border); it must reach 3:1 on `shell`.
+  shellMark: string;
 };
 
 // Text the instance words differently: the choices and example ideas of the studios that name a company's own exams and topics.
@@ -18,6 +20,8 @@ export type InstanceCopy = {
 
 // The example rows and chat prompts that name a company's own topics (kept apart from `copy`, which is words).
 export type InstanceStarters = {
+  // Names of the two avatar swatches that follow the brand: its accent and its deep shade.
+  swatchNames: [accent: string, deep: string];
   // The example rows of the studios named in studioIdeas.
   studioRows: Record<'podcast' | 'game' | 'flash' | 'elearn', StudioRow[]>;
   // The prompt chips of the growth chat (My profile) and of the curriculum copilot, and the example the copilot's fallback answer gives.

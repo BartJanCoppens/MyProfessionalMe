@@ -25,7 +25,7 @@ export const STATE_LABEL: Record<string, string> = { accepted:'Completed', 'in-p
 export const OB_TONE: Record<string, string> = { mandatory:'neutral', advised:'blue', chosen:'green', open:'muted' };
 export const OB_LABEL: Record<string, string> = { mandatory:'Mandatory', advised:'Advised', chosen:'Chosen by me', open:'Open' };
 export const HEAT = ['#eef0ec', SUCCESS[200], SUCCESS[300], SUCCESS[400], SUCCESS.base, SUCCESS.deep];
-export const AV_SWATCHES: [string, string, string][] = [['#1a1d18','#fff','Ink'],[INSTANCE.brand.accent,INSTANCE.brand.accentInk,'Green'],['#2f7fc1','#fff','Blue'],['#8a5a8c','#fff','Plum'],[INSTANCE.brand.accentDeep,'#fff','Moss']];
+export const AV_SWATCHES: [string, string, string][] = [['#1a1d18','#fff','Ink'],[INSTANCE.brand.accent,INSTANCE.brand.accentInk,INSTANCE.starters.swatchNames[0]],['#2f7fc1','#fff','Blue'],['#8a5a8c','#fff','Plum'],[INSTANCE.brand.accentDeep,'#fff',INSTANCE.starters.swatchNames[1]]];
 export const AVATARS: Record<string, AvatarSpec> = {
  L38:{ persona:'Marc Verhoeven', role:'Procurement director, energy utility', initials:'MV', brief:'Polite, well prepared and relentless. Reopens scope that was agreed in the last steering committee.', skills:['Assertiveness','Clarity','Listening'], target:4, attempts:[] },
  L39:{ persona:'Noah Claes', role:'Analyst, eight months in', initials:'NC', brief:'Capable and well liked. Missed two deadlines and thinks the plan was unrealistic.', skills:['Directness','Empathy','Next steps'], target:4, attempts:[] },

@@ -4,7 +4,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db, op } from './test/fakeSupabase';
 import { harness, person, systemAdmin } from './test/harness';
-import { KB_ACCESS } from './data';
+import { AV_SWATCHES, KB_ACCESS } from './data';
 import MapScreen from './screens/Map';
 import CreateScreen from './screens/Create';
 import KnowledgeScreen from './screens/Knowledge';
@@ -99,6 +99,10 @@ describe('under the clearstream instance', () => {
     const vm = h.vm();
     const all = JSON.stringify([vm.chatPrompts.map((p) => p.label), vm.cpPrompts.map((p) => p.label), h.L().scripted('the energy client'), h.L().scriptedCp('energy seniors')]);
     expect(all).not.toMatch(/energy/i);
+  });
+
+  it('the avatar swatches are not named after the first company\'s green', () => {
+    expect(AV_SWATCHES.map((s) => s[2])).toEqual(['Ink', 'Brand blue', 'Blue', 'Plum', 'Navy']);
   });
 
   it('readConfig falls back to the instance line, and there is no line-access entry', () => {

@@ -28,6 +28,7 @@ const instance: Instance = {
     },
   },
   starters: {
+    swatchNames: ['Green', 'Moss'],
     studioRows: {
       podcast: [['Chapter 1 · 0:00', 'Why Pillar Two lands in the close, not only in tax'], ['Host', 'Most finance teams think this is a tax problem. Why is it a close problem?'], ['Guest', 'Half of the data sits in consolidation, the other half in local ledgers nobody maps.'],
      ['Chapter 2 · 0:30', 'Three things to fix before the first filing'], ['Host', 'What should a team fix first?'], ['Guest', 'Entity data, deferred taxes and a sign-off owner. In that order.']],

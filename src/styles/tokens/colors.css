@@ -3,7 +3,7 @@
   --brand-accent:#86BC25; --brand-accent-hover:#78aa1e; --brand-accent-deep:#4c7a10; --brand-accent-text:#3f6a0a;
   --brand-accent-mid:#5c8a12; --brand-accent-ink:#10180a; --brand-accent-50:#fbfdf6; --brand-accent-100:#f6f9ef;
   --brand-accent-200:#eef7dc; --brand-accent-300:#c9e39a; --brand-accent-400:#b7d58a;
-  --brand-shell:#171a16; --brand-shell-active:rgba(134,188,37,.14); --brand-ring:0 0 0 3px rgba(134,188,37,.45);
+  --brand-shell:#171a16; --brand-shell-active:rgba(134,188,37,.14); --brand-ring:0 0 0 3px rgba(134,188,37,.45); --brand-shell-mark:#86BC25;
 
   /* ---- Success (done / ok / correct): a status, so it does not follow the brand; mirrored in success.ts ---- */
   --success:#86BC25; --success-deep:#4c7a10; --success-text:#3f6a0a; --success-50:#fbfdf6; --success-100:#f6f9ef; --success-200:#eef7dc; --success-300:#c9e39a; --success-400:#b7d58a;

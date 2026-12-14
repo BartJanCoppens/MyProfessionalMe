@@ -296,7 +296,7 @@ export function NavItem({ label, active = false, badge, count, onClick, style }:
   return (
     <button type="button" onClick={onClick} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, width: '100%', padding: '9px 12px 9px 11px', border: 0,
-        borderLeft: '3px solid ' + (active ? 'var(--tc-green)' : 'transparent'), borderRadius: 4,
+        borderLeft: '3px solid ' + (active ? 'var(--brand-shell-mark)' : 'transparent'), borderRadius: 4,
         background: active ? 'var(--tc-shell-active)' : hover ? 'var(--tc-shell-fill-2)' : 'transparent', color: active ? '#fff' : 'var(--tc-shell-nav)',
         fontFamily: 'inherit', fontSize: 13.5, fontWeight: 500, textAlign: 'left', cursor: 'pointer', ...style }}>
       <span>{label}</span>

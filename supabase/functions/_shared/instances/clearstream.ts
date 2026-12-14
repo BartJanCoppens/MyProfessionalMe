@@ -1,13 +1,14 @@
 import type { Instance } from './types.ts';
 import type { Brand } from './types.ts';
 
-// From https://www.clearstream.com/ (14 Dec 2026, research.md section 1): accent, accentHover, accentDeep, accentText, accentInk, shell.
+// From https://www.clearstream.com/ (14 Dec 2026, research.md section 1): accent, accentDeep, accentText, accentInk, shell, and shellMark (the site's cyan #00a5c0, which reads on the dark shell).
+// accentHover is accentDeep, not the site's cyan: white text on #00a5c0 is 2.94:1, below WCAG AA (D.1 fix round 1).
 // Derived, not from the source: accent50 to accent400 (#245ca6 mixed with white at 96, 92, 86, 56 and 40 %), accentMid (halfway between accent and accentDeep),
 // shellActive and ring (the accent at .18 and .45). The secondary purple and magenta (#564294, #ba408f) are left unused.
 const CLEARSTREAM_BRAND: Brand = {
-  accent: '#245ca6', accentHover: '#00a5c0', accentDeep: '#1d4a85', accentText: '#1d4a85', accentMid: '#215396', accentInk: '#ffffff',
+  accent: '#245ca6', accentHover: '#1d4a85', accentDeep: '#1d4a85', accentText: '#1d4a85', accentMid: '#215396', accentInk: '#ffffff',
   accent50: '#f6f8fb', accent100: '#edf2f8', accent200: '#e0e8f3', accent300: '#9fb7d8', accent400: '#7c9dca',
-  shell: '#111111', shellActive: 'rgba(36,92,166,.18)', ring: '0 0 0 3px rgba(36,92,166,.45)',
+  shell: '#111111', shellActive: 'rgba(36,92,166,.18)', ring: '0 0 0 3px rgba(36,92,166,.45)', shellMark: '#00a5c0',
 };
 
 const instance: Instance = {
@@ -37,6 +38,7 @@ const instance: Instance = {
     },
   },
   starters: {
+    swatchNames: ['Brand blue', 'Navy'],
     studioRows: {
       podcast: [['Chapter 1 · 0:00', 'Your topic'], ['Host', 'Your opening question'], ['Guest', 'Your answer']],
       game: [['Concept', 'Your topic', 'Win: your winning condition'], ['Round 1', 'Your first scene', 'Your first answer']],

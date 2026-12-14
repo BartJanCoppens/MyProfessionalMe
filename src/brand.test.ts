@@ -36,7 +36,8 @@ describe('brand', () => {
     const root = document.documentElement;
     applyBrand(clearstream.brand, clearstream.font, root, clearstream.radius);
     expect(root.style.getPropertyValue('--brand-accent')).toBe('#245ca6');
-    expect(root.style.getPropertyValue('--brand-accent-hover')).toBe('#00a5c0');
+    expect(root.style.getPropertyValue('--brand-accent-hover')).toBe('#1d4a85');
+    expect(root.style.getPropertyValue('--brand-shell-mark')).toBe('#00a5c0');
     expect(root.style.getPropertyValue('--font-sans')).toContain("'Barlow'");
     expect(document.head.querySelector('link')?.getAttribute('href')).toBe('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap');
     expect(root.style.getPropertyValue('--radius-md')).toBe('10px');
