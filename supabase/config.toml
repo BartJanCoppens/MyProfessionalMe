@@ -433,9 +433,9 @@ import_map = "./functions/voice/deno.json"
 entrypoint = "./functions/voice/index.ts"
 
 # The Clearstream instance's own Supabase project (Clearstream plan, Task B.2). `supabase config push --project-ref <ref>` applies
-# the top-level values with these overrides when the ref equals project_id below. Replace the 20-letter placeholder with the new ref (the CLI rejects any other shape, so this one is valid but matches no project).
+# the top-level values with these overrides when the ref equals project_id below. The project is myprofessionalme-clearstream (West EU Paris).
 [remotes.clearstream]
-project_id = "clearstreamplacehold"
+project_id = "mfznpswabmnmfdpulszi"
 
 [remotes.clearstream.auth]
 site_url = "https://myprofessionalme-clearstream.vercel.app"

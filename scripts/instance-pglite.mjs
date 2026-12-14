@@ -20,7 +20,7 @@ try { await runMigrations(db, root); } catch (e) { console.error(e.message); pro
 await db.exec('alter table public.user_roles disable trigger user; delete from auth.users; alter table public.user_roles enable trigger user;');
 await db.exec(`create schema supabase_migrations;
   create table supabase_migrations.schema_migrations (version text primary key, name text, statements text[]);
-  insert into supabase_migrations.schema_migrations values ('20261030210558', 'auth_and_roles', array['create table private.bootstrap_admins (email text)']);`);
+  insert into supabase_migrations.schema_migrations values ('20261030210558', 'auth_and_roles', array['-- Consulting: a statement that names the first company']);`);
 
 const results = [];
 const check = (name, ok, detail = '') => { results.push(ok); console.log((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : ' | ' + detail)); };
@@ -45,7 +45,7 @@ const stage = (await db.query('select private.default_stage() as s')).rows[0].s;
 check('default_stage() is a stage of the instance', stage === instance.stages[1], String(stage));
 const nullStatements = (await db.query('select count(*)::int as n from supabase_migrations.schema_migrations where statements is not null')).rows[0].n;
 check('no migration statement is kept', nullStatements === 0, String(nullStatements));
-// Seeded content rows that the script leaves (Task B.2 scope): Phase C deletes what it does not copy, and then the scan must find nothing.
+// Accepted until Phase C (controller ruling, docs/decisions.md): seeded content the script leaves. Phase C deletes what it does not copy; Phase D (D.3) requires zero hits, so then empty this list.
 const PHASE_C_TABLES = ['public.learnings', 'public.knowledge_bundles', 'public.stock_looks'];
 const hits = (await db.query(scan)).rows;
 const outside = hits.filter((h) => !PHASE_C_TABLES.some((t) => h.location.startsWith(t + '.')));

@@ -35,6 +35,7 @@ Working folder: repo root.
 - For a policy or grant change, `npm run test:db` passes with a new case.
 
 ## Data & deploy
+- Clearstream instance: Supabase project `myprofessionalme-clearstream` (ref `mfznpswabmnmfdpulszi`, West EU Paris); config in `[remotes.clearstream]` of `supabase/config.toml`.
 - Supabase project `myprofessionalme` (ref `njhrxshysipssjyeyivm`, West EU Paris). Accounts, roles, learner data, catalogue, mappings and knowledge bundles live there.
 - No Docker. Apply with the CLI: `supabase db push`, `supabase config push`, `supabase functions deploy manage-users --use-api --project-ref njhrxshysipssjyeyivm`, and the same for `ai`, `voice` and `avatar`; `supabase secrets ... --project-ref <ref>`. Always name the project (`ai`, `voice` and `avatar` import `supabase/functions/_shared/`: redeploy all three when it changes). `ai` also needs the function secrets `INSTANCE_APP_NAME` and `INSTANCE_ORG_PHRASE`, set from the instance file's `appName` and `orgPhrase` before the deploy; a missing one fails the call. Run `supabase db advisors --linked` after schema changes.
 - Each new table needs `revoke all ... from anon, authenticated` plus minimal grants (this project still has Supabase's default grants). One permissive policy per table and action.
