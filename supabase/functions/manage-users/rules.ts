@@ -21,6 +21,6 @@ export function refusal(action: Action, caller: Caller, target: Target | null): 
 }
 
 // The reason a business line may not be given to a new user, or null when it is one of the reference rows (public.business_lines).
-export function lineIsKnown(line: string, rows: { name: string }[]): string | null {
+export function unknownLineReason(line: string, rows: { name: string }[]): string | null {
   return rows.some((r) => r.name === line) ? null : 'Choose a business line';
 }

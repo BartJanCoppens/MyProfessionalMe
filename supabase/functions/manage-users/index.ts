@@ -3,7 +3,7 @@
 //
 // Who may act: rules.ts (System Admin any user; Domain Admin their lines; General Admin password resets only).
 import { withSupabase } from '@supabase/server';
-import { lineIsKnown, refusal, type Action, type Caller } from './rules.ts';
+import { unknownLineReason, refusal, type Action, type Caller } from './rules.ts';
 
 // Mirrors supabase/config.toml: minimum_password_length = 12, lower_upper_letters_digits
 const PASSWORD_RULE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{12,}$/;
@@ -63,7 +63,7 @@ export default {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, 'Enter a valid email address');
       const { data: lines, error: linesError } = await admin.from('business_lines').select('name');
       if (linesError) return fail(500, 'Could not read the business lines');
-      const unknownLine = lineIsKnown(body.business_line, lines || []);
+      const unknownLine = unknownLineReason(body.business_line, lines || []);
       if (unknownLine) return fail(400, unknownLine);
       if (!manages(body.business_line)) return fail(403, 'You can only add users to your own business line');
       if (!PASSWORD_RULE.test(body.password || '')) return fail(400, PASSWORD_HINT);

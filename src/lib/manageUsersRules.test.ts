@@ -1,6 +1,6 @@
 // Who may manage whom through manage-users (FT-USR-RESET-GA). Pure rule shared by the edge function.
 import { describe, expect, it } from 'vitest';
-import { refusal, lineIsKnown } from '../../supabase/functions/manage-users/rules.ts';
+import { refusal, unknownLineReason } from '../../supabase/functions/manage-users/rules.ts';
 
 const system = { isSystem: true, isGeneral: false, domains: [] as string[] };
 const general = { isSystem: false, isGeneral: true, domains: [] as string[] };
@@ -32,9 +32,9 @@ describe('manage-users rules', () => {
 
 describe('the business line given to create', () => {
   const rows = [{ name: 'Alpha' }, { name: 'Beta' }];
-  it('is known when it is one of the reference rows', () => { expect(lineIsKnown('Beta', rows)).toBeNull(); });
+  it('is known when it is one of the reference rows', () => { expect(unknownLineReason('Beta', rows)).toBeNull(); });
   it('is refused when the reference rows do not have it', () => {
-    expect(lineIsKnown('Gamma', rows)).toBe('Choose a business line');
-    expect(lineIsKnown('Alpha', [])).toBe('Choose a business line');
+    expect(unknownLineReason('Gamma', rows)).toBe('Choose a business line');
+    expect(unknownLineReason('Alpha', [])).toBe('Choose a business line');
   });
 });
