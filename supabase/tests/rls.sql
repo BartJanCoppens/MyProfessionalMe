@@ -1,4 +1,4 @@
--- Row-level security checks. Runs in one transaction and rolls back: supabase db query --linked -f supabase/tests/rls.sql
+-- Row-level security checks. One transaction, rolled back: npm run test:db (supabase/tests/run.sh). On another project run.sh adds fixture-prelude.sql after "begin;".
 begin;
 create temp table results (n serial, check_name text, expected text, actual text) on commit drop;
 grant all on results to authenticated, anon; grant usage, select on sequence results_n_seq to authenticated, anon;

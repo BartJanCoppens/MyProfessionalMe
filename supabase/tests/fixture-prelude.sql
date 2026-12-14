@@ -4,39 +4,17 @@
 insert into public.business_lines (name, position) values ('Consulting', 100), ('Audit', 101), ('Tax & Legal', 102) on conflict do nothing;
 insert into public.career_stages (name, position) values ('Analyst', 100), ('Consultant', 101), ('Senior consultant', 102), ('Manager', 103),
   ('Senior manager', 104), ('Director', 105), ('Partner', 106) on conflict do nothing;
--- Seed trajectories T1..T3 (copied from 20261117170000_trajectories.sql; an instance file may delete them).
+-- TEST FIXTURES, not the first company's seed: stand-ins that match only what the checks pin (ids, enrol mode, step
+-- count, kinds and prerequisites, the first audience map, T3's credential and issuer). An instance file deletes the real ones.
 insert into public.trajectories (id, name, issuer, credential, enrol, months, valid_months, renewal, cost, status, business_line, steps, maps) values
-  ('T1', 'ITAA accreditation', 'ITAA', 'Certified tax adviser (ITAA)', 'auto', 36, 12,
-   'Yearly permanent education, logged as ITAA units', 'Firm pays the exam fee; study leave for the exam days', 'live', 'Tax & Legal',
-   '[{"id":"s1","k":"learn","lid":"L16","win":3,"req":true,"pre":null},
-     {"id":"s2","k":"learn","lid":"L5","win":6,"req":true,"pre":null},
-     {"id":"s3","k":"learn","lid":"L31","win":6,"req":true,"pre":null},
-     {"id":"s4","k":"elect","opts":["L18","L19","L12"],"pick":1,"win":18,"req":true,"pre":null},
-     {"id":"s5","k":"learn","lid":"L60","win":12,"req":false,"pre":null},
-     {"id":"s6","k":"evidence","title":"Traineeship log signed by your traineeship supervisor","hours":0,"win":30,"req":true,"pre":null},
-     {"id":"s7","k":"check","title":"Counsellor reviews the traineeship log","hours":0,"win":32,"req":true,"pre":"s6"},
-     {"id":"s8","k":"learn","lid":"L62","win":34,"req":false,"pre":null},
-     {"id":"s9","k":"exam","title":"ITAA aptitude exam","hours":4,"win":36,"req":true,"pre":"s7"}]',
+  ('T1', 'Fixture auto trajectory', 'Fixture', 'Fixture credential', 'auto', 36, 12, 'Fixture', 'Fixture', 'live', 'Tax & Legal',
+   '[{"id":"s1","k":"learn","lid":"L18","win":2,"req":true,"pre":null},{"id":"s2","k":"learn","lid":"L18","win":3,"req":true,"pre":null},{"id":"s3","k":"learn","lid":"L18","win":4,"req":true,"pre":null},{"id":"s4","k":"learn","lid":"L18","win":5,"req":true,"pre":null},{"id":"s5","k":"learn","lid":"L18","win":6,"req":true,"pre":null},{"id":"s6","k":"evidence","title":"Fixture evidence","hours":0,"win":7,"req":true,"pre":null},{"id":"s7","k":"check","title":"Fixture check","hours":0,"win":8,"req":true,"pre":"s6"},{"id":"s8","k":"learn","lid":"L18","win":9,"req":true,"pre":null},{"id":"s9","k":"exam","title":"Fixture exam","hours":2,"win":10,"req":true,"pre":"s7"}]',
    '[["Tax & Legal","Consultant","mandatory"]]'),
-  ('T2', 'Azure data engineer', 'Microsoft', 'Microsoft Certified: Fabric Data Engineer Associate', 'approval', 9, 12,
-   'Free online renewal assessment on Microsoft Learn', 'Exam voucher paid by the firm after counsellor approval', 'live', null,
-   '[{"id":"s1","k":"learn","lid":"L23","win":2,"req":true,"pre":null},
-     {"id":"s2","k":"learn","lid":"L25","win":2,"req":true,"pre":null},
-     {"id":"s3","k":"learn","lid":"L26","win":5,"req":true,"pre":"s1"},
-     {"id":"s4","k":"elect","opts":["L35","L24"],"pick":1,"win":6,"req":false,"pre":null},
-     {"id":"s5","k":"learn","lid":"L63","win":4,"req":false,"pre":null},
-     {"id":"s6","k":"learn","lid":"L61","win":7,"req":false,"pre":"s3"},
-     {"id":"s7","k":"check","title":"Counsellor approves the exam voucher","hours":0,"win":7,"req":true,"pre":"s3"},
-     {"id":"s8","k":"exam","title":"Exam DP-700","hours":3,"win":9,"req":true,"pre":"s7"}]',
+  ('T2', 'Fixture approval trajectory', 'Fixture', 'Fixture credential', 'approval', 9, 12, 'Fixture', 'Fixture', 'live', null,
+   '[{"id":"s1","k":"learn","lid":"L18","win":2,"req":true,"pre":null},{"id":"s2","k":"learn","lid":"L18","win":3,"req":true,"pre":null},{"id":"s3","k":"learn","lid":"L18","win":4,"req":true,"pre":"s1"},{"id":"s4","k":"learn","lid":"L18","win":5,"req":true,"pre":null},{"id":"s5","k":"learn","lid":"L18","win":6,"req":true,"pre":null},{"id":"s6","k":"learn","lid":"L18","win":7,"req":true,"pre":"s3"},{"id":"s7","k":"check","title":"Fixture check","hours":0,"win":8,"req":true,"pre":"s3"},{"id":"s8","k":"exam","title":"Fixture exam","hours":2,"win":9,"req":true,"pre":"s7"}]',
    '[["tec:data","Consultant","advised"]]'),
-  ('T3', 'CSRD certified practitioner', 'Internal academy', 'CSRD practitioner · internal academy', 'open', 12, 24,
-   'Refresher module when the ESRS change', 'Internal; no fee', 'live', null,
-   '[{"id":"s1","k":"learn","lid":"L34","win":4,"req":false,"pre":null},
-     {"id":"s2","k":"learn","lid":"L18","win":6,"req":true,"pre":null},
-     {"id":"s3","k":"learn","lid":"L35","win":8,"req":true,"pre":null},
-     {"id":"s4","k":"evidence","title":"One double-materiality assessment on a client engagement","hours":0,"win":11,"req":true,"pre":"s2"},
-     {"id":"s5","k":"check","title":"Counsellor signs off the case","hours":0,"win":11,"req":true,"pre":"s4"},
-     {"id":"s6","k":"exam","title":"Case-based assessment with a CSRD panel","hours":2,"win":12,"req":true,"pre":"s5"}]',
+  ('T3', 'Fixture open trajectory', 'Internal academy', 'CSRD practitioner · internal academy', 'open', 12, 24, 'Fixture', 'Fixture', 'live', null,
+   '[{"id":"s1","k":"learn","lid":"L18","win":2,"req":true,"pre":null},{"id":"s2","k":"learn","lid":"L18","win":3,"req":true,"pre":null},{"id":"s3","k":"learn","lid":"L18","win":4,"req":true,"pre":null},{"id":"s4","k":"evidence","title":"Fixture evidence","hours":0,"win":5,"req":true,"pre":"s2"},{"id":"s5","k":"check","title":"Fixture check","hours":0,"win":6,"req":true,"pre":"s4"},{"id":"s6","k":"exam","title":"Fixture exam","hours":2,"win":7,"req":true,"pre":"s5"}]',
    '[["amb:sust","Senior consultant","advised"]]')
   on conflict (id) do nothing;
 
