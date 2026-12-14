@@ -431,3 +431,12 @@ enabled = true
 verify_jwt = true
 import_map = "./functions/voice/deno.json"
 entrypoint = "./functions/voice/index.ts"
+
+# The Clearstream instance's own Supabase project (Clearstream plan, Task B.2). `supabase config push --project-ref <ref>` applies
+# the top-level values with these overrides when the ref equals project_id below. Replace the 20-letter placeholder with the new ref (the CLI rejects any other shape, so this one is valid but matches no project).
+[remotes.clearstream]
+project_id = "clearstreamplacehold"
+
+[remotes.clearstream.auth]
+site_url = "https://myprofessionalme-clearstream.vercel.app"
+additional_redirect_urls = ["https://myprofessionalme-clearstream.vercel.app", "http://localhost:5173", "http://localhost:5179"]
