@@ -11,6 +11,7 @@ import type { CatalogueRow, PoolPassage } from './planPool';
 import type { Trajectory } from './trajectory';
 import { CHECK_POINTS, DEPTHS, MANUAL_FORMATS, PLAN_CAPS, PLAN_FORMATS, refKey } from './trajectoryPlan';
 import type { CitedSource, PlanBrief, PlanModule, PlanRecord, TrajectoryPlan } from './trajectoryPlan';
+import { INSTANCE } from '../instance';
 
 export const PLAN_PROMPT_VERSION = '1.1.0';
 export { PLAN_ASK };
@@ -21,7 +22,7 @@ export type PlanRequestInput = { trajectory: Trajectory; record: PlanRecord; poo
 // What the serialised plan and the removed titles may take of the request (the plan holds up to 25,000 characters by its own caps).
 const PLAN_JSON_CHARS = 12_000, REMOVED_CHARS = 80;
 
-const SYSTEM = `You help an admin of MyProfessionalMe, the learning platform of a consulting, audit, tax and legal firm, build the plan of a certification trajectory, in three stages.
+const SYSTEM = `You help an admin of ${INSTANCE.appName}, the learning platform of ${INSTANCE.orgPhrase}, build the plan of a certification trajectory, in three stages.
 1. Brief: ask at most 3 questions, then summarise the brief (goal, credential, issuer, audience, stage, line, level, hours budget, deadline, body rules, constraints, domain).
 2. Plan: propose modules from foundation to expert, each with goals, hours, material and the sources it rests on.
 3. Curate: revise the plan on request, changing only what was asked.

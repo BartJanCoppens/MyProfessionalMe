@@ -4,6 +4,7 @@
 import { PORTRAIT_KEYS } from '../reel/portraits';
 import type { PortraitKey } from '../reel/portraits';
 import { UUID } from '../../supabase/functions/_shared/aiGuard.ts';
+import { INSTANCE } from '../instance';
 
 // heygen_avatar_id / heygen_voice_id: a HeyGen stock avatar (and its HeyGen voice) for the live video; a look without an avatar id is "Portrait only".
 export type StockLook = { id: string; name: string; portrait: PortraitKey; color: string; licence: string; active: boolean; heygen_avatar_id?: string | null; heygen_voice_id?: string | null };
@@ -12,7 +13,7 @@ export type StockLookForm = { id?: string; name: string; portrait: PortraitKey; 
 export const HEYGEN_LICENCE = 'HeyGen stock avatar · no real colleague';
 export const liveVideoOf = (l: Pick<StockLook, 'heygen_avatar_id'>) => (l.heygen_avatar_id ? 'Live video' : 'Portrait only');
 
-export const DRAWN_LICENCE = 'Drawn in code for MyProfessionalMe · no real person · no third-party image';
+export const DRAWN_LICENCE = 'Drawn in code for ' + INSTANCE.appName + ' · no real person · no third-party image';
 export const blankLook = (): StockLookForm => ({ name: '', portrait: PORTRAIT_KEYS[0], color: '#2f7fc1', licence: DRAWN_LICENCE, heygen_avatar_id: '', heygen_voice_id: '' });
 
 export function stockLookProblem(f: StockLookForm): string | null {

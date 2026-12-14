@@ -196,8 +196,8 @@ function Sidebar({ vm, auth, teamOverdue, canPick, onPick, onBackToMe }: { vm: V
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '20px 20px 14px', flex: 'none' }}>
         <BrandMark />
         <div>
-          <div style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.1, color: '#fff' }}>MyProfessionalMe</div>
-          <div style={{ fontSize: 11, color: '#858c82', letterSpacing: '.04em', textTransform: 'uppercase' }}>Learning &amp; growth</div>
+          <div style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.1, color: '#fff' }}>{INSTANCE.appName}</div>
+          <div style={{ fontSize: 11, color: '#858c82', letterSpacing: '.04em', textTransform: 'uppercase' }}>{INSTANCE.tagline}</div>
         </div>
       </div>
       {/* Only the middle scrolls: the brand above and who you are (and who is signed in) below stay in place. */}

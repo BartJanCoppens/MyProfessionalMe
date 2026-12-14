@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Banner, BrandMark, Button, Field, Input, LinkButton } from '../ds';
+import { INSTANCE } from '../instance';
 import { manageUsers, PASSWORD_HINT, PASSWORD_RULE, supabase } from '../lib/supabase';
 
 function Frame({ title, lead, children }: { title: string; lead: ReactNode; children: ReactNode }) {
@@ -10,8 +11,8 @@ function Frame({ title, lead, children }: { title: string; lead: ReactNode; chil
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <BrandMark />
           <div>
-            <div style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.1 }}>MyProfessionalMe</div>
-            <div style={{ fontSize: 11, color: '#8b918a', letterSpacing: '.04em', textTransform: 'uppercase' }}>Learning &amp; growth</div>
+            <div style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.1 }}>{INSTANCE.appName}</div>
+            <div style={{ fontSize: 11, color: '#8b918a', letterSpacing: '.04em', textTransform: 'uppercase' }}>{INSTANCE.tagline}</div>
           </div>
         </div>
         <div style={{ background: '#fff', border: '1px solid #e1e5dc', borderRadius: 6, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
