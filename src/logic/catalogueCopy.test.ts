@@ -41,6 +41,9 @@ describe('classifyLearning', () => {
     expect(classifyLearning(learning({ why: 'Managing up and Manager-level' }), rules).reason).toContain('Manager');
     expect(classifyLearning(learning({ why: 'Managing your time' }), rules).list).toBe('copy');
   });
+  it('names a word once when a line name and consult* both match', () => {
+    expect(classifyLearning(learning({ why: 'Consulting seniors' }), rules).reason).toBe('text matches "Consulting"');
+  });
   it('reads the content text too', () => {
     expect(classifyLearning(learning({ content: { cards: [['ITAA exam', 'x']] } }), rules).list).toBe('exclude');
   });

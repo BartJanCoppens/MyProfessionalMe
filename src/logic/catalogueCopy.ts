@@ -54,7 +54,8 @@ function exclusionHits(text: string, rules: CopyRules): string[] {
     ...rules.excludeWordsAnyCase.filter((w) => wholeWord(w, 'i').test(text)),
   ];
   const consult = rules.consultPrefix ? text.match(new RegExp(WORD_START + 'consult\\p{L}*', 'iu')) : null;
-  return consult ? [...hits, consult[0]] : hits;
+  const all = consult ? [...hits, consult[0]] : hits;
+  return all.filter((h, i) => all.findIndex((o) => o.toLowerCase() === h.toLowerCase()) === i);
 }
 
 const MEDIA_PATH = new RegExp(WORD_START + 'media/', 'u');
