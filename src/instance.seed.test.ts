@@ -16,6 +16,7 @@ describe('the clearstream seed', () => {
     expect(Object.values(clearstream.audienceMaps).flat()).toEqual([]);
   });
   it('holds no scripted copilot example (they name the first company\'s learnings and facts)', () => expect(clearstream.copilotScripts).toEqual([]));
+  it('holds no scripted growth-chat example', () => expect(clearstream.chatScripts).toEqual([]));
   it('names none of the first company\'s lines, stages or bodies', () => {
     const text = JSON.stringify({ ...clearstream, bundles: clearstream.bundles(() => []) });
     ['Consulting', 'Tax & Legal', 'Audit', 'Consultant', 'Partner', 'ITAA', 'ACCA', 'IBR', 'Belgian', 'Delcroix'].forEach((w) => expect(text).not.toContain(w));
@@ -31,6 +32,7 @@ describe('the clearstream seed', () => {
 describe('the myprofessionalme seed', () => {
   it('keeps the consulting and tax topic groups', () => expect(mpm.topicGroups.map((g) => g[0])).toEqual(['cons', 'tax', 'ind']));
   it('keeps the three scripted copilot examples, in order', () => expect(mpm.copilotScripts.map((c) => c[0].source)).toEqual(['business dev|bizdev|sell', 'energy', 'public|lighter|light']));
+  it('keeps the scripted energy answer of the growth chat', () => expect(mpm.chatScripts.map((c) => c[0].source)).toEqual(['energy']));
   it('keeps its catalogue', () => expect(mpm.learn.length).toBe(57));
 });
 

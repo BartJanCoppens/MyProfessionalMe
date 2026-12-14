@@ -13,6 +13,8 @@ import { LibraryScreen } from './screens/Library';
 import AdminMappingScreen from './screens/Mapping';
 import UsersScreen from './screens/Users';
 import { readConfig } from './config';
+import { STUDIOS } from './studioData';
+import { INSTANCE } from './instance';
 
 vi.mock('#instance', async () => ({ default: (await import('../supabase/functions/_shared/instances/clearstream.ts')).default }));
 vi.mock('#instance-seed', async () => ({ seed: (await import('../supabase/functions/_shared/instances/clearstream.seed.ts')).seed }));
@@ -73,6 +75,30 @@ describe('under the clearstream instance', () => {
     ].join('\n');
     ['Consulting', 'Tax & Legal', 'Audit', 'ITAA', 'IBR', 'Belgian', 'consulting, audit'].forEach((w) => expect(all, w).not.toContain(w));
     expect(all).toContain('Triparty Collateral Management');
+  });
+
+  it('the studio examples and the exam choices name none of the first company\'s topics', () => {
+    const subject = person({ businessLine: LINE, stage: 'Analyst' });
+    const create = { contributions: [], reviews: [], rules: [{ id: 1, user_id: 'u1', lines: [], formats: [], domains: [], audiences: [] }], policies: [], peers: 0 };
+    const formatOf = { podcast: 'Podcast', game: 'Game', flash: 'Flash cards', elearn: 'E-learning' } as const;
+    const texts = (Object.keys(formatOf) as (keyof typeof formatOf)[]).flatMap((id) => [0, 1, 2].map((step) => {
+      const nw = { line: LINE, aud: '', type: formatOf[id], title: '', dom: 'reg', lvl: '2', stage: 'Analyst', take: '', outline: [], sources: [], ai: false, aiNote: '' };
+      const h = harness({ subject, access: systemAdmin(), config: { businessLine: LINE }, state: { screen: 'create', create, createTab: 'new', nw, studio: { view: 'studio', step, id } } as never });
+      const { container } = render(<CreateScreen c={h.vm().create!} />);
+      const shown = container.textContent + ' ' + Array.from(container.querySelectorAll('input,textarea')).map((e) => (e as HTMLInputElement).placeholder + ' ' + (e as HTMLInputElement).value).join(' ');
+      cleanup();
+      return shown;
+    }));
+    const text = texts.join('\n') + '\n' + STUDIOS.filter((d) => d.id in formatOf).flatMap((d) => d.items.map((i) => JSON.stringify(i))).join('\n') + INSTANCE.copy.examLinks.join(' ');
+    ['Pillar Two', 'VAT', 'Belgian', 'Azure', 'Energy'].forEach((w) => expect(text, w).not.toContain(w));
+    expect(text).toContain('Your topic');
+  });
+
+  it('the growth chat and the curriculum copilot name no energy topic', () => {
+    const h = harness({ subject: person({ businessLine: LINE, stage: 'Analyst' }), access: systemAdmin(), config: { businessLine: LINE } });
+    const vm = h.vm();
+    const all = JSON.stringify([vm.chatPrompts.map((p) => p.label), vm.cpPrompts.map((p) => p.label), h.L().scripted('the energy client'), h.L().scriptedCp('energy seniors')]);
+    expect(all).not.toMatch(/energy/i);
   });
 
   it('readConfig falls back to the instance line, and there is no line-access entry', () => {

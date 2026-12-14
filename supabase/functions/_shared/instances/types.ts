@@ -6,11 +6,24 @@ export type Brand = {
 };
 
 // Text the instance words differently: the choices and example ideas of the studios that name a company's own exams and topics.
+// One example row of a studio: [label, text] or [label, text, second text]; what each means depends on the studio.
+export type StudioRow = [string, string] | [string, string, string];
+
 export type InstanceCopy = {
   // The "link to a trajectory exam" choices of the flash card and exam studio.
   examLinks: readonly string[];
   // The example idea and title of the studios whose example names a topic of one company (by studio id).
   studioIdeas: Record<'podcast' | 'game' | 'flash' | 'elearn', { idea: string; title: string }>;
+};
+
+// The example rows and chat prompts that name a company's own topics (kept apart from `copy`, which is words).
+export type InstanceStarters = {
+  // The example rows of the studios named in studioIdeas.
+  studioRows: Record<'podcast' | 'game' | 'flash' | 'elearn', StudioRow[]>;
+  // The prompt chips of the growth chat (My profile) and of the curriculum copilot, and the example the copilot's fallback answer gives.
+  growthPrompts: readonly string[];
+  copilotPrompts: readonly string[];
+  copilotExample: string;
 };
 
 // key, name, reach (people; null while not known)
@@ -35,6 +48,7 @@ export type Instance = {
   lineAccess: { key: 'tl'; label: string } | null;
   issuers: readonly string[];
   copy: InstanceCopy;
+  starters: InstanceStarters;
   brand: Brand;
   font: { family: string; href: string | null };
   // Corner radii for the --radius-md and --radius-lg tokens; left out, the token files' values stay.

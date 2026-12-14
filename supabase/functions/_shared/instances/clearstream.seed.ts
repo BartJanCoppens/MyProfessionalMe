@@ -19,4 +19,5 @@ export const seed: InstanceSeed = {
   programOf: { 'Internal academy': 'Internal academy', Coursera: 'Coursera / edX', edX: 'Coursera / edX', 'Microsoft Learn': 'Microsoft Learn', 'O’Reilly': 'Books · O’Reilly, Perlego', Perlego: 'Books · O’Reilly, Perlego', Coaching: 'Mentoring / coaching' },
   bundles: () => [],
   copilotScripts: [],
+  chatScripts: [],
 };

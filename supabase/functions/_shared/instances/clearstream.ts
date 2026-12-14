@@ -27,7 +27,7 @@ const instance: Instance = {
   lineAccess: null,
   issuers: ['ICMA', 'ISLA', 'Internal academy', 'Microsoft', 'Other'],
   copy: {
-    examLinks: ['Azure data engineer', 'None'],
+    examLinks: ['None'],
     // Hypothetical examples of how to use each studio: no facts about Clearstream.
     studioIdeas: {
       podcast: { idea: 'How a team hands over a task so nothing gets lost', title: 'A clear handover' },
@@ -35,6 +35,17 @@ const instance: Instance = {
       flash: { idea: 'Key terms for a new joiner', title: 'Key terms for a new joiner' },
       elearn: { idea: 'Writing a clear status update for a colleague or client', title: 'Writing a clear status update' },
     },
+  },
+  starters: {
+    studioRows: {
+      podcast: [['Chapter 1 · 0:00', 'Your topic'], ['Host', 'Your opening question'], ['Guest', 'Your answer']],
+      game: [['Concept', 'Your topic', 'Win: your winning condition'], ['Round 1', 'Your first scene', 'Your first answer']],
+      flash: [['Card', 'Your term', 'Your definition'], ['Card', 'Your second term', 'Your second definition']],
+      elearn: [['Lesson 1', 'Your topic', 'One sentence on what it covers'], ['Lesson 2', 'Your second topic', 'One sentence on what it covers']],
+    },
+    growthPrompts: ['Where could I be in five years?', 'What do my evaluations say?'],
+    copilotPrompts: ['Where does a learning arrive twice?'],
+    copilotExample: '“people at one stage” or “a learning you want to add”',
   },
   brand: CLEARSTREAM_BRAND,
   // Barlow is an open font (SIL OFL) that stands in for Clearstream's licensed DIN Pro; it loads from Google Fonts by URL and no font file is kept here.

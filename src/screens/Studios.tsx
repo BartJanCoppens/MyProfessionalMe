@@ -8,6 +8,7 @@ import ChipGroup from './ChipGroup';
 import { Confirm, Problems } from './CreateShared';
 import { DraftRows, Produce, Shape } from './StudioSteps';
 import { Preview } from './studioPreviews';
+import { INSTANCE } from '../instance';
 
 type CS = NonNullable<VM['create']>;
 const col = { display: 'flex', flexDirection: 'column' as const, gap: 14 };
@@ -41,7 +42,7 @@ function Idea({ c }: { c: CS }) {
     <>
       {c.studio.formats.length > 1 && <ChipGroup heading="What are you making?" ariaLabel="Format" chips={c.studio.formats.map((f) => ({ ...f, key: f.label }))} />}
       <Field label="Title" hint="Say what people will be able to do, in under 60 characters.">
-        <Input value={nw.title} onChange={c.nwSetTitle} placeholder="e.g. Belgian VAT invoice essentials" aria-label="Title" />
+        <Input value={nw.title} onChange={c.nwSetTitle} placeholder={'e.g. ' + INSTANCE.copy.studioIdeas.flash.title} aria-label="Title" />
       </Field>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12 }}>
         <Field label="Domain"><Select options={c.domainOptions} value={nw.dom} onChange={c.nwSetDom} aria-label="Domain" /></Field>

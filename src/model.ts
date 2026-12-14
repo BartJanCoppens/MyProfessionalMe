@@ -623,7 +623,7 @@ export class Logic {
       ambitions, interests,
       chat: ([{ role: 'assistant', text: this.greeting() }] as ChatMsg[]).concat(this.myChat()), chatBusy: s.chatBusy, chatInput: s.chatInput, setChatInput: (e: ChangeEvent<HTMLInputElement>) => this.setState({ chatInput: e.target.value }),
       chatKey: (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') this.send(s.chatInput); }, sendChat: () => this.send(s.chatInput),
-      chatPrompts: ['Where could I be in five years?', 'I enjoyed the energy client most', 'What do my evaluations say?'].map((l) => ({ label: l, send: () => this.send(l) })),
+      chatPrompts: INSTANCE.starters.growthPrompts.map((l) => ({ label: l, send: () => this.send(l) })),
       chatSub: this.aiLabel('profile_chat') + ' · reads your projects and profiles · saves nothing until you confirm',
       hasProposal: !!pp, proposalItems, saveProposal: () => this.saveProposal(), dropProposal: () => this.setState({ proposal: null }),
       // team
@@ -718,7 +718,7 @@ export class Logic {
     const t = text.toLowerCase();
     if (t.includes('five years') || t.includes('5 years')) return { reply: 'Picture a normal week five years from now: which clients, which kind of work, and how much of it is leading others? Your answer is a good start for an ambition.', interests: [], ambition: null };
     if (t.includes('evaluation')) return { reply: 'No project evaluations are on file yet. Once the performance tool is connected I can summarise the themes they repeat. Meanwhile, what feedback from your last project do you remember most?', interests: [], ambition: null };
-    if (t.includes('energy')) return { reply: 'Energy-transition work is a clear direction. Shall I save it as an ambition for the next three years? It pulls Industry & market, Regulations and Technology into your ambitions cloud.', interests: [], ambition: { text: 'Work mainly with energy-transition clients', horizon: '3 years', domains: ['ind', 'reg', 'tec'] } };
+    for (const [pattern, answer] of seed.chatScripts) if (pattern.test(t)) return answer;
     const k = KEYWORDS.find((x) => t.includes(x[0]) && !this.privateData().interests.some((i) => i.label === x[1]));
     if (k) return { reply: 'That sounds like a real interest. I can save “' + k[1] + '” to your profile; it adds ' + (DOMAINS.find((d) => d[0] === k[2]) || [])[1] + ' to your ambitions cloud. What draws you to it?', interests: [{ label: k[1], domain: k[2] }], ambition: null };
     return { reply: 'Noted. What part of that would you want more of next year: the analysis, the client conversation, or leading the team?', interests: [], ambition: null };
@@ -822,7 +822,7 @@ export class Logic {
       return { reply: hits.length ? 'These arrive twice for anyone in both audiences: ' + hits.slice(0, 3).join('; ') + '. Business-line mappings already reach everyone, so the narrower copy can usually go.' : 'Nothing arrives twice at the same stage right now.', ops: has('ind:whole', 'L2') ? [{ op: 'remove', aud: 'ind:whole', lid: 'L2' }] : [] };
     }
     for (const [pattern, answer] of seed.copilotScripts) if (pattern.test(t)) return answer(has);
-    return { reply: 'I can add, remove or re-weight learnings for any audience. Name the audience and the stage, for example “Energy & utilities seniors” or “people with a people-leader ambition”.', ops: [] };
+    return { reply: 'I can add, remove or re-weight learnings for any audience. Name the audience and the stage, for example ' + INSTANCE.starters.copilotExample + '.', ops: [] };
   }
   async askCp(raw: string) {
     const text = (raw || '').trim(); if (!text || this.state.cpBusy) return;
@@ -952,7 +952,7 @@ export class Logic {
       cpHasReply: !!s.cpReply, cpReply: s.cpReply, cpHasOps: cpOps.length > 0, cpOps,
       cpApply: () => { const n = cpOpsP.length; this.applyOps(cpOpsP, n + ' change' + (n > 1 ? 's' : '') + ' applied · publish to apply'); this.setState({ cpOpsP: null }); }, cpDrop: () => this.setState({ cpOpsP: null }),
       cpMode: this.aiLabel('curriculum_copilot'), readTag: rd ? (rd.ai ? 'AI reading' : 'Scripted reading') : '',
-      cpPrompts: ['What do Energy seniors still miss?', 'Where does a learning arrive twice?', 'Draft a path for the Business developer ambition'].map((l) => ({ label: l, send: () => this.askCp(l) })),
+      cpPrompts: INSTANCE.starters.copilotPrompts.map((l) => ({ label: l, send: () => this.askCp(l) })),
       pz: { ...pz, trjRows: personTrajectories(s.trjs, [P[4].bl || this.bl(), ...audiencesOf(this)], P[3]) },
       readAs: () => this.readAs(P, stk), readBusy: s.readBusy, readLabel: s.readBusy ? 'Reading the stack' : 'Read it as ' + P[1], read: rd || null, readHead: 'As ' + P[2] + ' would read it',
     };

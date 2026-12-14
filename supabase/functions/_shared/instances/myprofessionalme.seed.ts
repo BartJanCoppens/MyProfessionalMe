@@ -156,7 +156,12 @@ const COPILOT_SCRIPTS: InstanceSeed['copilotScripts'] = [
   [/public|lighter|light/, (has) => ({ reply: 'Public sector has no mappings yet, so analysts there only receive the business-line path. A light start is one advised item on reading annual accounts; nothing mandatory.', ops: has('ind:public', 'L31') ? [] : [{ op: 'add', aud: 'ind:public', lid: 'L31', stage: 'Analyst', ob: 'advised' }] })],
 ];
 
+// The scripted answers of the growth chat, tried in order after the generic ones.
+const CHAT_SCRIPTS: InstanceSeed['chatScripts'] = [
+  [/energy/, { reply: 'Energy-transition work is a clear direction. Shall I save it as an ambition for the next three years? It pulls Industry & market, Regulations and Technology into your ambitions cloud.', interests: [], ambition: { text: 'Work mainly with energy-transition clients', horizon: '3 years', domains: ['ind', 'reg', 'tec'] } }],
+];
+
 export const seed: InstanceSeed = {
   learn: LEARN, lineMaps: LINE_MAPS_SEED, audienceMaps: AUD_MAPS_SEED, outcomes: OUTCOMES, signals: SIGNALS, keywords: KEYWORDS, importResults: IMPORT_RESULTS,
-  media: MEDIA, publication: PUB, topicGroups: TOPIC_GROUPS, programs: PROGRAMS, programOf: PROGRAM_OF, bundles, copilotScripts: COPILOT_SCRIPTS,
+  media: MEDIA, publication: PUB, topicGroups: TOPIC_GROUPS, programs: PROGRAMS, programOf: PROGRAM_OF, bundles, chatScripts: CHAT_SCRIPTS, copilotScripts: COPILOT_SCRIPTS,
 };
