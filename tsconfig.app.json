@@ -20,7 +20,13 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+
+    /* The instance chosen at build time; vite.config.ts resolves the same names */
+    "paths": {
+      "#instance": ["./supabase/functions/_shared/instances/myprofessionalme.ts"],
+      "#instance-seed": ["./supabase/functions/_shared/instances/myprofessionalme.seed.ts"]
+    }
   },
   "include": ["src"]
 }

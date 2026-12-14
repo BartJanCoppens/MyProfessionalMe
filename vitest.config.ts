@@ -3,7 +3,7 @@ import viteConfig from './vite.config.ts';
 
 // Unit and component tests. Nothing here reaches Supabase: src/test/setup.ts swaps the client for an in-memory fake.
 // The env gives src/lib/supabase.ts the variables it requires, so tests also run in a checkout without .env.local.
-export default mergeConfig(viteConfig, defineConfig({
+export default defineConfig((env) => mergeConfig(viteConfig(env), {
   test: {
     include: ['src/**/*.test.{ts,tsx}'],
     // Screen tests are slow under parallel load; 5 s (the default) made `npm test` flaky as a release gate.
