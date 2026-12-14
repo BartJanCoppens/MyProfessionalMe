@@ -15,10 +15,10 @@ export const TARGET = [4,3,3,4,3,3,2,3,3];
 // id,title,dom,lvl,format,source,hours,cpd,due,why (progress is per person, in Supabase)
 export const LEARN: Learn[] = [...seed.learn];
 // Seed mappings count only where the instance has the line and the stage; every instance line gets an entry, empty if it has no seed.
-const seedMaps = (seed: Record<string, Mapping[]>, keys: string[]): Record<string, Mapping[]> =>
-  Object.fromEntries(keys.map((k) => [k, (seed[k] || []).filter((m) => STAGES.includes(m[1]))]));
-export const MAPS0: Record<string, Mapping[]> = seedMaps(seed.lineMaps, BLS)
-export const OUTCOMES: Record<string, string[]> = seed.outcomes;;
+const seedMaps = (maps: Record<string, Mapping[]>, keys: string[]): Record<string, Mapping[]> =>
+  Object.fromEntries(keys.map((k) => [k, (maps[k] || []).filter((m) => STAGES.includes(m[1]))]));
+export const MAPS0: Record<string, Mapping[]> = seedMaps(seed.lineMaps, BLS);
+export const OUTCOMES: Record<string, string[]> = seed.outcomes;
 export const FILL: Record<string, string> = { accepted:SUCCESS.base, 'in-progress':'#e0a100', submitted:'#2f7fc1', 'not-started':'#fff' };
 export const STATE_LABEL: Record<string, string> = { accepted:'Completed', 'in-progress':'In progress', submitted:'Awaiting counsellor', 'not-started':'Not started' };
 export const OB_TONE: Record<string, string> = { mandatory:'neutral', advised:'blue', chosen:'green', open:'muted' };
@@ -96,6 +96,7 @@ export const TOPICS: [string, string, [string, string][]][] = [
  ['tec','Technology',[['tec.data','Data & analytics'],['tec.cloud','Cloud'],['tec.ai','Generative AI']]],
  ['ppl','People & leadership',[['ppl.fb','Feedback & coaching'],['ppl.fac','Facilitation'],['ppl.pers','Personality frameworks']]]
 ];
+export const FIRST_TOPIC = TOPICS[0][2][0][0];
 export const TOPIC_BY: Record<string, { group: string; groupLabel: string; label: string }> = {}; TOPICS.forEach((g) => g[2].forEach((tp) => { TOPIC_BY[tp[0]] = { group: g[0], groupLabel: g[1], label: tp[1] }; }));
 export const RAG_PRESETS: Record<string, RagPreset> = {
  precise: { name:'Precise · cite everything', embed:'e5', chunk:'800', overlap:'10', topk:'5', hybrid:30, thresh:'0.70', rerank:true, gen:'sonnet', temp:'0', cite:'sentence' },

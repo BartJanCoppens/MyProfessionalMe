@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import * as data from '../data';
 
 describe('seed data', () => {
+  it('FIRST_TOPIC is the first topic of the first group', () => {
+    expect(data.FIRST_TOPIC).toBe(data.TOPICS[0][2][0][0]);
+    expect(data.TOPIC_BY[data.FIRST_TOPIC]).toBeDefined();
+  });
   it('holds no personal data about a seeded learner or their counsellor', () => {
     const text = JSON.stringify(Object.values(data).filter((v) => typeof v !== 'function'));
     expect(text).not.toMatch(/Lena|Mertens|Thomas/);

@@ -1,6 +1,6 @@
 // Knowledge library view-model (admin, design v3), split out of Logic.renderVals(). Bundles live in AppState for the session.
 import type { ChangeEvent, KeyboardEvent } from 'react';
-import { KB_ACCESS, KB_TYPES, RAG_OPTS, RAG_PRESETS, TOPIC_BY, TOPICS, isoDate, mkModels, ragOptLabel, slugify } from './data';
+import { FIRST_TOPIC, KB_ACCESS, KB_TYPES, RAG_OPTS, RAG_PRESETS, TOPIC_BY, TOPICS, isoDate, mkModels, ragOptLabel, slugify } from './data';
 import type { Logic } from './model';
 import { importBundle, okfFiles, rankHits, tarBytes, usablePassage } from './logic/okf';
 import { saveBundleNow, saveBundleSoon } from './lib/contentStore';
@@ -85,7 +85,7 @@ function kbScreen(L: Logic) {
   });
 
   // With no bundles at all the screen stays in list mode; the detail is computed from an empty stand-in nobody sees.
-  const b = B.find((x) => x.id === s.kbSel) || B[0] || { id: '', name: '', owner: '', topic: TOPICS[0][2][0][0], topics2: [], desc: '', access: 'admins', fresh: '12', status: 'draft', updated: '', usedBy: 0, tags: [], sugg: [], models: mkModels(['precise']), sources: [], chunks: [], concepts: [], line: null };
+  const b = B.find((x) => x.id === s.kbSel) || B[0] || { id: '', name: '', owner: '', topic: FIRST_TOPIC, topics2: [], desc: '', access: 'admins', fresh: '12', status: 'draft', updated: '', usedBy: 0, tags: [], sugg: [], models: mkModels(['precise']), sources: [], chunks: [], concepts: [], line: null };
   const editable = L.canEditLine(b.line), readOnlyNote = L.lineName(b.line) + ' bundle · read-only for you; ' + L.whoEdits(b.line) + '.';
   const up = (patch: Partial<Bundle> | ((x: Bundle) => Partial<Bundle>)) => (editable ? patchBundle(L, b.id, patch) : L.say(readOnlyNote));
   const st = ST[b.status], files = okfFiles(b), fsel = files.find((f) => f.path === s.kbFile) || files[0];
@@ -137,7 +137,7 @@ function kbScreen(L: Logic) {
     kbNew: () => {
       const id = 'B' + Date.now();
       const line = L.editableLines()[0] || null;
-      const nb = addBundle(L, { id, name: 'New bundle', owner: (line || 'Firm-wide') + ' · admin', topic: TOPIC_BY[s.kbTopic] ? s.kbTopic : TOPICS[0][2][0][0], topics2: [], desc: '', access: 'admins', fresh: '12', status: 'draft', updated: '31 Oct 2026', usedBy: 0, tags: [], sugg: [], models: mkModels(['precise']), sources: [], chunks: [], concepts: [], line });
+      const nb = addBundle(L, { id, name: 'New bundle', owner: (line || 'Firm-wide') + ' · admin', topic: TOPIC_BY[s.kbTopic] ? s.kbTopic : FIRST_TOPIC, topics2: [], desc: '', access: 'admins', fresh: '12', status: 'draft', updated: '31 Oct 2026', usedBy: 0, tags: [], sugg: [], models: mkModels(['precise']), sources: [], chunks: [], concepts: [], line });
       L.setState((st2) => ({ bundles: [nb].concat(st2.bundles),
         kbSel: id, kbOpen: true, kbEdit: true, kbTab: 'overview', kbFile: 'index.md', kbModel: null, ...fresh }));
     },
