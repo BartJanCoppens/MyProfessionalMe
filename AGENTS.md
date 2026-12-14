@@ -24,8 +24,8 @@ Working folder: repo root.
 - Inline style objects on the token values. No Tailwind.
 - `Logic` is rebuilt every render; after an `await` use the functional `setState((s) => ...)` form.
 - No seeded persona or fictional colleagues: data comes from the subject. `src/logic/noPersona.test.ts` fails if the old names return. Avatar-practice characters in `AVATARS` are role-play content and stay.
-- Career stages: `STAGES` (`src/data.ts`) and the `public.career_stage` enum must match; change both, keep `STAGE_FR` summing to 1. The design has five stages; do not copy its `STAGES` back.
-- Business lines are Consulting, Audit and Tax & Legal. Audit replaced the design's Advisory on purpose; keep it when pulling design changes.
+- Business lines and career stages are per instance, in `supabase/functions/_shared/instances/<id>.ts` (checked by `instance.test.ts` and `scripts/check-instance.ts` against the database); keep `STAGE_FR` summing to 1. The design has five stages and Advisory: do not copy its `STAGES` or lines back.
+- No migration names a line or stage (`migrationValues.sync.test.ts`); the reference tables are seeded from the database's own data.
 - Learners see published learnings only. Readiness counts accepted hours only. Owner decisions: `docs/product/user-journeys-and-epics.md`; next steps: `docs/product/functional-design.md`.
 - Rules mirrored in code and SQL (evidence and completion in `src/logic/record.ts`, `CLIENT_WORDS`, `canEditLine`) change together; `src/logic/record.sync.test.ts` checks the migration.
 - One AI path: `complete()` in `src/lib/ai.ts`. A failure never falls through to another source. Never label scripted output as AI.
@@ -36,7 +36,7 @@ Working folder: repo root.
 
 ## Data & deploy
 - Supabase project `myprofessionalme` (ref `njhrxshysipssjyeyivm`, West EU Paris). Accounts, roles, learner data, catalogue, mappings and knowledge bundles live there.
-- No Docker. Apply with the CLI: `supabase db push`, `supabase config push`, `supabase functions deploy manage-users --use-api`, `supabase functions deploy ai --use-api`, `supabase functions deploy voice --use-api`, `supabase functions deploy avatar --use-api` (`ai`, `voice` and `avatar` import `supabase/functions/_shared/`: redeploy all three when it changes). Run `supabase db advisors --linked` after schema changes.
+- No Docker. Apply with the CLI: `supabase db push`, `supabase config push`, `supabase functions deploy manage-users --use-api --project-ref njhrxshysipssjyeyivm`, and the same for `ai`, `voice` and `avatar`; `supabase secrets ... --project-ref <ref>`. Always name the project (`ai`, `voice` and `avatar` import `supabase/functions/_shared/`: redeploy all three when it changes). `ai` also needs the function secrets `INSTANCE_APP_NAME` and `INSTANCE_ORG_PHRASE`, set from the instance file's `appName` and `orgPhrase` before the deploy; a missing one fails the call. Run `supabase db advisors --linked` after schema changes.
 - Each new table needs `revoke all ... from anon, authenticated` plus minimal grants (this project still has Supabase's default grants). One permissive policy per table and action.
 - Roles: System Admin, Domain Admin (per business line), General Admin. Enforcement is in RLS, `private.*` helpers and `manage-users`; the UI only hides. Sign-up is closed; `[auth.email] enable_signup` must stay `true`.
 - Ship with `vercel deploy --prod`.
