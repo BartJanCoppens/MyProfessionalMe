@@ -680,7 +680,7 @@ The `myprofessionalme` file holds today's literals. The `clearstream` file holds
 
 ### Owner questions
 The 14 Dec 2026 answers settled the ladder, separation, branding, catalogue scope, URL, keys and reviewer (C1 to C6). One question is open:
-1. **Lenses for Clearstream.** Should it keep the technology audiences (Data & Azure, SAP, Generative AI) beside the Capital Markets Infrastructure industry? **Default, used until answered:** keep the three technologies, drop the consulting industries, and show reach as "not known yet". This is one value in `clearstream.ts` (A.2), so changing it later costs a rebuild only.
+1. **Lenses for Clearstream.** *Answered 14 Dec 2026:* drop the technology audiences (Data & Azure, SAP, Generative AI) and the consulting industries; keep Capital Markets Infrastructure only, reach shown as "not known yet". One value in `clearstream.ts` (A.2).
 
 ---
 
