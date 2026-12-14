@@ -11,8 +11,8 @@ const file = (path: string) => readFileSync(new URL('../../' + path, import.meta
 
 describe('instanceSql', () => {
   const sql = instanceSql(clearstream);
-  it('starts with the guard, then one transaction', () => {
-    expect(sql.startsWith(GUARD + '\nbegin;')).toBe(true);
+  it('opens the transaction, then the guard, so a refused run changes nothing', () => {
+    expect(sql.startsWith('begin;\n' + GUARD)).toBe(true);
     expect(sql.trimEnd().endsWith('commit;')).toBe(true);
   });
   it('replaces the reference rows in the instance order', () => {

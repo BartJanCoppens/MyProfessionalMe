@@ -1,7 +1,7 @@
 // Runs the generated instance script (supabase/instances/<id>.sql) and its separation scan on PGlite after every migration:
 //   npm i --no-save @electric-sql/pglite@0.3.15 && node scripts/instance-pglite.mjs . [instance-id]   (default clearstream)
 // Checks: one line and the confirmed stages, same rows when run twice, the guard raises once a profile exists, no name of the
-// other instance left in rows, functions, constraints, defaults, preambles or migration statements, and default_stage() is valid.
+// other instance left in rows (after the catalogue and TCM files are applied too), functions, constraints, defaults, preambles or migration statements, and default_stage() is valid.
 // supabase_migrations.schema_migrations is a stand-in here (the CLI creates it on the real project).
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -45,17 +45,20 @@ const stage = (await db.query('select private.default_stage() as s')).rows[0].s;
 check('default_stage() is a stage of the instance', stage === instance.stages[1], String(stage));
 const nullStatements = (await db.query('select count(*)::int as n from supabase_migrations.schema_migrations where statements is not null')).rows[0].n;
 check('no migration statement is kept', nullStatements === 0, String(nullStatements));
-// Accepted until Phase C (controller ruling, docs/decisions.md): seeded content the script leaves. Phase C deletes what it does not copy; Phase D (D.3) requires zero hits, so then empty this list.
-const PHASE_C_TABLES = ['public.learnings', 'public.knowledge_bundles', 'public.stock_looks'];
+// The copy (catalogue) and the line's own content (TCM) go on top of the setup script, as on the real project; nothing of the other instance may be left.
+await db.exec(readFileSync(join(root, 'supabase/instances', id + '-catalogue.sql'), 'utf8'));
+await db.exec(readFileSync(join(root, 'supabase/instances', id + '-tcm.sql'), 'utf8'));
 const hits = (await db.query(scan)).rows;
-const outside = hits.filter((h) => !PHASE_C_TABLES.some((t) => h.location.startsWith(t + '.')));
-check('the scan finds nothing in reference rows, functions, constraints, defaults, preambles or migration statements', outside.length === 0, JSON.stringify(outside.slice(0, 10)));
-console.log('NOTE ' + (hits.length - outside.length) + ' scan hits remain in seeded content (' + PHASE_C_TABLES.join(', ') + '): Phase C.');
+check('the scan finds nothing in rows, functions, constraints, defaults, preambles or migration statements', hits.length === 0, JSON.stringify(hits.slice(0, 10)));
 
+const content = async () => JSON.stringify([await reference(), (await db.query('select * from public.learnings order by id')).rows,
+  (await db.query('select * from public.knowledge_bundles order by id')).rows, (await db.query('select * from public.curriculum_mappings order by audience, learning_id')).rows]);
+const unchanged = await content();
 await db.exec("insert into auth.users (id, email) values ('99999999-9999-9999-9999-999999999999', 'fixture@x')");
 let raised = '';
-try { await db.exec(setup); } catch (e) { raised = e.message; }
+try { await db.exec(setup); } catch (e) { raised = e.message; await db.exec('rollback'); }
 check('with a profile the script raises', raised.includes('only on a new project'), raised);
+check('and the rows are as they were, because the guard runs inside the transaction', (await content()) === unchanged);
 
 const bad = results.filter((r) => !r).length;
 console.log(results.length - bad + '/' + results.length + ' instance checks pass (PGlite)');
