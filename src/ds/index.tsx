@@ -253,7 +253,7 @@ export function StatusChip({ status = 'not-started', label, size = 'sm', icon = 
 const TAG_TONES: Record<string, { bg: string; fg: string; border?: string; radius?: number; weight?: number; dot?: string }> = {
   neutral: { bg: 'var(--tc-surface-muted)', fg: 'var(--tc-ink-2)' },
   amber: { bg: 'var(--tc-amber-bg)', fg: 'var(--tc-amber-text)' },
-  green: { bg: 'var(--tc-green-200)', fg: 'var(--tc-green-text)' },
+  green: { bg: 'var(--success-200)', fg: 'var(--success-text)' },
   orange: { bg: 'var(--tc-orange-bg)', fg: 'var(--tc-orange-text)' },
   blue: { bg: 'var(--tc-blue-bg)', fg: 'var(--tc-blue-text)' },
   muted: { bg: 'var(--tc-line-faint)', fg: 'var(--tc-ink-4)' },
@@ -318,7 +318,7 @@ export function PageTitle({ title, lead, after, actions, size = 'md', leadWidth 
 // ---------- surfaces ----------
 
 const BANNER_TONES = {
-  success: { bg: 'var(--tc-green-200)', border: '1px solid var(--tc-green-300)', fg: 'var(--tc-green-text)', dot: null },
+  success: { bg: 'var(--success-200)', border: '1px solid var(--success-300)', fg: 'var(--success-text)', dot: null },
   info: { bg: 'var(--tc-blue-bg)', border: '1px solid var(--tc-blue-line)', fg: 'var(--tc-blue-text)', dot: 'var(--tc-blue)' },
   warning: { bg: 'var(--tc-amber-bg-soft)', border: '1px solid var(--tc-amber-line)', fg: 'var(--tc-amber-text)', dot: null },
   dark: { bg: 'var(--tc-ink)', border: '0', fg: '#fff', dot: 'var(--tc-green)' },
