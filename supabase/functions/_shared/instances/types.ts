@@ -54,7 +54,7 @@ export type Instance = {
   copy: InstanceCopy;
   starters: InstanceStarters;
   brand: Brand;
-  // The company's own logo, shown unmodified beside the app name (file in public/instances/<id>/); null keeps the brand mark.
+  // The company's own logo, shown unmodified above the app name (file in public/instances/<id>/); null keeps the brand mark.
   logo: { src: string; alt: string } | null;
   font: { family: string; href: string | null };
   // Corner radii for the --radius-md and --radius-lg tokens; left out, the token files' values stay.

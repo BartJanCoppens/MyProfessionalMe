@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// The company logo: shown unmodified beside the app name when the instance has one; without one the mark stays.
+// The company logo: shown unmodified above the app name when the instance has one; without one the mark stays.
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BrandLockup } from './ds';
