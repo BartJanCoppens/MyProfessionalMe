@@ -1565,7 +1565,7 @@ reset role;
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000e3','t.gamemaker@test.local');
 update public.profiles set business_line='Consulting' where id = '00000000-0000-0000-0000-0000000000e3';
 insert into public.creator_rules (user_id, lines, formats) values ('00000000-0000-0000-0000-0000000000e3','{Consulting}','{Game}');
-insert into results (check_name, expected, actual) select 'ST studio_draft use is seeded, text and off', 'text/false', kind||'/'||enabled from public.ai_uses where key = 'studio_draft';
+insert into results (check_name, expected, actual) select 'ST studio_draft use is seeded as text (on/off is an owner switch)', 'text', kind from public.ai_uses where key = 'studio_draft';
 with i as (insert into public.creator_rules (user_id, formats) values ('00000000-0000-0000-0000-0000000000e3', '{Avatar,Game,Slides,"Animated flow","Interactive explainer","Job aid","Case exercise"}') returning 1)
   insert into results (check_name, expected, actual) select 'ST creation rules take every studio format', '1 rows', count(*)||' rows' from i;
 with i as (insert into public.review_policies (formats, peers, expert, quality) values ('{Avatar,Game,Slides,"Animated flow","Interactive explainer","Job aid","Case exercise"}', 1, true, true) returning 1)
