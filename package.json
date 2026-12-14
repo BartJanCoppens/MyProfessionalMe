@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:db": "bash supabase/tests/run.sh",
+    "db:snapshot": "node scripts/schema-snapshot.mjs",
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
