@@ -101,12 +101,14 @@ describe('the generated supabase/instances/clearstream-tcm.sql', () => {
 });
 
 describe('the B101 label', () => {
-  const label = 'Made with AI from the listed public sources and reviewed by the owner.';
+  const label = 'Made with AI from the listed public sources.';
   it('says in the bundle description that the content was made with AI', () => expect(TCM.bundle.desc).toContain(label));
-  it('has a fix file that sets exactly that description on B101 only', () => {
+  it('has a fix file that sets the reviewed description on B101 only', () => {
     const fix = readFileSync(new URL('../../supabase/instances/clearstream-tcm-fix-ai-label.sql', import.meta.url), 'utf8');
     expect(fix.match(/^update /gm)).toHaveLength(1);
     expect(fix).toContain("where id = 'B101'");
-    expect(fix).toContain(TCM.bundle.desc.replaceAll("'", "''"));
+    expect(fix).toContain("Public sources · reviewed by the owner.");
+    expect(fix).toContain(label);
+    expect(fix).toContain("data ->> 'desc' = '" + TCM.bundle.desc.replace(label, '').trimEnd().replaceAll("'", "''") + "'");
   });
 });
