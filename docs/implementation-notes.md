@@ -109,3 +109,8 @@ Nine text uses can be answered by AI (the keys are `AI_USE_KEYS` in `src/logic/a
 - `npm run build:scan` (`scripts/bundle-scan.mjs`) builds each instance and looks in each build for the other instance's unique line and stage names and `orgPhrase`. Manual, not part of `npm test` (two builds).
 - Guards: `instance.test.ts` and `instance.default.test.ts` (the current instance's literals), `instance.prompts.test.ts`, `instance.screens.test.tsx`, `noPersona.test.ts` (also scans the instance files), `migrationValues.sync.test.ts`.
 
+
+## Instance brand and logo (Clearstream plan, Phase D)
+- Brand files: `supabase/functions/_shared/instances/brand.ts` (the default brand, mirrored in `colors.css`), `<id>.ts` (`brand`, `font`, optional `radius`, `logo`), `src/brand.ts` (`applyBrand`, `accentAlpha`, `hexAlpha`), `src/styles/tokens/colors.css` (`--brand-*`, `--tc-*` aliases, `--success-*`) and `success.ts` (the same success values for TypeScript). Status tones (green tag, success banner, done marks, cover marks) read `--success-*`. `src/brand.test.ts`, `src/logic/contrast.test.ts` and `src/ds/statusTones.test.tsx` guard them.
+- Logo: `instance.logo` is `{ src, alt } | null`. `BrandLockup` (`src/ds/BrandLockup.tsx`, re-exported by `src/ds`) shows the logo above the app name and tagline (sidebar 24 px high, sign-in 32 px; never under 20 px; clear space 0.3 of the height) or, with no logo, the brand mark beside them. The Clearstream file is `public/instances/clearstream/clearstream-dbg.png`.
+- A small Vite plugin in `vite.config.ts` removes the other instances' `public/instances/<id>/` folders from the build output, so one build holds one company's files (`npm run build:scan` checks the names, the default build has no `instances/` folder).
