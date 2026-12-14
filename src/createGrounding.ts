@@ -15,9 +15,9 @@ import { effective } from './createSave';
 
 type Input = ChangeEvent<HTMLInputElement>;
 
-// Bundles a creator may draw on: indexed, open to creators, Tax & Legal ones for that line only.
+// Bundles a creator may draw on: indexed, open to creators; a 'tl' bundle only for creators in the bundle's own line.
 export function usableBundles(bundles: Bundle[], line: string | null) {
-  return bundles.filter((b) => b.status !== 'draft' && b.access !== 'admins' && (b.access !== 'tl' || line === 'Tax & Legal'));
+  return bundles.filter((b) => b.status !== 'draft' && b.access !== 'admins' && (b.access !== 'tl' || (line !== null && line === b.line)));
 }
 
 const STOP = new Set(['with', 'that', 'your', 'from', 'this', 'what', 'when', 'into', 'about', 'their', 'than', 'more', 'less', 'make']);
@@ -48,7 +48,7 @@ export type PickerInput = {
 };
 export function bundlePicker(p: PickerInput) {
   const { usable } = p;
-  const meta = (b: Bundle) => b.access === 'tl' ? 'Tax & Legal' : b.sources.filter(usablePassage).reduce((a, r) => a + r[3], 0) + ' passages';
+  const meta = (b: Bundle) => b.access === 'tl' ? (b.line ?? '') : b.sources.filter(usablePassage).reduce((a, r) => a + r[3], 0) + ' passages';
   const f = findBundles(usable.filter((b) => !p.picked.includes(b.id)), p.query, p.piece);
   const n = (k: number, one: string, many: string) => k + ' ' + (k === 1 ? one : many);
   return {
