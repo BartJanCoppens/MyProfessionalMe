@@ -5,12 +5,13 @@
 // The target is always named; nothing is read from the repo's env files. (Node 22.13 needs the flag; Node 22.18+ runs .ts as is.)
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { INSTANCE_IDS } from '../supabase/functions/_shared/instances/index.ts';
 import { compareReference, type ReferenceRow } from './check-instance-compare.ts';
 
 const [id, ...rest] = process.argv.slice(2);
 const target = rest[0] === '--linked' && rest.length === 1 ? ['--linked'] : rest[0] === '--db-url' && rest.length === 2 ? ['--db-url', rest[1]] : null;
-if (!id || !/^[a-z]+$/.test(id) || !target) {
-  console.error('Usage: check-instance.ts <instance-id> (--linked | --db-url <url>)');
+if (!id || !(INSTANCE_IDS as readonly string[]).includes(id) || !target) {
+  console.error('Usage: check-instance.ts <' + INSTANCE_IDS.join('|') + '> (--linked | --db-url <url>)');
   process.exit(2);
 }
 
@@ -18,8 +19,8 @@ const instanceFile = new URL('../supabase/functions/_shared/instances/' + id + '
 let instance: { id: string; lines: readonly string[]; stages: readonly string[] };
 try {
   instance = (await import(pathToFileURL(instanceFile.pathname).href)).default;
-} catch {
-  console.error('Unknown instance "' + id + '"');
+} catch (e) {
+  console.error('Could not load instance "' + id + '": ' + (e instanceof Error ? e.message : e));
   process.exit(2);
 }
 

@@ -6,10 +6,11 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { INSTANCE_IDS, namesOnlyInOthers } from '../supabase/functions/_shared/instances/index.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const instanceDir = join(root, 'supabase/functions/_shared/instances');
-const ids = readdirSync(instanceDir).filter((f) => f.endsWith('.ts') && !f.endsWith('.seed.ts') && f !== 'types.ts' && f !== 'brand.ts').map((f) => f.slice(0, -3));
+const ids = [...INSTANCE_IDS];
 const load = async (id) => (await import(pathToFileURL(join(instanceDir, id + '.ts')).href)).default;
 
 const filesOf = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? filesOf(join(dir, n)) : [join(dir, n)]));
@@ -17,9 +18,7 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // What only the other instances name: their lines and stages that this one lacks, and their whole orgPhrase.
 export function needlesFor(instance, others) {
-  const own = new Set([...instance.lines, ...instance.stages]);
-  const names = others.flatMap((o) => [...o.lines, ...o.stages].filter((n) => !own.has(n)));
-  return [...new Set([...names, ...others.map((o) => o.orgPhrase)])];
+  return [...new Set([...namesOnlyInOthers(instance, others), ...others.map((o) => o.orgPhrase)])];
 }
 
 // Every hit as "file: needle". Names match as whole words, so "Associate" does not flag "Associated".
