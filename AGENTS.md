@@ -8,7 +8,7 @@ Working folder: repo root.
 - `npm run build`: `tsc -b` then Vite build; use it as the typecheck
 - `npm run lint`: oxlint
 - `npm test`: Vitest (`src/**/*.test.ts`, plus `*.test.tsx` screen tests on jsdom). `npm run test:coverage` adds coverage. Tests never reach Supabase (`src/test/setup.ts` installs a fake client; `src/test/harness.ts` builds a `Logic` for view-model tests). Test catalogue: `docs/testing/functional-test-cases.md`.
-- `npm run test:db`: row-level-security checks in `supabase/tests/rls.sql` against the linked project, in a transaction that rolls back. Add a case for every policy change.
+- `npm run test:db`: row-level-security checks in `supabase/tests/rls.sql` against the linked project, in a transaction that rolls back; `supabase/tests/fixture-prelude.sql` is added after `begin;` so it also passes on the Clearstream project. `SUPABASE_WORKDIR=<dir linked to the other project> npm run test:db` targets that one (prints the ref). Add a case for every policy change.
 
 ## Architecture
 - `src/data.ts`: seed data. `src/types.ts`: types. `src/config.ts`: prototype props, overridable from the URL (`?bl=Audit&screen=team&live=off`).
@@ -36,6 +36,7 @@ Working folder: repo root.
 
 ## Data & deploy
 - Clearstream instance: Supabase project `myprofessionalme-clearstream` (ref `mfznpswabmnmfdpulszi`, West EU Paris); config in `[remotes.clearstream]` of `supabase/config.toml`.
+- Clearstream also has the Vercel project `myprofessionalme-clearstream` (`prj_vXDWsE4ndNZZAdTVR4Y8jfvsnD3k`), https://myprofessionalme-clearstream.vercel.app. Name the target in every command: `--project-ref <ref>`, `--workdir <dir linked to it>`, and `VERCEL_PROJECT_ID` plus `VERCEL_ORG_ID` for Vercel. Never relink this repo. Multi-statement SQL runs only through the Management API (`supabase db query --linked --workdir <link> -f file.sql`); `--db-url` takes one statement.
 - Supabase project `myprofessionalme` (ref `njhrxshysipssjyeyivm`, West EU Paris). Accounts, roles, learner data, catalogue, mappings and knowledge bundles live there.
 - No Docker. Apply with the CLI: `supabase db push`, `supabase config push`, `supabase functions deploy manage-users --use-api --project-ref njhrxshysipssjyeyivm`, and the same for `ai`, `voice` and `avatar`; `supabase secrets ... --project-ref <ref>`. Always name the project (`ai`, `voice` and `avatar` import `supabase/functions/_shared/`: redeploy all three when it changes). `ai` also needs the function secrets `INSTANCE_APP_NAME` and `INSTANCE_ORG_PHRASE`, set from the instance file's `appName` and `orgPhrase` before the deploy; a missing one fails the call. Run `supabase db advisors --linked` after schema changes.
 - Each new table needs `revoke all ... from anon, authenticated` plus minimal grants (this project still has Supabase's default grants). One permissive policy per table and action.
