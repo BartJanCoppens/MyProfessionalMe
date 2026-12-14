@@ -1,19 +1,16 @@
 // Lines and career stages are per-instance data (Clearstream plan, C2): no migration after the conversion may name a
 // line or stage of any instance, so neither company's database holds the other's names. The migrations up to
 // 20261119130000 are frozen history (pushed, never edited) and are listed by name, so a new file is never exempt.
-// Until the instance files exist (Task A.2), the current instance's names come from BUSINESS_LINES and STAGES and
-// Clearstream's from owner decision C1; A.2 switches this test to supabase/functions/_shared/instances/*.ts.
+// The names come from both instance files (supabase/functions/_shared/instances/*.ts).
 import { describe, expect, it } from 'vitest';
-import { STAGES } from '../data';
-import { BUSINESS_LINES } from '../lib/supabase';
+import myprofessionalme from '../../supabase/functions/_shared/instances/myprofessionalme.ts';
+import clearstream from '../../supabase/functions/_shared/instances/clearstream.ts';
 
 const migrations = import.meta.glob('../../supabase/migrations/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const name = (path: string) => path.split('/').pop()!.replace(/\.sql$/, '');
 const files = Object.keys(migrations).sort();
 
-const CLEARSTREAM_LINES = ['Triparty Collateral Management'];
-const CLEARSTREAM_STAGES = ['Analyst', 'Associate', 'Senior associate', 'Associate vice president', 'Vice president', 'Director', 'Managing director'];
-const NAMES = new Set([...BUSINESS_LINES, ...STAGES, ...CLEARSTREAM_LINES, ...CLEARSTREAM_STAGES]);
+const NAMES = new Set([myprofessionalme, clearstream].flatMap((i) => [...i.lines, ...i.stages]));
 
 const FROZEN = [
   '20261030210558_auth_and_roles',
@@ -92,6 +89,9 @@ function quotedNames(sql: string): string[] {
 describe('no migration after the conversion names a line or stage of any instance', () => {
   it('lists the frozen migrations by name: every other file is checked', () => {
     expect(files.map(name).filter((f) => f <= '20261119130000_~')).toEqual(FROZEN);
+  });
+  it('takes the names of both instances', () => {
+    expect(NAMES.has('Audit') && NAMES.has('Triparty Collateral Management') && NAMES.has('Managing director')).toBe(true);
   });
   it('finds a quoted name, also inside an array literal (the check itself works)', () => {
     expect(quotedNames("select 'Audit', '{Consulting,\"Tax & Legal\"}', 'Analyst level'")).toEqual(['Audit', 'Consulting', 'Tax & Legal']);
