@@ -100,6 +100,13 @@ describe('no migration after the conversion names a line or stage of any instanc
     const named = files.filter((f) => !FROZEN.includes(name(f))).map((f) => [name(f), quotedNames(migrations[f])] as const).filter(([, n]) => n.length);
     expect(named).toEqual([]);
   });
+  it('no new migration names a line or stage anywhere, comments included (whole words, as written)', () => {
+    const escape = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const anywhere = new RegExp('(?<![\\w])(' + [...NAMES].map(escape).join('|') + ')(?![\\w])', 'g');
+    expect(Array.from('-- Consultant here; Auditor and Partners are not names'.matchAll(anywhere), (m) => m[1])).toEqual(['Consultant']);
+    const named = files.filter((f) => !FROZEN.includes(name(f))).map((f) => [name(f), Array.from(migrations[f].matchAll(anywhere), (m) => m[1])] as const).filter(([, n]) => n.length);
+    expect(named).toEqual([]);
+  });
   it('the conversion seeds the reference tables from the database\'s own enums and drops the types without cascade', () => {
     const sql = migrations[files.find((f) => name(f) === CONVERSION)!] ?? '';
     expect(sql).toContain('from unnest(enum_range(null::public.business_line)) with ordinality');

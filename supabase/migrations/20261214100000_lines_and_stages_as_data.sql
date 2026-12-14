@@ -186,7 +186,7 @@ create trigger curriculum_mappings_audience_active before insert or update of au
 create trigger trajectories_maps_active before insert or update of maps on public.trajectories
   for each row execute function private.trajectory_maps_active();
 
--- ---------- 8. the default stage: the one at position 1 (Consultant on the current instance, as before) ----------
+-- ---------- 8. the default stage: the one at position 1 (the old literal default on the current instance) ----------
 
 create function private.default_stage()
 returns text
@@ -199,7 +199,7 @@ as $$
 $$;
 -- A column default runs as the inserting role, so it needs execute.
 revoke execute on function private.default_stage() from public, anon;
-grant execute on function private.default_stage() to authenticated, service_role;
+grant execute on function private.default_stage() to authenticated;
 alter table public.contributions alter column audience_stage set default private.default_stage();
 
 -- ---------- 9. the functions again, from their latest migration; only the type is text ----------
