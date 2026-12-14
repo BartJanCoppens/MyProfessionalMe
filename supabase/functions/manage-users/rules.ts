@@ -19,3 +19,8 @@ export function refusal(action: Action, caller: Caller, target: Target | null): 
   if (!target.line || !caller.domains.includes(target.line)) return 'This user is outside your business line';
   return null;
 }
+
+// The reason a business line may not be given to a new user, or null when it is one of the reference rows (public.business_lines).
+export function lineIsKnown(line: string, rows: { name: string }[]): string | null {
+  return rows.some((r) => r.name === line) ? null : 'Choose a business line';
+}

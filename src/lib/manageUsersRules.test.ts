@@ -1,6 +1,6 @@
 // Who may manage whom through manage-users (FT-USR-RESET-GA). Pure rule shared by the edge function.
 import { describe, expect, it } from 'vitest';
-import { refusal } from '../../supabase/functions/manage-users/rules.ts';
+import { refusal, lineIsKnown } from '../../supabase/functions/manage-users/rules.ts';
 
 const system = { isSystem: true, isGeneral: false, domains: [] as string[] };
 const general = { isSystem: false, isGeneral: true, domains: [] as string[] };
@@ -27,5 +27,14 @@ describe('manage-users rules', () => {
     expect(refusal('remove', audit, withRole('domain_admin', 'Audit', 'Consulting'))).toBe('This user is Domain Admin for a line you do not administer');
     expect(refusal('remove', system, withRole('system_admin'))).toBeNull();
     expect(refusal('reset_password', { isSystem: false, isGeneral: false, domains: [] }, member('Audit'))).toBe('Only System Admins and Domain Admins can manage users');
+  });
+});
+
+describe('the business line given to create', () => {
+  const rows = [{ name: 'Alpha' }, { name: 'Beta' }];
+  it('is known when it is one of the reference rows', () => { expect(lineIsKnown('Beta', rows)).toBeNull(); });
+  it('is refused when the reference rows do not have it', () => {
+    expect(lineIsKnown('Gamma', rows)).toBe('Choose a business line');
+    expect(lineIsKnown('Alpha', [])).toBe('Choose a business line');
   });
 });
