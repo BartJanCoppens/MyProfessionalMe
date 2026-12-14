@@ -2,6 +2,7 @@
 // matching studio with the module's brief (goals, depth, cited passages), through the studios' own path: the creation grant of a placeholder
 // (trajectoryMade), the studio's draft run (studioDraft), the contribution save (createSave) and the check, review and publish that follow. Nothing here
 // publishes or links by itself: the step links to its draft when it is saved (linkMadeStep) and the database links it to the learning once published.
+import { INSTANCE } from './instance';
 import type { Logic } from './model';
 import type { Bundle, NewDraft } from './types';
 import { domainName } from './logic/contribution';
@@ -40,7 +41,7 @@ function prepare(L: Logic, trajectoryId: string, stepId: string): Prepared | str
   const state = L.state.trjPlans[trajectoryId], plan = state?.record?.plan ?? emptyPlan();
   const module: PlanModule = plan.modules.find((m) => step.from === fromModule(m.id))
     ?? { id: '', title: step.title ?? step.fmt ?? '', depth: 'foundation', goals: [], hours: step.hours ?? 1, material: [], sources: [], checks: [], accepted: true };
-  const nw = briefDraft({ t, step, module, plan, line: L.editableLines().find(Boolean) ?? 'Consulting', bundles: L.state.bundles, sources: state?.sources ?? [], key: newKey() });
+  const nw = briefDraft({ t, step, module, plan, line: L.editableLines().find(Boolean) ?? INSTANCE.defaultLine, bundles: L.state.bundles, sources: state?.sources ?? [], key: newKey() });
   const kb = briefBundleIds(module, L.state.bundles, myLine(L));
   return { t, step, def, nw, kb, picked: usableBundles(L.state.bundles, myLine(L)).filter((b) => kb.includes(b.id)) };
 }

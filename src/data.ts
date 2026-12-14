@@ -7,8 +7,8 @@ export const DOMAINS: [string, string, string][] = [
   ['prof','Professional skills','Prof. skills'],['ind','Industry & market','Industry'],['reg','Regulations','Regulation'],
   ['corp','Corporate functions','Corp. fn.'],['tec','Technology','Technol.'],['lead','Leadership','Leading']];
 export const LEVELS = ['Foundation','Practitioner','Advanced','Expert','Thought leader'];
-export const STAGES = ['Analyst','Consultant','Senior consultant','Manager','Senior manager','Director','Partner'];
-export const BLS = ['Consulting','Audit','Tax & Legal'];
+export const STAGES: string[] = [...INSTANCE.stages];
+export const BLS: string[] = [...INSTANCE.lines];
 export const TARGET = [4,3,3,4,3,3,2,3,3];
 // id,title,dom,lvl,format,source,hours,cpd,due,why (progress is per person, in Supabase)
 export const LEARN: Learn[] = [
@@ -69,11 +69,15 @@ export const LEARN: Learn[] = [
  ['L66','Stretch: prepare the steering committee','lead',3,'Stretch assignment','With your counsellor',10,0,'','Lead the preparation of one steering committee on your current engagement, with your counsellor as sponsor.'],
  ['L67','Webinar: Pillar Two, one year of filings','reg',3,'Webinar','Tax & Legal academy',1,1,'',''],
  ['L68','Job aid: proposal pricing checklist','prof',2,'Job aid','Internal academy',0.25,0,'','']];
-export const MAPS0: Record<string, Mapping[]> = {
+const LINE_MAPS_SEED: Record<string, Mapping[]> = {
  'Consulting':[['L7','Analyst','mandatory'],['L16','Analyst','mandatory'],['L17','Analyst','mandatory'],['L20','Analyst','advised'],['L31','Analyst','advised'],['L10','Consultant','mandatory'],['L24','Consultant','mandatory'],['L30','Consultant','mandatory'],['L5','Consultant','advised'],['L13','Consultant','advised'],['L1','Senior consultant','mandatory'],['L2','Senior consultant','advised'],['L8','Senior consultant','advised'],['L11','Senior consultant','advised'],['L19','Senior consultant','advised'],['L23','Senior consultant','advised'],['L4','Manager','mandatory'],['L12','Manager','mandatory'],['L27','Manager','mandatory'],['L18','Manager','advised'],['L28','Manager','advised'],['L3','Senior manager','advised']],
  'Audit':[['L7','Analyst','mandatory'],['L16','Analyst','mandatory'],['L17','Analyst','mandatory'],['L31','Analyst','mandatory'],['L20','Analyst','advised'],['L10','Consultant','mandatory'],['L24','Consultant','mandatory'],['L30','Consultant','mandatory'],['L5','Consultant','mandatory'],['L13','Consultant','advised'],['L2','Senior consultant','mandatory'],['L23','Senior consultant','mandatory'],['L1','Senior consultant','advised'],['L8','Senior consultant','advised'],['L11','Senior consultant','advised'],['L19','Senior consultant','advised'],['L12','Manager','mandatory'],['L18','Manager','mandatory'],['L27','Manager','mandatory'],['L4','Manager','advised'],['L28','Manager','advised'],['L6','Senior manager','advised']],
  'Tax & Legal':[['L7','Analyst','mandatory'],['L16','Analyst','mandatory'],['L17','Analyst','mandatory'],['L31','Analyst','mandatory'],['L20','Analyst','advised'],['L24','Consultant','mandatory'],['L30','Consultant','mandatory'],['L5','Consultant','advised'],['L10','Consultant','advised'],['L18','Senior consultant','mandatory'],['L19','Senior consultant','mandatory'],['L2','Senior consultant','advised'],['L8','Senior consultant','advised'],['L15','Senior consultant','advised'],['L26','Senior consultant','advised'],['L12','Manager','mandatory'],['L27','Manager','mandatory'],['L28','Manager','advised'],['L22','Senior manager','advised']]
 };
+// Seed mappings count only where the instance has the line and the stage; every instance line gets an entry, empty if it has no seed.
+const seedMaps = (seed: Record<string, Mapping[]>, keys: string[]): Record<string, Mapping[]> =>
+  Object.fromEntries(keys.map((k) => [k, (seed[k] || []).filter((m) => STAGES.includes(m[1]))]));
+export const MAPS0: Record<string, Mapping[]> = seedMaps(LINE_MAPS_SEED, BLS);
 export const OUTCOMES: Record<string, string[]> = {
  tech:['Frame a client problem in the firm method within the first week','Build the deliverable with the standard templates','Defend the design choices in a steering committee'],
  acad:['Read the numbers behind a client story without help','Spot the assumption that breaks the model','Explain the concept to a client in two sentences'],
@@ -138,25 +142,27 @@ export const LENSES: [string, string, string, boolean, string, string, string][]
  ['pro','Profile','#8a5a8c',false,'People who chose to share a personality profile with their counsellor. Unshared profiles are never read.','Suggested only. Personality data never makes a learning mandatory and never affects readiness.','profile']
 ];
 // audience key, name, reach (people)
-export const AUDS: Record<string, [string, string, number][]> = {
- bl: [['Consulting','Consulting',508],['Audit','Audit',412],['Tax & Legal','Tax & Legal',366]],
- ind: [['ind:energy','Energy & utilities',84],['ind:health','Healthcare',61],['ind:whole','Wholesale & retail',97],['ind:public','Public sector',73]],
- tec: [['tec:data','Data & Azure',118],['tec:sap','SAP',64],['tec:ai','Generative AI',142]],
+export const AUDS: Record<string, [string, string, number | null][]> = {
+ bl: INSTANCE.lines.map((l) => [l, l, INSTANCE.lineReach[l] ?? null]),
+ ind: INSTANCE.industries,
+ tec: INSTANCE.technologies,
  amb: [['amb:sust','Sustainability lead',47],['amb:people','People leader',88],['amb:expert','Deep specialist',59],['amb:bizdev','Business developer',36]],
  pro: [['pro:blue','Cool blue first',121],['pro:red','Fiery red first',74],['pro:green','Earth green first',96],['pro:yellow','Sunshine yellow first',83]]
 };
-export const AUD_INFO: Record<string, { lens: string; name: string; reach: number }> = {}; Object.keys(AUDS).forEach((l) => AUDS[l].forEach((a) => { AUD_INFO[a[0]] = { lens: l, name: a[1], reach: a[2] }; }));
+export const AUD_INFO: Record<string, { lens: string; name: string; reach: number | null }> = {}; Object.keys(AUDS).forEach((l) => AUDS[l].forEach((a) => { AUD_INFO[a[0]] = { lens: l, name: a[1], reach: a[2] }; }));
 // Share of an audience at each stage, for reach estimates (sums to 1).
-export const STAGE_FR = [.19,.25,.26,.15,.08,.04,.03];
-export const STG_SHORT = ['Analyst','Consultant','Senior','Manager','Sr manager','Director','Partner'];
-export const AUD_MAPS0: Record<string, Mapping[]> = {
+export const STAGE_FR: number[] = [...INSTANCE.stageShare];
+export const STG_SHORT: string[] = [...INSTANCE.stageShort];
+const AUD_MAPS_SEED: Record<string, Mapping[]> = {
  'ind:energy':[['L14','Consultant','advised'],['L38','Senior consultant','advised'],['L34','Senior consultant','advised'],['L18','Senior consultant','mandatory']],
  'ind:health':[['L22','Consultant','advised']], 'ind:whole':[['L2','Senior consultant','advised']], 'ind:public':[],
  'tec:data':[['L23','Consultant','advised'],['L26','Consultant','advised'],['L35','Senior consultant','advised']], 'tec:sap':[], 'tec:ai':[],
  'amb:sust':[['L34','Senior consultant','advised'],['L35','Manager','advised']], 'amb:people':[['L36','Consultant','advised'],['L39','Senior consultant','advised'],['L28','Senior consultant','advised']], 'amb:expert':[], 'amb:bizdev':[['L12','Senior consultant','advised']],
  'pro:blue':[['L37','Senior consultant','advised']], 'pro:red':[], 'pro:green':[], 'pro:yellow':[]
 };
-export const SIGNALS: Signal[] = [
+export const AUD_MAPS0: Record<string, Mapping[]> = seedMaps(AUD_MAPS_SEED, Object.keys(AUD_INFO).filter((k) => !BLS.includes(k)));
+// Example signals: only those about an audience and a stage this instance has.
+const SIGNALS_SEED: Signal[] = [
  { id:'S1', kind:'Gap', st:'clarification', op:{ op:'add', aud:'ind:energy', lid:'L32', stage:'Senior consultant', ob:'advised' }, evidence:'23 of 41 Senior-consultant evaluations in Energy & utilities this year mention scope being reopened by procurement. No Energy mapping covers negotiation.', quote:'“Let procurement reopen scope three times in workshops.” · Brabant Energy, Oct 2026' },
  { id:'S2', kind:'Load', st:'in-progress', op:{ op:'setOb', aud:'ind:energy', lid:'L18', stage:'Senior consultant', ob:'advised' }, evidence:'A Senior consultant in Energy & utilities stacks {mand} h of mandatory learning once the business-line path is added, against a 40 h budget. This item drives most of it.', quote:'' },
  { id:'S3', kind:'Gap', st:'clarification', op:{ op:'add', aud:'tec:data', lid:'L37', stage:'Consultant', ob:'advised' }, evidence:'People tagged Data & Azure are rated “Developing” on communication 1.7 times as often as the firm average in 2026 evaluations.', quote:'“Precise analysis, but the steering deck lost the room.” · wholesale client, Jun 2026' },
@@ -164,6 +170,7 @@ export const SIGNALS: Signal[] = [
  { id:'S5', kind:'Overlap', st:'submitted', op:{ op:'remove', aud:'ind:whole', lid:'L2', stage:'Senior consultant' }, evidence:'Value-chain cost modelling already reaches Senior consultants through the Consulting path, so people in Wholesale & retail receive it twice.', quote:'' },
  { id:'S6', kind:'Gap', st:'clarification', op:{ op:'add', aud:'pro:red', lid:'L28', stage:'Consultant', ob:'advised' }, evidence:'Among people who shared a fiery-red-first profile, evaluations mention listening or leaving room for others 2.1 times as often. Only shared profiles are counted.', quote:'' }
 ];
+export const SIGNALS: Signal[] = SIGNALS_SEED.filter((g) => AUD_INFO[g.op.aud] && (!g.op.stage || STAGES.includes(g.op.stage)));
 export const CLOUD_META: Record<CloudKey, CloudMeta> = {
  proj:{ label:'Projects', long:'From project evaluations', laneLabel:'Project-led path', laneSub:'advice from your evaluations', color:'#2f7fc1', text:'#1d5a8f', wash:'rgba(47,127,193,.14)', anchor:3, frac:.55, screen:'projects', goLabel:'Open projects →' },
  pers:{ label:'Personality', long:'From personality profiles', laneLabel:'Personal style path', laneSub:'from your profiles', color:'#8a5a8c', text:'#6e4370', wash:'rgba(138,90,140,.14)', anchor:2, frac:.55, screen:'profile', goLabel:'Open profiles →' },

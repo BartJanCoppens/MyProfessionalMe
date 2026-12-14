@@ -1,4 +1,5 @@
 // Counsellor view: one counsellee's readiness, hours, levels and overdue mandatory items.
+import { INSTANCE } from '../instance';
 import { DOMAINS, LEARN, STAGES } from '../data';
 import type { LearnerData } from '../lib/learnerStore';
 import type { Mapping } from '../types';
@@ -21,7 +22,7 @@ export function deadline(due: string): Date | null {
 }
 
 // fallbackLine: the line a person without one is shown (Logic.bl()), so counsellor and learner see the same readiness.
-export function memberSummary(member: Member, maps: Record<string, Mapping[]>, today: Date, fallbackLine = 'Consulting') {
+export function memberSummary(member: Member, maps: Record<string, Mapping[]>, today: Date, fallbackLine = INSTANCE.defaultLine) {
   const progress = member.data.progress, stage = stageIndex(member.stage);
   const map = maps[member.businessLine || fallbackLine] || [];
   const done = (id: string, hours: number) => {

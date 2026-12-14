@@ -1,9 +1,10 @@
 // The Claude Design prototype exposed these as editable props. Here they have defaults
 // and can be overridden from the URL, e.g. ?screen=team&view=radar&bl=Audit&motion=off
+import { INSTANCE } from './instance';
 import type { Screen, View } from './types';
 
 export type Config = {
-  businessLine: 'Consulting' | 'Audit' | 'Tax & Legal';
+  businessLine: string;
   startScreen: Screen;
   homeView: View;
   showMarks: boolean;
@@ -13,7 +14,6 @@ export type Config = {
 
 const SCREENS: Screen[] = ['map', 'library', 'team', 'adminLib', 'adminMap', 'adminKb', 'users', 'adminAi', 'projects', 'profile', 'create', 'approvals'];
 const VIEWS: View[] = ['constellation', 'radar', 'road'];
-const BLS = ['Consulting', 'Audit', 'Tax & Legal'] as const;
 
 export function readConfig(search = window.location.search): Config {
   const q = new URLSearchParams(search);
@@ -22,7 +22,7 @@ export function readConfig(search = window.location.search): Config {
   const screen = q.get('screen') as Screen | null;
   const view = q.get('view') as View | null;
   return {
-    businessLine: BLS.find((b) => b === bl) || 'Consulting',
+    businessLine: INSTANCE.lines.find((b) => b === bl) || INSTANCE.defaultLine,
     startScreen: screen && SCREENS.includes(screen) ? screen : 'map',
     homeView: view && VIEWS.includes(view) ? view : 'constellation',
     showMarks: flag('marks', true),

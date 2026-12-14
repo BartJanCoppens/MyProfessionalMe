@@ -1,9 +1,10 @@
 // What the admin trajectory editor shows for a trajectory: labels, step lines and the learner's-eye stones (the design's wording).
+import { INSTANCE } from '../instance';
 import type { StepKind, Trajectory, TrjStep } from './trajectory';
 
 export const STEP_KINDS: Record<StepKind, [string, string]> = { learn: ['Learning', 'muted'], elect: ['Electives', 'info'], evidence: ['Evidence', 'source'], check: ['Sign-off', 'bundle'], exam: ['Exam', 'green'], make: ['Being made', 'muted'] };
 export const ENROL: [Trajectory['enrol'], string][] = [['auto', 'Auto-enrol'], ['open', 'Open opt-in'], ['approval', 'Counsellor approval']];
-export const ISSUERS = ['ITAA', 'ACCA', 'IBR-IRE', 'Microsoft', 'Internal academy', 'Other'];
+export const ISSUERS: string[] = [...INSTANCE.issuers];
 
 export const fmtHours = (h: number) => (h > 0 && h < 1 ? Math.round(h * 60) + ' min' : Math.round(h * 10) / 10 + ' h');
 export const enrolLabel = (e: Trajectory['enrol']) => (ENROL.find((x) => x[0] === e) ?? ENROL[1])[1];

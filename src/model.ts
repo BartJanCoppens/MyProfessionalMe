@@ -40,6 +40,8 @@ import type { AiRequest } from './lib/ai';
 import type { AiUseKey } from './logic/ai';
 import { jsonObject } from './logic/json';
 import { plural } from './logic/values';
+import { INSTANCE } from './instance';
+import { aboutPeople, peopleText } from './logic/reach';
 
 const opt = (v: string, l: string) => ({ value: v, label: l });
 export const ADMIN_SCREENS: Screen[] = ['adminLib', 'adminMap', 'adminKb', 'users', 'adminAi'];
@@ -177,7 +179,7 @@ export class Logic {
   reloadCreate() {
     return loadCreate(this.access.userId).then((d) => this.setState({ create: d, createError: null }), (err) => this.setState({ createError: (err as Error).message }));
   }
-  bl() { return this.state.blState || this.subject.businessLine || this.props.businessLine || 'Consulting'; }
+  bl() { return this.state.blState || this.subject.businessLine || this.props.businessLine || INSTANCE.defaultLine; }
   say(msg: string) {
     clearTimeout(this.refs.toastTimer.current); this.setState({ toast: msg });
     this.refs.toastTimer.current = window.setTimeout(() => this.setState({ toast: null }), 2800);
@@ -626,7 +628,7 @@ export class Logic {
       teamLead: (n: number) => (n === 0 ? 'Nobody names ' : n === 1 ? 'One person names ' : n + ' people name ') + (this.subject.readOnly ? this.subject.name : 'you') + ' as counsellor. Readiness is measured against each person\'s next stage in their business line; mandatory items are the ones the firm chases.',
       // Rows for the counsellor screen, from real counsellees; opening one shows their app read-only.
       teamRows: (members: Member[], open: (id: string) => void) => members.map((m) => {
-        const t = memberSummary(m, s.maps, new Date(), this.props.businessLine || 'Consulting');
+        const t = memberSummary(m, s.maps, new Date(), this.props.businessLine || INSTANCE.defaultLine);
         const initials = m.name.split(/[\s.@]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
         return {
           id: m.id, initials, name: m.name, grade: [m.stage || 'No stage', m.businessLine || 'No line'].join(' · '), readinessLabel: t.readiness + '%', barW: t.readiness + '%', hours: t.hours,
@@ -767,7 +769,8 @@ export class Logic {
     this.setState({ maps, pending }); if (msg) this.say(msg);
   }
   sigValid(g: Signal) { const cur = (this.state.maps[g.op.aud] || []).find((m) => m[0] === g.op.lid); return g.op.op === 'add' ? !cur : g.op.op === 'remove' ? !!cur : !!(cur && cur[2] !== g.op.ob); }
-  reachAt(k: string, st?: string) { return Math.round(AUD_INFO[k].reach * STAGE_FR[Math.max(0, STAGES.indexOf(st || ''))]); }
+  // People an audience has at a stage; null while the instance does not know the audience's size.
+  reachAt(k: string, st?: string): number | null { const r = AUD_INFO[k].reach; return r === null ? null : Math.round(r * STAGE_FR[Math.max(0, STAGES.indexOf(st || ''))]); }
   // The viewed person as a learner's-eye persona: their business line only, until other audiences are recorded per person.
   mePersona(): Persona {
     return ['me', this.subject.name.split(' ')[0], this.subject.name, this.subject.stage || STAGES[0], { bl: this.subject.businessLine, ind: null, tec: null, amb: null, pro: null }];
@@ -846,14 +849,14 @@ export class Logic {
     const covRows = auds.map((a) => {
       const sig = sigOpen.filter((g) => g.op.aud === a[0]).length;
       return {
-        key: a[0], name: a[1], reach: a[2] + ' people', rowBg: a[0] === audKey ? '#f3f5f0' : 'transparent', hasSig: sig > 0, sig: String(sig), pick: pick(a[0]),
+        key: a[0], name: a[1], reach: peopleText(a[2]), rowBg: a[0] === audKey ? '#f3f5f0' : 'transparent', hasSig: sig > 0, sig: String(sig), pick: pick(a[0]),
         cells: STAGES.map((st) => {
           const list = (maps[a[0]] || []).filter((m) => m[1] === st); const h = list.reduce((x, m) => x + byId[m[0]].hours, 0); const nm = canMand ? list.filter((m) => m[2] === 'mandatory').length : 0; const tn = trajectoryCount(this, a[0], st);
           const on = a[0] === audKey && s.mapStage === st; const k = Math.min(list.length, 4);
           return {
             stage: st, label: list.length ? String(list.length) : '—', sub: list.length ? Math.round(h) + ' h' : '', bg: list.length ? 'rgba(134,188,37,' + (0.14 + k * 0.14).toFixed(2) + ')' : '#fafbf8',
             fg: list.length ? '#10180a' : '#b3b8ae', bd: on ? '#1a1d18' : '#eef0ea', ring: on ? '0 0 0 3px rgba(134,188,37,.45)' : 'none',
-            tip: a[1] + ' · ' + st + ' · ' + list.length + ' learnings' + (nm ? ' · ' + nm + ' mandatory' : '') + (tn ? ' · ' + tn + (tn > 1 ? ' trajectories' : ' trajectory') : '') + ' · ' + this.reachAt(a[0], st) + ' people', hasTrj: tn > 0, trjN: String(tn), pick: pick(a[0], st),
+            tip: a[1] + ' · ' + st + ' · ' + list.length + ' learnings' + (nm ? ' · ' + nm + ' mandatory' : '') + (tn ? ' · ' + tn + (tn > 1 ? ' trajectories' : ' trajectory') : '') + ' · ' + peopleText(this.reachAt(a[0], st)), hasTrj: tn > 0, trjN: String(tn), pick: pick(a[0], st),
           };
         }),
       };
@@ -869,7 +872,7 @@ export class Logic {
     const stageCols = STAGES.map((st) => {
       const list = map.filter((m) => m[1] === st); const mand = list.filter((m) => m[2] === 'mandatory').length; const hrs = list.reduce((a, m) => a + byId[m[0]].hours, 0); const over = s.overStage === st;
       return {
-        name: st, summary: list.length + ' learnings' + (canMand ? ' · ' + mand + ' mandatory' : '') + ' · ' + Math.round(hrs) + ' h · ' + this.reachAt(audKey, st) + ' people',
+        name: st, summary: list.length + ' learnings' + (canMand ? ' · ' + mand + ' mandatory' : '') + ' · ' + Math.round(hrs) + ' h · ' + peopleText(this.reachAt(audKey, st)),
         bg: over ? '#fbfdf6' : '#fff', bd: over ? '#86BC25' : '#e1e5dc', bdStyle: over ? 'dashed' : 'solid', ring: s.mapStage === st ? '0 0 0 3px rgba(134,188,37,.45)' : 'none',
         items: list.map((m) => {
           const it = byId[m[0]]; const isSel = s.mapSel === m[0]; const dim = !!s.mapSel && !isSel && !!byId[s.mapSel] && byId[s.mapSel].dom !== it.dom; const also = otherAuds(m[0]).length; const isMand = canMand && m[2] === 'mandatory';
@@ -889,8 +892,8 @@ export class Logic {
       title: msIt.title, sub: L[1] + ' · ' + ai.name + ' · ' + msM[1] + ' · ' + msIt.domLabel + ' · ' + msIt.lvlLabel + ' · ' + msIt.hoursLabel, ob: msM[2], canMand,
       setOb: (v: string) => this.applyOps([{ op: 'setOb', aud: audKey, lid: msM[0], stage: msM[1], ob: v }], 'Now ' + v + ' for ' + ai.name + ' · publish to apply'),
       touch: canMand
-        ? 'Reaches about ' + this.reachAt(audKey, msM[1]) + ' people (estimate) at ' + msM[1] + ' in ' + ai.name + '. ' + (msM[2] === 'mandatory' ? 'It joins their mandatory items and counts toward readiness.' : 'Advised items appear dashed on their maps; nobody is chased.')
-        : 'Reaches up to about ' + this.reachAt(audKey, msM[1]) + ' people (estimate) at ' + msM[1] + ' who ' + (lens === 'amb' ? 'saved this ambition' : 'shared this profile') + '. It shows in their ' + (lens === 'amb' ? 'ambitions' : 'personality') + ' cloud as a suggestion and never counts toward readiness.',
+        ? 'Reaches ' + aboutPeople(this.reachAt(audKey, msM[1])) + ' (estimate) at ' + msM[1] + ' in ' + ai.name + '. ' + (msM[2] === 'mandatory' ? 'It joins their mandatory items and counts toward readiness.' : 'Advised items appear dashed on their maps; nobody is chased.')
+        : 'Reaches up to ' + aboutPeople(this.reachAt(audKey, msM[1])) + ' (estimate) at ' + msM[1] + ' who ' + (lens === 'amb' ? 'saved this ambition' : 'shared this profile') + '. It shows in their ' + (lens === 'amb' ? 'ambitions' : 'personality') + ' cloud as a suggestion and never counts toward readiness.',
       also: (() => {
         const r = otherAuds(msM[0]).map((k) => { const m = maps[k].find((x) => x[0] === msM[0])!; const Lk = lensOf(k); return { color: Lk[2], text: Lk[1] + ' · ' + AUD_INFO[k].name + ' · ' + m[1] + ' · ' + (Lk[3] ? m[2] : 'suggested') }; });
         return r.length ? r : [{ color: '#d5dacf', text: 'No other audience' }];
@@ -902,12 +905,12 @@ export class Logic {
     } : null;
     const me = this.mePersona(); const mine = this.stack(me);
     const sigCards = sigOpen.map((g, i) => {
-      const it = byId[g.op.lid], an = AUD_INFO[g.op.aud].name, reach = this.reachAt(g.op.aud, g.op.stage);
+      const it = byId[g.op.lid], an = AUD_INFO[g.op.aud].name, reach = aboutPeople(this.reachAt(g.op.aud, g.op.stage));
       return {
         id: g.id, kind: g.kind, st: g.st, where: lensOf(g.op.aud)[1] + ' · ' + an + (g.op.stage ? ' · ' + g.op.stage : ''), delay: (i * 60) + 'ms', hasQuote: !!g.quote, quote: g.quote,
         title: g.op.op === 'add' ? 'Add “' + it.title + '”' : g.op.op === 'remove' ? 'Remove “' + it.title + '”' : 'Make “' + it.title + '” ' + g.op.ob,
         evidence: g.evidence.replace('{mand}', String(Math.round(mine.mand))),
-        example: true, impact: (g.op.op === 'remove' ? 'Removes a duplicate for about ' + reach + ' people' : g.op.op === 'setOb' ? 'Frees ' + it.hours + ' mandatory h for about ' + reach + ' people' : 'Reaches about ' + reach + ' people · +' + it.hours + ' h each') + ' (estimate)',
+        example: true, impact: (g.op.op === 'remove' ? 'Removes a duplicate for ' + reach : g.op.op === 'setOb' ? 'Frees ' + it.hours + ' mandatory h for ' + reach : 'Reaches ' + reach + ' · +' + it.hours + ' h each') + ' (estimate)',
         apply: () => {
           this.applyOps([g.op], 'Applied · ' + an + ' · publish to apply');
           this.setState((st) => ({ sigDone: { ...st.sigDone, [g.id]: true }, mapLens: AUD_INFO[g.op.aud].lens, mapAud: g.op.aud, mapStage: g.op.stage || null, mapSel: null }));
@@ -933,8 +936,8 @@ export class Logic {
     return {
       editable, readOnlyNote: editable ? '' : 'Read-only: you administer ' + this.access.domains.join(', ') + '. ' + (AUD_INFO[audKey]?.lens === 'bl' ? this.whoEdits(ai.name) : 'A General or System Admin edits ' + ai.name) + '.',
       mapLens: lens, lensOptions: LENSES.map((l) => opt(l[0], l[1])), setLens: (v: string) => this.setState({ mapLens: v, mapAud: null, mapStage: null, mapSel: null }),
-      lensLabel: L[1], lensColor: L[2], lensRule: L[4], lensPolicy: L[5], audName: ai.name, audSummary: map.length + ' learnings · ' + ai.reach + ' people',
-      audChips: auds.map((a) => ({ key: a[0], label: a[1], reach: String(a[2]), on: a[0] === audKey, pick: pick(a[0]) })),
+      lensLabel: L[1], lensColor: L[2], lensRule: L[4], lensPolicy: L[5], audName: ai.name, audSummary: map.length + ' learnings · ' + peopleText(ai.reach),
+      audChips: auds.map((a) => ({ key: a[0], label: a[1], reach: a[2] === null ? '—' : String(a[2]), on: a[0] === audKey, pick: pick(a[0]) })),
       stageShort: STG_SHORT, covRows,
       palette, paletteCount: palette.length, paletteOver: (e: DragEvent) => e.preventDefault(),
       paletteDrop: (e: DragEvent) => {

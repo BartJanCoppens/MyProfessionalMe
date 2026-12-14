@@ -12,6 +12,7 @@ import type { LearningRef, Trajectory, TrjStep } from './logic/trajectory';
 import { addMap, addStep, blankTrajectory, earlierSteps, moveStep, removeStep, saveable } from './logic/trajectoryEdit';
 import { adminWarnings } from './logic/trajectoryWarnings';
 import { madeVals } from './trajectoryMadeVals';
+import { aboutPeople } from './logic/reach';
 import { ENROL, ISSUERS, STEP_KINDS, enrolLabel, fmtHours, statusLabel, stepTitle, stones, validLabel } from './logic/trajectoryView';
 
 type Change = ChangeEvent<HTMLInputElement | HTMLSelectElement>;
@@ -137,7 +138,7 @@ export function trajectoryAdminVals(L: Logic) {
     const canMand = canBeMandatory(m[0]), pro = m[0].startsWith('pro:');
     return {
       color: lensOf(m[0])?.[2] ?? '#d5dacf', aud: AUD_INFO[m[0]]?.name ?? m[0], stage: m[1], canMand, noMand: !canMand, ob: m[2],
-      meta: (lensOf(m[0])?.[1] ?? '') + ' · reaches about ' + (AUD_INFO[m[0]] ? L.reachAt(m[0], m[1]) : 0) + ' people · '
+      meta: (lensOf(m[0])?.[1] ?? '') + ' · reaches ' + aboutPeople(AUD_INFO[m[0]] ? L.reachAt(m[0], m[1]) : 0) + ' · '
         + (canMand ? (m[2] === 'mandatory' ? (t.enrol === 'auto' ? 'enrolled automatically' : 'mandatory, people enrol themselves') : 'advised') : 'shown as a suggestion' + (m[0].startsWith('amb:') ? ' in their ambitions cloud' : pro ? ' in their personality cloud' : '')),
       setOb: (v: string) => edit((x) => ({ ...x, maps: x.maps.map((y, j) => (j === mi ? [y[0], y[1], v === 'mandatory' ? 'mandatory' : 'advised'] : y)) })),
       remove: () => edit((x) => ({ ...x, maps: x.maps.filter((_y, j) => j !== mi) })),

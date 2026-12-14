@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { INSTANCE } from './instance';
 import { BrandMark, Button, LinkButton, NavGroupHeader, NavItem, StatusChip, Tag, Toast } from './ds';
 import { readConfig } from './config';
 import { allowedScreen, initState, Logic } from './model';
@@ -150,7 +151,7 @@ function Shell({ auth, subject, options, select, reload, content, reloadContent 
 
   return (
     <div data-pm-motion={vm.motionAttr} style={{ display: 'flex', minHeight: '100vh', background: '#f3f5f0', color: '#1a1d18', fontFamily: "'IBM Plex Sans',system-ui,sans-serif", fontSize: 13, lineHeight: 1.45 }}>
-      <Sidebar vm={vm} auth={auth} teamOverdue={(team.members || []).filter((m) => memberSummary(m, state.maps, today, cfg.businessLine || 'Consulting').overdue > 0).length} canPick={options.length > 1} onPick={() => setPicking(true)} onBackToMe={() => select(auth.profile!.id)} />
+      <Sidebar vm={vm} auth={auth} teamOverdue={(team.members || []).filter((m) => memberSummary(m, state.maps, today, cfg.businessLine || INSTANCE.defaultLine).overdue > 0).length} canPick={options.length > 1} onPick={() => setPicking(true)} onBackToMe={() => select(auth.profile!.id)} />
       <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
         <header style={{ height: 60, background: '#fff', borderBottom: '1px solid #e1e5dc', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '0 32px', position: 'sticky', top: 0, zIndex: 5 }}>
           <div style={{ minWidth: 0, flex: '1 1 200px' }}>
