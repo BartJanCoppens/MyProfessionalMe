@@ -30,6 +30,7 @@ import { callProvider, inputChars, LIMITS, PLAN_USE, planAccess, readAsk, readGa
 import { SCORE_TIMEOUT_MS } from '../_shared/avatarScore.ts';
 import { scoreAvatarRun } from './avatarScore.ts';
 import type { ScoreLoad } from './avatarScore.ts';
+import { isSettingsMissing } from '../_shared/instanceSettings.ts';
 import { AVATAR_USE, playAvatarTurn, readAvatarAsk } from './avatarTurn.ts';
 import type { AvatarRunContext, AvatarTurn } from './avatarTurn.ts';
 import { GAME_ROLE_USE, playGameRole } from './gameRole.ts';
@@ -116,6 +117,11 @@ async function gameRole(call: Call): Promise<Response> {
 }
 
 // use 'avatar_conversation': the Avatar's character, for the caller's own practice run; the turn is written by the database after the reply.
+// The avatar paths read the instance secrets: a missing one answers by name, never as a generic 500.
+async function withSettings(run: () => Promise<Response>): Promise<Response> {
+  try { return await run(); } catch (e) { if (isSettingsMissing(e)) return fail(500, e.message); throw e; }
+}
+
 async function avatarTurn(call: Call): Promise<Response> {
   const a = readAvatarAsk(call.body);
   if (!a.ok) return fail(400, a.error);
@@ -183,8 +189,8 @@ export default {
     const call: Call = { admin, body, callerId, roles, started: Date.now() };
     if (body.action === 'test') return testConnection(call);
     if (body.action === 'review_game') return review(call);
-    if (body.action === 'score_avatar') return scoreAvatar(call);
+    if (body.action === 'score_avatar') return withSettings(() => scoreAvatar(call));
     if (body.use === GAME_ROLE_USE) return gameRole(call);
-    return body.use === AVATAR_USE ? avatarTurn(call) : answer(call);
+    return body.use === AVATAR_USE ? withSettings(() => avatarTurn(call)) : answer(call);
   }),
 };

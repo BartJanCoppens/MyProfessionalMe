@@ -27,6 +27,8 @@ export type Instance = {
   stageShort: readonly string[];
   stageShare: readonly number[];
   lineReach: Record<string, number | null>;
+  // People per ambition and profile audience (keyed by audience key); a key left out is not known.
+  audienceReach: Record<string, number | null>;
   industries: AudienceRow[];
   technologies: AudienceRow[];
   // Bundle access 'tl': creators in the bundle's own line. Null when the instance has no such access.

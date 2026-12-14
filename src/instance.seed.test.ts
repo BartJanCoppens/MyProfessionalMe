@@ -29,19 +29,29 @@ describe('the clearstream seed', () => {
 });
 
 describe('the myprofessionalme seed', () => {
-  it('keeps the consulting and tax topic groups', () => expect(mpm.topicGroups.map((g) => g[0])).toEqual(['cons', 'tax']));
+  it('keeps the consulting and tax topic groups', () => expect(mpm.topicGroups.map((g) => g[0])).toEqual(['cons', 'tax', 'ind']));
   it('keeps the three scripted copilot examples, in order', () => expect(mpm.copilotScripts.map((c) => c[0].source)).toEqual(['business dev|bizdev|sell', 'energy', 'public|lighter|light']));
   it('keeps its catalogue', () => expect(mpm.learn.length).toBe(57));
 });
 
 describe('data.ts under clearstream', () => {
-  it('has the cmi group first, then the groups both instances share, and no tax or consulting topic', async () => {
+  it('has the cmi group first, then the groups both instances share, and no tax, consulting or industry topic', async () => {
     const d = await importUnderInstance('clearstream', () => import('./data'));
-    expect(d.TOPICS.map((g) => g[0])).toEqual(['cmi', 'ind', 'tec', 'ppl']);
-    expect(Object.keys(d.TOPIC_BY).filter((k) => /^(tax|cons)\./.test(k))).toEqual([]);
+    expect(d.TOPICS.map((g) => g[0])).toEqual(['cmi', 'tec', 'ppl']);
+    expect(Object.keys(d.TOPIC_BY).filter((k) => /^(tax|cons|ind)\./.test(k))).toEqual([]);
     expect(d.LEARN).toEqual([]);
     expect(d.PROGRAMS.map((p) => p[0])).not.toContain('Professional bodies');
     expect(d.MAPS0).toEqual({ 'Triparty Collateral Management': [] });
+  });
+});
+
+describe('the reach of ambition and profile audiences', () => {
+  it('is today\'s numbers in the default instance and not known in clearstream', async () => {
+    const m = await importUnderInstance('myprofessionalme', () => import('./data'));
+    expect(m.AUDS.amb.map((a) => a[2])).toEqual([47, 88, 59, 36]);
+    expect(m.AUDS.pro.map((a) => a[2])).toEqual([121, 74, 96, 83]);
+    const c = await importUnderInstance('clearstream', () => import('./data'));
+    expect([...c.AUDS.amb, ...c.AUDS.pro].map((a) => a[2])).toEqual(Array(8).fill(null));
   });
 });
 

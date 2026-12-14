@@ -72,8 +72,8 @@ export const AUDS: Record<string, [string, string, number | null][]> = {
  bl: INSTANCE.lines.map((l) => [l, l, INSTANCE.lineReach[l] ?? null]),
  ind: INSTANCE.industries,
  tec: INSTANCE.technologies,
- amb: [['amb:sust','Sustainability lead',47],['amb:people','People leader',88],['amb:expert','Deep specialist',59],['amb:bizdev','Business developer',36]],
- pro: [['pro:blue','Cool blue first',121],['pro:red','Fiery red first',74],['pro:green','Earth green first',96],['pro:yellow','Sunshine yellow first',83]]
+ amb: [['amb:sust','Sustainability lead'],['amb:people','People leader'],['amb:expert','Deep specialist'],['amb:bizdev','Business developer']].map(([k, n]) => [k, n, INSTANCE.audienceReach[k] ?? null]),
+ pro: [['pro:blue','Cool blue first'],['pro:red','Fiery red first'],['pro:green','Earth green first'],['pro:yellow','Sunshine yellow first']].map(([k, n]) => [k, n, INSTANCE.audienceReach[k] ?? null])
 };
 export const AUD_INFO: Record<string, { lens: string; name: string; reach: number | null }> = {}; Object.keys(AUDS).forEach((l) => AUDS[l].forEach((a) => { AUD_INFO[a[0]] = { lens: l, name: a[1], reach: a[2] }; }));
 // Share of an audience at each stage, for reach estimates (sums to 1).
@@ -92,7 +92,6 @@ export const CLOUD_META: Record<CloudKey, CloudMeta> = {
 export const KB_TYPES: Record<string, string> = { upload: 'Upload', sharepoint: 'SharePoint', confluence: 'Confluence', web: 'Website', lms: 'LMS course' };
 export const TOPICS: [string, string, [string, string][]][] = [
  ...seed.topicGroups,
- ['ind','Industries',[['ind.energy','Energy & utilities'],['ind.whole','Wholesale & retail'],['ind.health','Healthcare'],['ind.public','Public sector']]],
  ['tec','Technology',[['tec.data','Data & analytics'],['tec.cloud','Cloud'],['tec.ai','Generative AI']]],
  ['ppl','People & leadership',[['ppl.fb','Feedback & coaching'],['ppl.fac','Facilitation'],['ppl.pers','Personality frameworks']]]
 ];

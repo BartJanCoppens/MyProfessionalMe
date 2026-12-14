@@ -12,6 +12,7 @@ const instance: Instance = {
   stageShort: ['Analyst', 'Consultant', 'Senior', 'Manager', 'Sr manager', 'Director', 'Partner'],
   stageShare: [.19, .25, .26, .15, .08, .04, .03],
   lineReach: { 'Consulting': 508, 'Audit': 412, 'Tax & Legal': 366 },
+  audienceReach: { 'amb:sust': 47, 'amb:people': 88, 'amb:expert': 59, 'amb:bizdev': 36, 'pro:blue': 121, 'pro:red': 74, 'pro:green': 96, 'pro:yellow': 83 },
   industries: [['ind:energy', 'Energy & utilities', 84], ['ind:health', 'Healthcare', 61], ['ind:whole', 'Wholesale & retail', 97], ['ind:public', 'Public sector', 73]],
   technologies: [['tec:data', 'Data & Azure', 118], ['tec:sap', 'SAP', 64], ['tec:ai', 'Generative AI', 142]],
   lineAccess: { key: 'tl', label: "Creators in the bundle's line" },

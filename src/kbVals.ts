@@ -135,7 +135,7 @@ function kbScreen(L: Logic) {
     kbNew: () => {
       const id = 'B' + Date.now();
       const line = L.editableLines()[0] || null;
-      const nb = addBundle(L, { id, name: 'New bundle', owner: (line || 'Firm-wide') + ' · admin', topic: TOPIC_BY[s.kbTopic] ? s.kbTopic : 'cons.opm', topics2: [], desc: '', access: 'admins', fresh: '12', status: 'draft', updated: '31 Oct 2026', usedBy: 0, tags: [], sugg: [], models: mkModels(['precise']), sources: [], chunks: [], concepts: [], line });
+      const nb = addBundle(L, { id, name: 'New bundle', owner: (line || 'Firm-wide') + ' · admin', topic: TOPIC_BY[s.kbTopic] ? s.kbTopic : TOPICS[0][2][0][0], topics2: [], desc: '', access: 'admins', fresh: '12', status: 'draft', updated: '31 Oct 2026', usedBy: 0, tags: [], sugg: [], models: mkModels(['precise']), sources: [], chunks: [], concepts: [], line });
       L.setState((st2) => ({ bundles: [nb].concat(st2.bundles),
         kbSel: id, kbOpen: true, kbEdit: true, kbTab: 'overview', kbFile: 'index.md', kbModel: null, ...fresh }));
     },

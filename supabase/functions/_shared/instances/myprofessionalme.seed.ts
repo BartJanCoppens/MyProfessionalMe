@@ -109,6 +109,7 @@ const MEDIA: Record<string, Media> = {
 const TOPIC_GROUPS: [string, string, [string, string][]][] = [
  ['cons','Consulting methods',[['cons.opm','Operating models'],['cons.cost','Cost & performance'],['cons.prog','Programme delivery'],['cons.comm','Communication standards']]],
  ['tax','Tax & Legal',[['tax.cit','Corporate income tax'],['tax.intl','International tax'],['tax.vat','VAT & indirect tax'],['tax.legal','Legal & regulatory']]],
+ ['ind','Industries',[['ind.energy','Energy & utilities'],['ind.whole','Wholesale & retail'],['ind.health','Healthcare'],['ind.public','Public sector']]],
 ];
 const bundles = (mkModels: (keys: string[]) => RagModel[]): Bundle[] => [
  { id:'B1', name:'Operating model & cost methods', owner:'Consulting learning team', topic:'cons.opm', topics2:['cons.cost','ind.whole'], desc:'The firm methods for operating model design and cost-to-serve work. Use it for anything about how we structure consulting work.', access:'all', fresh:'12', status:'indexed', updated:'28 Oct 2026', usedBy:14,

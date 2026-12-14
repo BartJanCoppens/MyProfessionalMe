@@ -11,6 +11,7 @@ const instance: Instance = {
   stageShort: ['Analyst', 'Associate', 'Sr associate', 'AVP', 'VP', 'Director', 'MD'],
   stageShare: [.16, .22, .22, .18, .12, .07, .03],
   lineReach: { 'Triparty Collateral Management': null },
+  audienceReach: {},
   industries: [['ind:cmi', 'Capital Markets Infrastructure', null]],
   technologies: [],
   lineAccess: null,

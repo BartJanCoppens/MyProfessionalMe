@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { inputClassifierAsk, outputClassifierAsk } from '../../supabase/functions/_shared/avatarGuard.ts';
 import { scorePromptHash, scoreRequest } from '../../supabase/functions/_shared/avatarScore.ts';
-import { instanceSettings } from '../../supabase/functions/_shared/instanceSettings.ts';
+import { instanceSettings, isSettingsMissing } from '../../supabase/functions/_shared/instanceSettings.ts';
 import { resetDenoEnv, setDenoEnv } from '../test/denoEnv';
 
 const score = { title: 'T', situation: 's', counterpart: 'c', points: [], turns: [] } as unknown as Parameters<typeof scoreRequest>[0];
@@ -43,5 +43,13 @@ describe('the avatar guards and the scorer', () => {
   it('the score prompt hash fails without the secrets', async () => {
     setDenoEnv({ INSTANCE_APP_NAME: undefined });
     await expect(scorePromptHash()).rejects.toThrow('Instance settings missing');
+  });
+});
+
+describe('isSettingsMissing', () => {
+  it('recognises the error by its message, so the function can answer it by name', () => {
+    expect(isSettingsMissing(new Error('Instance settings missing'))).toBe(true);
+    expect(isSettingsMissing(new Error('other'))).toBe(false);
+    expect(isSettingsMissing('Instance settings missing')).toBe(false);
   });
 });
