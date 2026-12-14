@@ -39,3 +39,38 @@ with sa as (select user_id from public.user_roles where role = 'system_admin' or
     returning id)
 insert into public.contribution_reviews (contribution_id, step, slot, reviewer_id, verdict)
   select c.id, 3, 1, sa.user_id, 'pending' from c, sa;
+
+-- TEST FIXTURE learnings: the ids the checks use, firm-wide, generic titles; domain, level, format, hours and status are the
+-- values the checks depend on. Only where missing (a catalogue may keep just its own learnings).
+insert into public.learnings (id, title, domain, level, format, hours, status)
+  select v.id, 'Fixture learning ' || v.id, v.domain, v.level, v.format, v.hours, v.status
+  from (values
+    ('L1', 'tech', 3, 'E-learning', 6, 'published'),
+    ('L2', 'tech', 3, 'E-learning', 8, 'published'),
+    ('L3', 'tech', 4, 'Book', 10, 'published'),
+    ('L4', 'tech', 4, 'Classroom', 16, 'published'),
+    ('L5', 'acad', 3, 'E-learning', 12, 'published'),
+    ('L6', 'acad', 3, 'Book', 7, 'published'),
+    ('L7', 'pers', 2, 'Game', 1.5, 'published'),
+    ('L9', 'pers', 3, 'E-learning', 3, 'published'),
+    ('L10', 'prof', 3, 'Classroom', 14, 'published'),
+    ('L14', 'ind', 3, 'E-learning', 6, 'review'),
+    ('L18', 'reg', 3, 'Certification', 10, 'published'),
+    ('L19', 'reg', 3, 'E-learning', 4, 'review'),
+    ('L22', 'corp', 2, 'Book', 5, 'draft'),
+    ('L38', 'prof', 3, 'Avatar', 1.5, 'published'),
+    ('L42', 'prof', 3, 'Podcast', 0.5, 'published'),
+    ('L44', 'reg', 2, 'Reel', 0.025, 'published'),
+    ('L45', 'pers', 1, 'Reel', 0.017, 'published'),
+    ('L64', 'tech', 3, 'Case exercise', 6, 'published'),
+    ('L66', 'lead', 3, 'Stretch assignment', 10, 'published'),
+    ('L67', 'reg', 3, 'Webinar', 1, 'published'),
+    ('L68', 'prof', 2, 'Job aid', 0.25, 'published')
+  ) v(id, domain, level, format, hours, status)
+  on conflict (id) do nothing;
+-- The one content value a check reads (the case's reviewer line); set only if the case has no content.
+update public.learnings set content = '{"reviewer":"Reviewed by your counsellor."}' where id = 'L64' and content is null;
+
+-- TEST FIXTURE: the stock look the "built-in looks" check names; a catalogue may have renamed it.
+update public.stock_looks set name = 'Consultant · 30s'
+  where name = 'Analyst · 30s' and not exists (select 1 from public.stock_looks where name = 'Consultant · 30s');
