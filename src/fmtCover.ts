@@ -7,9 +7,13 @@ import { countLabel, dueCards } from './logic/formats';
 import { deckLine, slideCount } from './logic/horizonItem';
 import { madeLabel } from './logic/provenance';
 import type { Item, Logic } from './model';
+import { INSTANCE } from './instance';
 import { SUCCESS } from './styles/tokens/success';
 
 type Lines = { cvMeta: string; cvMeta2: string; exBars: { w: string; c: string }[]; aidRows: { bg: string }[]; stepDots: { bg: string }[] };
+
+// A step dot: success green once the item is seen, otherwise only the first step is marked, in the brand colour (a start, not a result).
+const dotColour = (seen: boolean, step: number) => seen ? SUCCESS.base : step === 0 ? INSTANCE.brand.accent : '#fff';
 
 export function fmtCover(L: Logic, it: Item): Partial<Lines> {
   const c = LEARN_META[it.id]?.content, done = it.state === 'accepted';
@@ -36,22 +40,22 @@ export function fmtCover(L: Logic, it: Item): Partial<Lines> {
     case 'explainer': {
       const seen = !!detailOf<'explainer'>(L, it.id).last;
       return { cvMeta: c.steps.length + ' steps', cvMeta2: seen ? 'Seen to the end' : c.check ? 'Ends with a check' : 'Click through',
-        stepDots: c.steps.slice(0, 6).map((_, k) => ({ bg: seen || k === 0 ? SUCCESS.base : '#fff' })) };
+        stepDots: c.steps.slice(0, 6).map((_, k) => ({ bg: dotColour(seen, k) })) };
     }
     case 'motion': {
       const d = detailOf<'motion'>(L, it.id), seen = done || !!(d.played || d.read);
       return { cvMeta: c.stages.length + ' stages · ' + c.seconds + ' s', cvMeta2: d.played ? 'Played to the end' : d.read ? 'Text version read' : madeLabel(c.made),
-        stepDots: c.stages.slice(0, 6).map((_, k) => ({ bg: seen || k === 0 ? SUCCESS.base : '#fff' })) };
+        stepDots: c.stages.slice(0, 6).map((_, k) => ({ bg: dotColour(seen, k) })) };
     }
     case 'horizon': {
       const last = done || !!detailOf<'horizon'>(L, it.id).last;
       return { cvMeta: deckLine(c).split(' · ')[0], cvMeta2: last ? 'Played to the end' : c.seconds > 0 ? 'Narrated' : 'At your own pace',
-        stepDots: Array.from({ length: Math.min(6, c.slides) }, (_, k) => ({ bg: last || k === 0 ? SUCCESS.base : '#fff' })) };
+        stepDots: Array.from({ length: Math.min(6, c.slides) }, (_, k) => ({ bg: dotColour(last, k) })) };
     }
     case 'slides': {
       const last = done || !!detailOf<'slides'>(L, it.id).last;
       return { cvMeta: slideCount(c.slides.length), cvMeta2: last ? 'Played to the end' : c.made === 'ai' ? 'AI voice' : 'Captions',
-        stepDots: c.slides.slice(0, 6).map((_, k) => ({ bg: last || k === 0 ? SUCCESS.base : '#fff' })) };
+        stepDots: c.slides.slice(0, 6).map((_, k) => ({ bg: dotColour(last, k) })) };
     }
     default: return {};
   }
