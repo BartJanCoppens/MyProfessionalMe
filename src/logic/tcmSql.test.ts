@@ -107,8 +107,9 @@ describe('the B101 label', () => {
     const fix = readFileSync(new URL('../../supabase/instances/clearstream-tcm-fix-ai-label.sql', import.meta.url), 'utf8');
     expect(fix.match(/^update /gm)).toHaveLength(1);
     expect(fix).toContain("where id = 'B101'");
-    expect(fix).toContain("Public sources · reviewed by the owner.");
+    const approved = 'Public sources · reviewed by the owner on 14 Dec 2026.';
+    expect(fix).toContain("data ->> 'desc' = '" + approved);
+    expect(fix).toContain("to_jsonb('" + approved);
     expect(fix).toContain(label);
-    expect(fix).toContain("data ->> 'desc' = '" + TCM.bundle.desc.replace(label, '').trimEnd().replaceAll("'", "''") + "'");
   });
 });

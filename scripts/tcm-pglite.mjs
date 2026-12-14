@@ -76,15 +76,15 @@ await db.exec(fix);
 check('the fix leaves an owner-edited passage alone', (await bundleRow()).data.chunks[17][1] === 'Edited by the owner');
 await db.exec(`update public.knowledge_bundles set data = '${JSON.stringify(fixed.data).replace(/'/g, "''")}'::jsonb where id = '${TCM.bundle.id}'`);
 
-// The AI-label fix, on the live row as first applied (the description before the label sentence existed); the owner has since reviewed it.
+// The AI-label fix, on the live row as the owner left it when approving the bundle (review date in the description).
 const labelFix = read('clearstream-tcm-fix-ai-label.sql');
-const firstDesc = (await bundleRow()).data.desc;
-const reviewedDesc = firstDesc.replace("awaiting the owner's review", 'reviewed by the owner');
-await db.exec(`update public.knowledge_bundles set data = jsonb_set(data, '{desc}', to_jsonb('${firstDesc.replace(' Made with AI from the listed public sources.', '').replace(/'/g, "''")}'::text)) where id = '${TCM.bundle.id}'`);
+const approvedDesc = (await bundleRow()).data.desc.replace("awaiting the owner's review", 'reviewed by the owner on 14 Dec 2026').replace(' Made with AI from the listed public sources.', '');
+const reviewedDesc = approvedDesc + ' Made with AI from the listed public sources.';
+await db.exec(`update public.knowledge_bundles set data = jsonb_set(data, '{desc}', to_jsonb('${approvedDesc.replace(/'/g, "''")}'::text)) where id = '${TCM.bundle.id}'`);
 const unlabelled = await bundleRow();
 await db.exec(labelFix);
 const relabelled = await bundleRow();
-check('the label fix says reviewed by the owner and Made with AI, and touches nothing else', relabelled.data.desc === reviewedDesc && reviewedDesc.endsWith('Made with AI from the listed public sources.')
+check('the label fix keeps the review date and adds Made with AI, and touches nothing else', relabelled.data.desc === reviewedDesc && reviewedDesc.endsWith('Made with AI from the listed public sources.')
   && String(relabelled.updated_at) === String(unlabelled.updated_at) && JSON.stringify({ ...relabelled.data, desc: 0 }) === JSON.stringify({ ...unlabelled.data, desc: 0 }));
 await db.exec(labelFix);
 check('a second run of the label fix changes nothing', JSON.stringify(await bundleRow()) === JSON.stringify(relabelled));
