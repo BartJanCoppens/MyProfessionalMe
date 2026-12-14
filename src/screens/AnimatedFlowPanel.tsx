@@ -43,7 +43,7 @@ function Player({ fl }: { fl: FlowView }) {
               {c.playing ? <Button size="sm" variant="secondary" onClick={c.pause}>Pause</Button> : <Button size="sm" onClick={c.play}>Play</Button>}
               <Button size="sm" variant="secondary" onClick={c.replay}>Replay</Button>
               <input type="range" min={0} max={fl.seconds} step={0.1} value={c.t} aria-label="Position in the flow" onChange={(e) => c.scrub(+e.target.value)}
-                style={{ flex: '1 1 160px', accentColor: '#86BC25' }} />
+                style={{ flex: '1 1 160px', accentColor: 'var(--brand-accent)' }} />
               <span style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{Math.floor(c.t)} / {fl.seconds} s</span>
             </div>
             <div aria-live="polite" style={{ fontSize: 13 }}><b>{cap.pos}</b><div style={{ textWrap: 'pretty' }}>{cap.text}</div></div>

@@ -5,6 +5,8 @@ import type { Logic } from './model';
 import { importBundle, okfFiles, rankHits, tarBytes, usablePassage } from './logic/okf';
 import { saveBundleNow, saveBundleSoon } from './lib/contentStore';
 import type { AppState, Bundle, RagModel } from './types';
+import { SUCCESS } from './styles/tokens/success';
+import { INSTANCE } from './instance';
 
 type Input = ChangeEvent<HTMLInputElement>; type Sel = ChangeEvent<HTMLSelectElement>; type Area = ChangeEvent<HTMLTextAreaElement>;
 const ST: Record<string, [string, string, string]> = { indexed: ['accepted', 'Indexed', 'check'], reindex: ['in-progress', 'Re-indexing', 'dot'], stale: ['clarification', 'Stale source', 'dot'], draft: ['not-started', 'Draft', 'dot'] };
@@ -83,7 +85,7 @@ function kbScreen(L: Logic) {
   });
 
   // With no bundles at all the screen stays in list mode; the detail is computed from an empty stand-in nobody sees.
-  const b = B.find((x) => x.id === s.kbSel) || B[0] || { id: '', name: '', owner: '', topic: 'cons.opm', topics2: [], desc: '', access: 'admins', fresh: '12', status: 'draft', updated: '', usedBy: 0, tags: [], sugg: [], models: mkModels(['precise']), sources: [], chunks: [], concepts: [], line: null };
+  const b = B.find((x) => x.id === s.kbSel) || B[0] || { id: '', name: '', owner: '', topic: TOPICS[0][2][0][0], topics2: [], desc: '', access: 'admins', fresh: '12', status: 'draft', updated: '', usedBy: 0, tags: [], sugg: [], models: mkModels(['precise']), sources: [], chunks: [], concepts: [], line: null };
   const editable = L.canEditLine(b.line), readOnlyNote = L.lineName(b.line) + ' bundle · read-only for you; ' + L.whoEdits(b.line) + '.';
   const up = (patch: Partial<Bundle> | ((x: Bundle) => Partial<Bundle>)) => (editable ? patchBundle(L, b.id, patch) : L.say(readOnlyNote));
   const st = ST[b.status], files = okfFiles(b), fsel = files.find((f) => f.path === s.kbFile) || files[0];
@@ -180,7 +182,7 @@ function kbScreen(L: Logic) {
     kbSetSens: (e: Sel) => { const v = e.target.value; L.setState((st2) => ({ kbAdd: { ...st2.kbAdd, sens: v } })); },
     kbAddPh: ({ upload: 'File name, e.g. Pricing method v2.pdf', sharepoint: 'SharePoint folder URL', confluence: 'Confluence space key', web: 'https:// public page', lms: 'LMS course or podcast series' } as Record<string, string>)[s.kbAdd.conn],
     kbAddSource: addSource,
-    kbModels: b.models.map((m) => { const on = m.id === mdl.id; return { id: m.id, name: m.name, def: m.def, sub: ragOptLabel('embed', m.embed).split(' · ')[0] + ' · top ' + m.topk + ' · ' + ragOptLabel('gen', m.gen), bd: on ? '#1a1d18' : '#e1e5dc', ring: on ? '0 0 0 3px rgba(134,188,37,.45)' : 'none', open: () => L.setState({ kbModel: m.id }) }; }),
+    kbModels: b.models.map((m) => { const on = m.id === mdl.id; return { id: m.id, name: m.name, def: m.def, sub: ragOptLabel('embed', m.embed).split(' · ')[0] + ' · top ' + m.topk + ' · ' + ragOptLabel('gen', m.gen), bd: on ? '#1a1d18' : '#e1e5dc', ring: on ? INSTANCE.brand.ring : 'none', open: () => L.setState({ kbModel: m.id }) }; }),
     kbNewModel: () => { const base = b.models.find((m) => m.def) || RAG_PRESETS.precise; const id = 'M' + Date.now(); up({ models: b.models.concat([{ ...base, id, def: false, name: 'New model' }]) }); L.setState({ kbModel: id }); },
     km: {
       name: mdl.name, setName: (e: Input) => upM({ name: e.target.value }), notDef: !mdl.def,
@@ -197,7 +199,7 @@ function kbScreen(L: Logic) {
     },
     kbEmbedOptions: opts('embed'), kbChunkOptions: opts('chunk'), kbOverlapOptions: opts('overlap'), kbTopkOptions: opts('topk'), kbThreshOptions: opts('thresh'), kbGenOptions: opts('gen'), kbTempOptions: opts('temp'), kbCiteOptions: opts('cite'),
     kbOkfRoot: slugify(b.name) + '/', kbTreeFiles, kbFileView: { path: fsel.path, type: fsel.type, front: fsel.front.trim(), body: fsel.body.trim() },
-    kbValidate: validate, kbValidRows: (s.kbValid || []).map((r) => ({ text: r[1], dot: r[0] ? '#86BC25' : '#e0a100', fg: r[0] ? '#3d423b' : '#7a5000' })), kbHasValid: !!s.kbValid,
+    kbValidate: validate, kbValidRows: (s.kbValid || []).map((r) => ({ text: r[1], dot: r[0] ? SUCCESS.base : '#e0a100', fg: r[0] ? '#3d423b' : '#7a5000' })), kbHasValid: !!s.kbValid,
     kbDownload: download,
     kbTestModelOptions: b.models.map((m) => ({ value: m.id, label: m.name + (m.def ? ' · default' : '') })), kbTestModelId: tm.id, kbSetTestModel: (e: Sel) => { askSeq++; L.setState({ kbTestModel: e.target.value, kbHits: null, kbAnswer: '', kbBusy: false }); },
     kbTestSub: 'Top ' + tm.topk + ' · threshold ' + tm.thresh + ' · ' + tm.hybrid + '% keyword · ' + ragOptLabel('gen', tm.gen) + ' · simulated keyword scores',

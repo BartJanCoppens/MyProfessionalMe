@@ -43,6 +43,7 @@ import { plural } from './logic/values';
 import { INSTANCE } from './instance';
 import { seed } from '#instance-seed';
 import { aboutPeople, peopleText } from './logic/reach';
+import { accentAlpha } from './brand';
 
 const opt = (v: string, l: string) => ({ value: v, label: l });
 export const ADMIN_SCREENS: Screen[] = ['adminLib', 'adminMap', 'adminKb', 'users', 'adminAi'];
@@ -308,7 +309,7 @@ export class Logic {
     const s = this.state, i = Math.max(0, DOMAINS.findIndex((d) => d[0] === s.zoom)), d = DOMAINS[i], sel = noCert(s.sel), cur = this.levels[i], tgt = TARGET[i];
     const list = items.filter((it) => it.dom === d[0]), R = (k: number) => 52 + k * 43, RX = (k: number) => R(k) * 1.55;
     const hub = this.polar(540, 330, 272, 186, i, 9);
-    const rings = [5, 4, 3, 2, 1].map((k) => ({ k, rx: RX(k), ry: R(k), stroke: k === tgt ? '#1a1d18' : k === cur ? '#86BC25' : '#e1e5dc', sw: k === tgt || k === cur ? 1.5 : 1, dash: k === tgt && k !== cur ? '4 3' : 'none',
+    const rings = [5, 4, 3, 2, 1].map((k) => ({ k, rx: RX(k), ry: R(k), stroke: k === tgt ? '#1a1d18' : k === cur ? INSTANCE.brand.accent : '#e1e5dc', sw: k === tgt || k === cur ? 1.5 : 1, dash: k === tgt && k !== cur ? '4 3' : 'none',
       lyP: this.pct(330 - R(k), 660), label: 'L' + k + (k === cur ? ' · now' : k === tgt ? ' · target' : ''), lw: k === cur || k === tgt ? 600 : 500, lc: k === cur ? '#3f6a0a' : k === tgt ? '#1a1d18' : '#8b918a' }));
     const nodes: { id: string; x: number; y: number; lxP: string; lyP: string; tf: string; ta: 'left' | 'right' | 'center'; title: string; full: string; sub: string; ringOp: number; fill: string; stroke: string; sw: number; dash: string; op: number; delay: string; isAvatar: boolean; orbX: number; orbO: string; onClick: () => void }[] = [];
     [1, 2, 3, 4, 5].forEach((k) => {
@@ -378,7 +379,7 @@ export class Logic {
       const a = this.polar(cx, cy, rx * x.frac, ry * x.frac, x.anchor, 9); const isSel = !!cs && cs.key === x.key;
       return {
         delay: (-2.7 * clouds.indexOf(x)) + 's', key: x.key, color: x.color, text: x.text, label: x.label, blobs, op: isSel ? 0.24 : sel ? 0.06 : 0.13,
-        lxP: this.pct(a.x, 1080), lyP: this.pct(a.y, 660), ring: isSel ? '0 0 0 3px rgba(134,188,37,.45)' : 'none',
+        lxP: this.pct(a.x, 1080), lyP: this.pct(a.y, 660), ring: isSel ? INSTANCE.brand.ring : 'none',
         select: () => this.setState({ sel: isSel ? null : { type: 'cloud', id: x.key } }),
       };
     });
@@ -452,7 +453,7 @@ export class Logic {
     const c = this.constellation(items, clouds), r = this.radar(clouds), rd = this.road(items, clouds), cert = certMapVals(this, byId, c.nodes);
     const nextUp = items.filter((it) => it.state !== 'accepted' && it.state !== 'submitted' && (it.ob === 'mandatory' || it.ob === 'advised' || it.ob === 'chosen'))
       .sort((a, b) => (a.ob === 'mandatory' ? 0 : 1) - (b.ob === 'mandatory' ? 0 : 1) || Number(b.state === 'in-progress') - Number(a.state === 'in-progress')).slice(0, 4)
-      .map((it) => ({ id: it.id, title: it.title, meta: (it.hasDue ? 'Due ' + it.due : it.obLabel) + ' · ' + it.stateLabel + ' · ' + it.hoursLabel, dot: it.ob === 'mandatory' ? '#1a1d18' : it.ob === 'advised' ? '#2f7fc1' : '#86BC25', open: it.open }));
+      .map((it) => ({ id: it.id, title: it.title, meta: (it.hasDue ? 'Due ' + it.due : it.obLabel) + ' · ' + it.stateLabel + ' · ' + it.hoursLabel, dot: it.ob === 'mandatory' ? '#1a1d18' : it.ob === 'advised' ? '#2f7fc1' : INSTANCE.brand.accent, open: it.open }));
 
     // library
     const q = s.libQ.toLowerCase();
@@ -525,7 +526,7 @@ export class Logic {
     const projList = projects.map((p) => {
       const on = p.id === p0?.id;
       return { id: p.id, client: p.client, period: p.period, name: p.name, role: p.role, st: p.dims ? 'accepted' : 'in-progress', stLabel: p.dims ? p.overall.replace(' expectations', '') : 'Evaluation pending', stIcon: p.dims ? 'check' : 'dot',
-        bd: on ? '#1a1d18' : '#e1e5dc', ring: on ? '0 0 0 3px rgba(134,188,37,.45)' : 'none', open: () => this.setState({ projSel: p.id }) };
+        bd: on ? '#1a1d18' : '#e1e5dc', ring: on ? INSTANCE.brand.ring : 'none', open: () => this.setState({ projSel: p.id }) };
     });
     const pr = !p0 ? null : {
       client: p0.client, period: p0.period, name: p0.name, summary: p0.summary, evaluated: !!p0.dims, pending: !p0.dims,
@@ -853,8 +854,8 @@ export class Logic {
           const list = (maps[a[0]] || []).filter((m) => m[1] === st); const h = list.reduce((x, m) => x + byId[m[0]].hours, 0); const nm = canMand ? list.filter((m) => m[2] === 'mandatory').length : 0; const tn = trajectoryCount(this, a[0], st);
           const on = a[0] === audKey && s.mapStage === st; const k = Math.min(list.length, 4);
           return {
-            stage: st, label: list.length ? String(list.length) : '—', sub: list.length ? Math.round(h) + ' h' : '', bg: list.length ? 'rgba(134,188,37,' + (0.14 + k * 0.14).toFixed(2) + ')' : '#fafbf8',
-            fg: list.length ? '#10180a' : '#b3b8ae', bd: on ? '#1a1d18' : '#eef0ea', ring: on ? '0 0 0 3px rgba(134,188,37,.45)' : 'none',
+            stage: st, label: list.length ? String(list.length) : '—', sub: list.length ? Math.round(h) + ' h' : '', bg: list.length ? accentAlpha(+(0.14 + k * 0.14).toFixed(2)) : '#fafbf8',
+            fg: list.length ? '#10180a' : '#b3b8ae', bd: on ? '#1a1d18' : '#eef0ea', ring: on ? INSTANCE.brand.ring : 'none',
             tip: a[1] + ' · ' + st + ' · ' + list.length + ' learnings' + (nm ? ' · ' + nm + ' mandatory' : '') + (tn ? ' · ' + tn + (tn > 1 ? ' trajectories' : ' trajectory') : '') + ' · ' + peopleText(this.reachAt(a[0], st)), hasTrj: tn > 0, trjN: String(tn), pick: pick(a[0], st),
           };
         }),
@@ -872,12 +873,12 @@ export class Logic {
       const list = map.filter((m) => m[1] === st); const mand = list.filter((m) => m[2] === 'mandatory').length; const hrs = list.reduce((a, m) => a + byId[m[0]].hours, 0); const over = s.overStage === st;
       return {
         name: st, summary: list.length + ' learnings' + (canMand ? ' · ' + mand + ' mandatory' : '') + ' · ' + Math.round(hrs) + ' h · ' + peopleText(this.reachAt(audKey, st)),
-        bg: over ? '#fbfdf6' : '#fff', bd: over ? '#86BC25' : '#e1e5dc', bdStyle: over ? 'dashed' : 'solid', ring: s.mapStage === st ? '0 0 0 3px rgba(134,188,37,.45)' : 'none',
+        bg: over ? '#fbfdf6' : '#fff', bd: over ? INSTANCE.brand.accent : '#e1e5dc', bdStyle: over ? 'dashed' : 'solid', ring: s.mapStage === st ? INSTANCE.brand.ring : 'none',
         items: list.map((m) => {
           const it = byId[m[0]]; const isSel = s.mapSel === m[0]; const dim = !!s.mapSel && !isSel && !!byId[s.mapSel] && byId[s.mapSel].dom !== it.dom; const also = otherAuds(m[0]).length; const isMand = canMand && m[2] === 'mandatory';
           return {
             id: it.id, title: it.title, sub: it.domLabel + ' · L' + it.lvl + ' · ' + it.hoursLabel + (also ? ' · +' + also + ' audience' + (also > 1 ? 's' : '') : ''), isMand, pending: !!s.pending[audKey + '|' + m[0]], bg: isMand ? '#f7f7f5' : '#fff',
-            border: isSel ? '2px solid #1a1d18' : canMand ? '1px solid #c8cdc3' : '1px dashed ' + L[2], shadow: isSel ? '0 0 0 3px rgba(134,188,37,.45)' : 'none', op: dim ? 0.45 : 1, onDragStart: mkDrag(it.id),
+            border: isSel ? '2px solid #1a1d18' : canMand ? '1px solid #c8cdc3' : '1px dashed ' + L[2], shadow: isSel ? INSTANCE.brand.ring : 'none', op: dim ? 0.45 : 1, onDragStart: mkDrag(it.id),
             onClick: () => this.setState({ mapSel: isSel ? null : m[0] }),
           };
         }),

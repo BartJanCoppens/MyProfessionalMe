@@ -27,7 +27,7 @@ export function LibraryTrajectories({ vm }: { vm: VM }) {
             </span>
             <span style={{ fontSize: 12, color: '#3d423b' }}>{lt.sub}</span>
             <span style={{ fontSize: 11.5, color: '#6b716a' }}>{lt.meta}</span>
-            {lt.hasBar && <span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: lt.barW, background: '#86BC25' }} /></span>}
+            {lt.hasBar && <span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: lt.barW, background: 'var(--brand-accent)' }} /></span>}
             <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 600, color: lt.stColor }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: lt.dot, flex: 'none' }} />{lt.status}</span>
           </button>
         ))}

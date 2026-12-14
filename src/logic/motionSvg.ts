@@ -4,6 +4,7 @@
 // flow of boxes and arrows here (motionLayout). Every drawing reaches the page only through SafeSvg (sanitizeSvg). The
 // drawing is one entry after the stage rows in the contribution's items (isDrawing; private.drawing_ok repeats it).
 import { sanitizeSvg } from './sanitizeSvg';
+import { INSTANCE } from '../instance';
 
 export const SVG_MAX = 60_000;
 export const ANIMATED_MAX = 30;
@@ -26,7 +27,7 @@ export const drawingOf = (items: readonly unknown[]): MotionDrawing | null => (i
 
 // Horizon's slide colours (--s-*) mapped to this app's tokens, for a light card: the prompt and the scripted flow use them.
 export const COLOURS: [role: string, token: string][] = [
-  ['accent: the one thing that matters most', 'var(--tc-green, #86BC25)'],
+  ['accent: the one thing that matters most', `var(--tc-green, ${INSTANCE.brand.accent})`],
   ['light accent: highlights and accent fills', 'var(--tc-green-300, #c9e39a)'],
   ['secondary accent: supporting marks', 'var(--tc-green-deep, #4c7a10)'],
   ['tinted fill', 'var(--tc-green-200, #eef7dc)'],

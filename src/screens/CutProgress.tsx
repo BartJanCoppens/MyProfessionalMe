@@ -12,7 +12,7 @@ export default function CutProgress({ state, seconds, onCancel, onRetry }: { sta
     return (
       <div role="status" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div style={muted}>Rendering {state.pct} % · about {timeLeft(seconds, state.pct)} left · keep this tab open and in front</div>
-        <div aria-hidden="true" style={{ height: 6, borderRadius: 3, background: '#e1e5dc', overflow: 'hidden' }}><div style={{ width: state.pct + '%', height: '100%', background: '#86BC25' }} /></div>
+        <div aria-hidden="true" style={{ height: 6, borderRadius: 3, background: '#e1e5dc', overflow: 'hidden' }}><div style={{ width: state.pct + '%', height: '100%', background: 'var(--brand-accent)' }} /></div>
         <div><Button size="sm" variant="secondary" onClick={onCancel}>Cancel</Button></div>
       </div>
     );

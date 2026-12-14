@@ -66,7 +66,7 @@ export default function TeamTrajectories({ v }: { v: Vals }) {
               <div style={{ ...head, display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}><Avatar initials={r.initials} /><div style={{ minWidth: 0 }}><div style={{ fontWeight: 500 }}>{r.name}</div><div style={{ fontSize: 12, color: '#6b716a' }}>{r.grade}</div></div></div>
               <div style={{ ...head, minWidth: 0 }}><div style={{ fontWeight: 500 }}>◆ {r.trj}</div><div style={{ fontSize: 12, color: '#6b716a' }}>{r.issuer}</div></div>
               <div style={{ ...head, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: r.barW, background: '#86BC25' }} /></span>
+                <span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: r.barW, background: 'var(--brand-accent)' }} /></span>
                 <span style={{ fontSize: 11.5, color: '#5a6058' }}>{r.prog}</span>
               </div>
               <div style={{ ...head, color: '#3d423b', textWrap: 'pretty' }}>{r.next}</div>

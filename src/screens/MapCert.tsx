@@ -95,7 +95,7 @@ export function CertDock({ vm }: { vm: VM }) {
             display: 'grid', gridTemplateColumns: 'minmax(0,1.3fr) minmax(120px,1fr) minmax(0,1.2fr) auto', gap: 14, alignItems: 'center' }}>
           <span style={{ minWidth: 0 }}><span style={{ display: 'block', fontWeight: 600 }}>{ck.name}</span><span style={{ display: 'block', fontSize: 12, color: '#5a6058' }}>{ck.sub}</span></span>
           <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: ck.barW, background: '#86BC25' }} /></span>
+            <span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: ck.barW, background: 'var(--brand-accent)' }} /></span>
             <span style={{ fontSize: 11.5, color: '#5a6058' }}>{ck.prog}</span>
           </span>
           <span style={{ fontSize: 12.5, color: '#3d423b', textWrap: 'pretty' }}>{ck.next}</span>

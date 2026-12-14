@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 import { Banner, Button, DotLegend, Eyebrow, FilterChip, Hover, KeyValueList, LinkButton, PageTitle, ProgressRing, SegmentedControl, StatCard, StatusChip, Tag } from '../ds';
 import type { VM } from '../model';
+import { accentAlpha } from '../brand';
+import { INSTANCE } from '../instance';
 import { CertChip, CertDock, CertDockLink, CertLabels, CertLegend, CertMarks, CertPolygons, CertThreads } from './MapCert';
 
 const card: CSSProperties = { background: '#fff', border: '1px solid #e1e5dc', borderRadius: 6, overflow: 'hidden' };
@@ -64,7 +66,7 @@ function Constellation({ vm }: { vm: VM }) {
           ))}
           {vm.cNodes.map((n) => (
             <g key={n.id} opacity={n.op} onClick={n.onClick} style={{ cursor: 'pointer', transition: 'opacity .15s', transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmPop .4s cubic-bezier(.2,.7,.3,1) backwards', animationDelay: n.delay }}>
-              <circle cx={n.x} cy={n.y} r={n.ring} fill="none" stroke="rgba(134,188,37,.45)" strokeWidth="3" opacity={n.ringOp} />
+              <circle cx={n.x} cy={n.y} r={n.ring} fill="none" stroke={accentAlpha(.45)} strokeWidth="3" opacity={n.ringOp} />
               <circle cx={n.x} cy={n.y} r={n.r} fill={n.fill} stroke={n.stroke} strokeWidth={n.sw} strokeDasharray={n.dash} />
               {n.isAvatar && (
                 <g style={{ transformOrigin: n.orbO, animation: 'pmSpin 7s linear infinite', animationDelay: n.orbD }}>
@@ -76,9 +78,9 @@ function Constellation({ vm }: { vm: VM }) {
           ))}
           <CertMarks vm={vm} />
           <g onClick={vm.selectMe} style={{ cursor: 'pointer' }}>
-            <circle cx="540" cy="330" r="41" fill="none" stroke="#86BC25" strokeWidth="1.5" style={{ pointerEvents: 'none', transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmPulse 3.6s ease-out 1s infinite', opacity: 0 }} />
+            <circle cx="540" cy="330" r="41" fill="none" stroke={INSTANCE.brand.accent} strokeWidth="1.5" style={{ pointerEvents: 'none', transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmPulse 3.6s ease-out 1s infinite', opacity: 0 }} />
             <circle cx="540" cy="330" r="38" fill="none" stroke="#eef0ec" strokeWidth="5" />
-            <circle cx="540" cy="330" r="38" fill="none" stroke="#86BC25" strokeWidth="5" strokeLinecap="round" transform="rotate(-90 540 330)" strokeDasharray={vm.readinessDash} style={{ animation: 'pmDraw 1.2s ease-out .2s backwards' }} />
+            <circle cx="540" cy="330" r="38" fill="none" stroke={INSTANCE.brand.accent} strokeWidth="5" strokeLinecap="round" transform="rotate(-90 540 330)" strokeDasharray={vm.readinessDash} style={{ animation: 'pmDraw 1.2s ease-out .2s backwards' }} />
             <circle cx="540" cy="330" r="28" fill={vm.avatarBg} />
             {vm.avatarPhoto
               ? <image href={vm.avatarPhoto} x="512" y="302" width="56" height="56" preserveAspectRatio="xMidYMid slice" clipPath="url(#pmMeClip)" />
@@ -97,7 +99,7 @@ function Constellation({ vm }: { vm: VM }) {
           {vm.cHubs.map((h) => (
             <div key={h.id}>
               <div style={{ position: 'absolute', left: h.xP, top: h.yP, transform: 'translate(-50%,-50%)', fontSize: '.85em', fontWeight: 600, color: '#1a1d18', opacity: h.op, transition: 'opacity .15s' }}>{h.cur}</div>
-              <Hover as="button" type="button" onClick={h.zoom} title={h.zoomTitle} hoverStyle={{ borderColor: '#86BC25', background: '#fbfdf6' }}
+              <Hover as="button" type="button" onClick={h.zoom} title={h.zoomTitle} hoverStyle={{ borderColor: 'var(--brand-accent)', background: '#fbfdf6' }}
                 style={{ position: 'absolute', left: 'calc(' + h.xP + ' + 1.05em)', top: 'calc(' + h.yP + ' - 1.05em)', transform: 'translate(-50%,-50%)', width: '1.5em', height: '1.5em', borderRadius: '50%', border: '1px solid #d5dacf', background: '#fff', color: '#1a1d18',
                   fontFamily: 'inherit', fontSize: '1em', fontWeight: 600, lineHeight: 1, padding: 0, cursor: 'zoom-in', pointerEvents: 'auto', opacity: h.op, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>+</Hover>
               <div onClick={h.zoom} style={{ position: 'absolute', left: h.lxP, top: h.lyP, transform: h.tf, textAlign: h.ta, maxWidth: '11em', opacity: h.op, transition: 'opacity .15s', lineHeight: 1.2, pointerEvents: 'auto', cursor: 'zoom-in' }}>
@@ -132,9 +134,9 @@ function Radar({ vm }: { vm: VM }) {
               style={{ cursor: 'pointer', transformBox: 'view-box', transformOrigin: '540px 280px', animation: 'pmGrow .8s ease-out backwards, pmSwell 9s ease-in-out infinite', animationDelay: rc.delay }} />
           ))}
           <CertPolygons vm={vm} />
-          <polygon points={vm.rCur} fill="rgba(134,188,37,.14)" stroke="#86BC25" strokeWidth="2" style={{ pointerEvents: 'none', transformBox: 'view-box', transformOrigin: '540px 280px', animation: 'pmGrow .7s cubic-bezier(.2,.7,.3,1) backwards' }} />
-          {vm.rDots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r="4.5" fill="#86BC25" stroke="#fff" strokeWidth="1.5" style={{ transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmPop .35s cubic-bezier(.2,.7,.3,1) backwards', animationDelay: d.delay }} />)}
-          <circle cx="540" cy="280" r="14.5" fill="#fff" stroke="#86BC25" strokeWidth="1.5" />
+          <polygon points={vm.rCur} fill={accentAlpha(.14)} stroke={INSTANCE.brand.accent} strokeWidth="2" style={{ pointerEvents: 'none', transformBox: 'view-box', transformOrigin: '540px 280px', animation: 'pmGrow .7s cubic-bezier(.2,.7,.3,1) backwards' }} />
+          {vm.rDots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r="4.5" fill={INSTANCE.brand.accent} stroke="#fff" strokeWidth="1.5" style={{ transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmPop .35s cubic-bezier(.2,.7,.3,1) backwards', animationDelay: d.delay }} />)}
+          <circle cx="540" cy="280" r="14.5" fill="#fff" stroke={INSTANCE.brand.accent} strokeWidth="1.5" />
           <circle cx="540" cy="280" r="13" fill={vm.avatarBg} />
           {vm.avatarPhoto
             ? <image href={vm.avatarPhoto} x="527" y="267" width="26" height="26" preserveAspectRatio="xMidYMid slice" clipPath="url(#pmMeClipR)" />
@@ -151,7 +153,7 @@ function Radar({ vm }: { vm: VM }) {
         </div>
       </div>
       <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', alignItems: 'center', padding: '10px 18px', borderTop: '1px solid #eef0ea', fontSize: 12, color: '#5a6058' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><span style={{ width: 18, height: 2, background: '#86BC25' }} />Level reached today</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><span style={{ width: 18, height: 2, background: 'var(--brand-accent)' }} />Level reached today</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><span style={{ width: 18, borderTop: '1.3px dashed #1a1d18' }} />Expected at {vm.who.nextStage} · {vm.bl}</span>
         {vm.rClouds.map((rc) => (
           <span key={rc.key} onClick={rc.select} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
@@ -173,7 +175,7 @@ function Road({ vm }: { vm: VM }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '12px 18px', borderBottom: '1px solid #eef0ea', background: '#fafbf8' }}>
         <div><div style={{ fontSize: 11.5, fontWeight: 600 }}>Behind you</div><div style={{ fontSize: 12, color: '#5a6058' }}>{vm.roadBehind}</div></div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 600, color: '#3f6a0a' }}>
-          <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#86BC25', animation: 'pmDot 2.4s ease-in-out infinite' }} />Today · 28 Oct 2026
+          <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--brand-accent)', animation: 'pmDot 2.4s ease-in-out infinite' }} />Today · 28 Oct 2026
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ width: 4, height: 28, background: '#1a1d18', borderRadius: 1 }} />
@@ -233,7 +235,7 @@ export function AvatarBadge({ initials, size, ring = '#fff' }: { initials: strin
     <span title="Avatar practice" style={{ position: 'relative', width: size, height: size, borderRadius: '50%', background: '#1a1d18', color: '#fff', fontSize: size >= 24 ? 10 : 9.5, fontWeight: 600,
       display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
       {initials}
-      <span style={{ position: 'absolute', right: -2, bottom: -2, width: dot, height: dot, borderRadius: '50%', background: '#86BC25', border: '2px solid ' + ring }} />
+      <span style={{ position: 'absolute', right: -2, bottom: -2, width: dot, height: dot, borderRadius: '50%', background: 'var(--brand-accent)', border: '2px solid ' + ring }} />
     </span>
   );
 }
@@ -358,14 +360,14 @@ function Zoom({ zm, vm }: { zm: NonNullable<VM['zm']>; vm: VM }) {
           <svg viewBox="0 0 1080 660" width="100%" style={{ display: 'block', fontFamily: 'inherit' }}>
             <rect x="0" y="0" width="1080" height="660" fill="#fff" onClick={vm.clearSel} />
             {zm.clouds.map((zc) => <ellipse key={zc.key} cx={zc.x} cy={zc.y} rx={zc.rx} ry={zc.ry} fill={zc.color} opacity={0.06} style={{ pointerEvents: 'none', transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmBreathe 8s ease-in-out infinite', animationDelay: zc.delay }} />)}
-            {zm.band && <ellipse cx="540" cy="330" rx={zm.band.rx} ry={zm.band.ry} fill="none" stroke="#86BC25" strokeOpacity={0.13} strokeWidth={30} style={{ pointerEvents: 'none' }} />}
+            {zm.band && <ellipse cx="540" cy="330" rx={zm.band.rx} ry={zm.band.ry} fill="none" stroke={INSTANCE.brand.accent} strokeOpacity={0.13} strokeWidth={30} style={{ pointerEvents: 'none' }} />}
             {zm.rings.map((zr) => <ellipse key={zr.k} cx="540" cy="330" rx={zr.rx} ry={zr.ry} fill="none" stroke={zr.stroke} strokeWidth={zr.sw} strokeDasharray={zr.dash} style={{ pointerEvents: 'none' }} />)}
             {zm.nodes.map((zn) => <line key={zn.id} x1="540" y1="330" x2={zn.x} y2={zn.y} stroke="#e1e5dc" strokeWidth={1} opacity={zn.op} style={{ pointerEvents: 'none' }} />)}
             <circle cx="540" cy="330" r="46" fill="#fff" stroke="#1a1d18" strokeWidth={2} />
-            <circle cx="540" cy="330" r="46" fill="none" stroke="#86BC25" strokeWidth={1.5} style={{ pointerEvents: 'none', transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmPulse 3.6s ease-out 1s infinite', opacity: 0 }} />
+            <circle cx="540" cy="330" r="46" fill="none" stroke={INSTANCE.brand.accent} strokeWidth={1.5} style={{ pointerEvents: 'none', transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmPulse 3.6s ease-out 1s infinite', opacity: 0 }} />
             {zm.nodes.map((zn) => (
               <g key={zn.id} opacity={zn.op} onClick={zn.onClick} style={{ cursor: 'pointer', transition: 'opacity .15s', transformBox: 'fill-box', transformOrigin: 'center', animation: 'pmPop .4s cubic-bezier(.2,.7,.3,1) backwards', animationDelay: zn.delay }}>
-                <circle cx={zn.x} cy={zn.y} r={15} fill="none" stroke="rgba(134,188,37,.45)" strokeWidth={4} opacity={zn.ringOp} />
+                <circle cx={zn.x} cy={zn.y} r={15} fill="none" stroke={accentAlpha(.45)} strokeWidth={4} opacity={zn.ringOp} />
                 <circle cx={zn.x} cy={zn.y} r={11} fill={zn.fill} stroke={zn.stroke} strokeWidth={zn.sw} strokeDasharray={zn.dash} />
                 {zn.isAvatar && <g style={{ transformOrigin: zn.orbO, animation: 'pmSpin 7s linear infinite' }}><circle cx={zn.orbX} cy={zn.y} r={3} fill="#1a1d18" stroke="#fff" strokeWidth={1} /></g>}
                 <title>{zn.full}</title>
@@ -395,7 +397,7 @@ function Zoom({ zm, vm }: { zm: NonNullable<VM['zm']>; vm: VM }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', borderTop: '1px solid #eef0ea' }}>
         <div style={{ padding: '12px 18px', borderRight: '1px solid #eef0ea', minWidth: 0 }}><div style={capsLabel}>Level</div><div style={{ fontWeight: 600, fontSize: 15, marginTop: 2 }}>{zm.levelText}</div><div style={{ fontSize: 12, color: '#5a6058' }}>{zm.levelSub}</div></div>
         <div style={{ padding: '12px 18px', borderRight: '1px solid #eef0ea', minWidth: 0 }}><div style={capsLabel}>Hours in this domain</div><div style={{ fontWeight: 600, fontSize: 15, marginTop: 2 }}>{zm.hoursText}</div>
-          <div style={{ height: 5, borderRadius: 999, background: '#eef0ec', marginTop: 6, overflow: 'hidden' }}><div style={{ height: '100%', width: zm.hoursW, background: '#86BC25', transition: 'width .3s' }} /></div></div>
+          <div style={{ height: 5, borderRadius: 999, background: '#eef0ec', marginTop: 6, overflow: 'hidden' }}><div style={{ height: '100%', width: zm.hoursW, background: 'var(--brand-accent)', transition: 'width .3s' }} /></div></div>
         <div style={{ padding: '12px 18px', borderRight: '1px solid #eef0ea', minWidth: 0 }}><div style={capsLabel}>Pulled by</div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 5 }}>{zm.pulls.map((zp) => <span key={zp.label} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: zp.text }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: zp.color }} />{zp.label}</span>)}</div></div>
         <Hover onClick={zm.nextOpen} hoverStyle={{ background: '#fafbf8' }} style={{ padding: '12px 18px', minWidth: 0, cursor: 'pointer' }}><div style={capsLabel}>Next step</div><div style={{ fontWeight: 600, marginTop: 2, textWrap: 'pretty' }}>{zm.nextTitle}</div><div style={{ fontSize: 12, color: '#5a6058' }}>{zm.nextSub}</div></Hover>

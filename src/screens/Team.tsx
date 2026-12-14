@@ -33,7 +33,7 @@ export default function TeamScreen({ vm, members, error = null, onRetry, onRefre
                   <div style={{ minWidth: 0 }}><div style={{ fontWeight: 500 }}>{p.name}</div><div style={{ fontSize: 12, color: '#8b918a' }}>{p.grade}</div></div>
                 </div>
                 <div style={{ padding: '10px 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ flex: 1, height: 6, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><div style={{ height: '100%', background: '#86BC25', width: p.barW }} /></div>
+                  <div style={{ flex: 1, height: 6, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><div style={{ height: '100%', background: 'var(--brand-accent)', width: p.barW }} /></div>
                   <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 500, width: 36, textAlign: 'right' }}>{p.readinessLabel}</span>
                 </div>
                 <div style={{ padding: '10px 12px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{p.hours} h</div>

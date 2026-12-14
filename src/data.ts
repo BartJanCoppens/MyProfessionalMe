@@ -2,6 +2,7 @@
 import { INSTANCE } from './instance';
 import { seed } from '#instance-seed';
 import type { Learn, Mapping, CloudKey, CloudMeta, AvatarSpec, Signal, RagPreset, RagModel, Bundle, LearnMeta, Media, QuizQ } from './types';
+import { SUCCESS } from './styles/tokens/success';
 
 export const DOMAINS: [string, string, string][] = [
   ['tech','Job technical skills','Tech skills'],['acad','Academic background','Academic'],['pers','Personal growth','Personal'],
@@ -18,12 +19,12 @@ const seedMaps = (seed: Record<string, Mapping[]>, keys: string[]): Record<strin
   Object.fromEntries(keys.map((k) => [k, (seed[k] || []).filter((m) => STAGES.includes(m[1]))]));
 export const MAPS0: Record<string, Mapping[]> = seedMaps(seed.lineMaps, BLS)
 export const OUTCOMES: Record<string, string[]> = seed.outcomes;;
-export const FILL: Record<string, string> = { accepted:'#86BC25', 'in-progress':'#e0a100', submitted:'#2f7fc1', 'not-started':'#fff' };
+export const FILL: Record<string, string> = { accepted:SUCCESS.base, 'in-progress':'#e0a100', submitted:'#2f7fc1', 'not-started':'#fff' };
 export const STATE_LABEL: Record<string, string> = { accepted:'Completed', 'in-progress':'In progress', submitted:'Awaiting counsellor', 'not-started':'Not started' };
 export const OB_TONE: Record<string, string> = { mandatory:'neutral', advised:'blue', chosen:'green', open:'muted' };
 export const OB_LABEL: Record<string, string> = { mandatory:'Mandatory', advised:'Advised', chosen:'Chosen by me', open:'Open' };
-export const HEAT = ['#eef0ec','#eef7dc','#c9e39a','#b7d58a','#86BC25','#4c7a10'];
-export const AV_SWATCHES: [string, string, string][] = [['#1a1d18','#fff','Ink'],['#86BC25','#10180a','Green'],['#2f7fc1','#fff','Blue'],['#8a5a8c','#fff','Plum'],['#4c7a10','#fff','Moss']];
+export const HEAT = ['#eef0ec', SUCCESS[200], SUCCESS[300], SUCCESS[400], SUCCESS.base, SUCCESS.deep];
+export const AV_SWATCHES: [string, string, string][] = [['#1a1d18','#fff','Ink'],[INSTANCE.brand.accent,INSTANCE.brand.accentInk,'Green'],['#2f7fc1','#fff','Blue'],['#8a5a8c','#fff','Plum'],['#4c7a10','#fff','Moss']];
 export const AVATARS: Record<string, AvatarSpec> = {
  L38:{ persona:'Marc Verhoeven', role:'Procurement director, energy utility', initials:'MV', brief:'Polite, well prepared and relentless. Reopens scope that was agreed in the last steering committee.', skills:['Assertiveness','Clarity','Listening'], target:4, attempts:[] },
  L39:{ persona:'Noah Claes', role:'Analyst, eight months in', initials:'NC', brief:'Capable and well liked. Missed two deadlines and thinks the plan was unrealistic.', skills:['Directness','Empathy','Next steps'], target:4, attempts:[] },

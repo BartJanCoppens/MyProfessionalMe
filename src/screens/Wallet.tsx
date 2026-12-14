@@ -75,7 +75,7 @@ export default function Wallet({ vm }: { vm: VM }) {
           {vm.walletWork.map((ww) => (
             <button key={ww.id} type="button" onClick={ww.open} style={{ appearance: 'none', textAlign: 'left', font: 'inherit', color: 'inherit', cursor: 'pointer', background: '#fff', border: '1px solid #e1e5dc', borderRadius: 6, padding: '10px 12px', display: 'grid', gridTemplateColumns: 'minmax(0,1.4fr) minmax(120px,1fr) auto', gap: 14, alignItems: 'center' }}>
               <span style={{ minWidth: 0 }}><span style={{ display: 'block', fontWeight: 600 }}>◆ {ww.name}</span><span style={{ display: 'block', ...small }}>{ww.sub}</span></span>
-              <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: ww.barW, background: '#86BC25' }} /></span><span style={{ fontSize: 11.5, color: '#5a6058' }}>{ww.prog}</span></span>
+              <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span style={{ display: 'block', height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: ww.barW, background: 'var(--brand-accent)' }} /></span><span style={{ fontSize: 11.5, color: '#5a6058' }}>{ww.prog}</span></span>
               <span style={{ fontSize: 12.5, fontWeight: 600, color: '#4c7a10' }}>Open →</span>
             </button>
           ))}

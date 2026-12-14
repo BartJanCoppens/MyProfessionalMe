@@ -8,6 +8,7 @@ import { roundView } from './fmtRound';
 import type { Item, Logic } from './model';
 import type { ExamContent, FlashContent, TeachContent, TeachResult } from './types';
 import { jsonObject } from './logic/json';
+import { INSTANCE } from './instance';
 
 const when = (d: Date, now: Date) => (d.toDateString() === now.toDateString() ? 'later today' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }));
 const viewOnly = (L: Logic, what: string) => 'Only ' + first(L.subject.name) + ' can ' + what + '.';
@@ -48,7 +49,7 @@ export function examVals(L: Logic, it: Item, c: ExamContent) {
     active: !ro && !r.finished, finished: !ro && r.finished,
     frac: (score?.pct ?? 0) / 100, scoreLabel: score ? score.pct + ' %' + (best != null && best > score.pct ? ' · best ' + best + ' %' : '') : '',
     verdict: score ? examVerdict(score.pct) : '', verdictColor: score && score.pct >= READY_PCT ? '#3f6a0a' : '#9a3d0c',
-    topics: (score?.byTopic ?? []).map((t) => ({ label: t.label, v: t.v + ' %', w: Math.max(4, t.v) + '%', c: t.v > 0 ? '#86BC25' : '#d14537' })),
+    topics: (score?.byTopic ?? []).map((t) => ({ label: t.label, v: t.v + ' %', w: Math.max(4, t.v) + '%', c: t.v > 0 ? INSTANCE.brand.accent : '#d14537' })),
   };
 }
 

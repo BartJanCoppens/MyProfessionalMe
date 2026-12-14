@@ -9,6 +9,7 @@ import { context, credentialEarned, enrolmentOf, keysOf, mineOf, openTrajectory,
 import type { Ctx } from './trajectoryCtx';
 import { trajectoryPage } from './trajectoryPage';
 import { walletVals } from './walletVals';
+import { SUCCESS } from './styles/tokens/success';
 
 const BACK: Partial<Record<Screen, string>> = { map: '← Back to my growth map', profile: '← Back to my profile', library: '← Back to library' };
 
@@ -22,7 +23,7 @@ function libraryCards(c: Ctx) {
     return {
       id: t.id, name: t.name, sub: t.issuer + ' · ' + (t.credential || 'credential to be named'),
       meta: t.steps.length + ' steps · ' + fmtHours(tot.tot) + ' over ' + t.months + ' months · ' + enrolLabel(t.enrol).toLowerCase(),
-      status, stColor: e ? '#3f6a0a' : m ? '#1d5a8a' : '#5a6058', dot: e ? '#86BC25' : m ? '#2f7fc1' : '#a0a69d', bd: e ? '#86BC25' : '#e1e5dc',
+      status, stColor: e ? '#3f6a0a' : m ? '#1d5a8a' : '#5a6058', dot: e ? SUCCESS.base : m ? '#2f7fc1' : '#a0a69d', bd: e ? SUCCESS.base : '#e1e5dc',
       hasBar: e?.status === 'enrolled', barW: Math.round(pg.reqDone / Math.max(1, pg.reqN) * 100) + '%', open: () => openTrajectory(c.L, t.id, 'library'),
     };
   });

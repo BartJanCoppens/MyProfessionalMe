@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
 import type { Cover } from '../logic/covers';
 
-const tick: CSSProperties = { width: 18, height: 18, borderRadius: '50%', background: '#86BC25', color: '#10180a', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' };
-const play: CSSProperties = { width: 38, height: 38, borderRadius: '50%', background: '#86BC25', color: '#10180a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, paddingLeft: 2, flex: 'none' };
+const tick: CSSProperties = { width: 18, height: 18, borderRadius: '50%', background: 'var(--brand-accent)', color: '#10180a', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' };
+const play: CSSProperties = { width: 38, height: 38, borderRadius: '50%', background: 'var(--brand-accent)', color: '#10180a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, paddingLeft: 2, flex: 'none' };
 const phone: CSSProperties = { width: 32, height: 56, borderRadius: 5, background: '#2b2f29', border: '1px solid rgba(255,255,255,.14)' };
 const blinkDot: CSSProperties = { width: 5, height: 5, borderRadius: '50%', background: '#fff', animation: 'pmBlink 1.2s infinite' };
 
@@ -30,7 +30,7 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
         <div style={{ display: 'flex', alignItems: 'center', marginTop: 12 }}>
           <div style={{ ...phone, transform: 'rotate(-9deg) translateX(7px)' }} />
           <div style={{ position: 'relative', zIndex: 1, width: 42, height: 74, borderRadius: 6, background: '#2b2f29', border: '1px solid rgba(255,255,255,.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, animation: 'pmBob 3s ease-in-out infinite' }}>
-            <div style={{ position: 'absolute', left: 4, right: 4, top: 4, height: 2, background: 'rgba(255,255,255,.18)', borderRadius: 2, overflow: 'hidden' }}><div style={{ height: '100%', background: '#86BC25', animation: 'pmScan 4s linear infinite' }} /></div>▶
+            <div style={{ position: 'absolute', left: 4, right: 4, top: 4, height: 2, background: 'rgba(255,255,255,.18)', borderRadius: 2, overflow: 'hidden' }}><div style={{ height: '100%', background: 'var(--brand-accent)', animation: 'pmScan 4s linear infinite' }} /></div>▶
           </div>
           <div style={{ ...phone, transform: 'rotate(9deg) translateX(-7px)' }} />
         </div>
@@ -39,13 +39,13 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: '70%', marginTop: 16 }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 7 }}>
             <span style={{ position: 'relative', width: 26, height: 26, borderRadius: '50%', background: '#fff', color: '#1a1d18', fontSize: 10, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
-              {avInit}<span style={{ position: 'absolute', left: -3, top: -3, right: -3, bottom: -3, borderRadius: '50%', border: '1.5px solid #86BC25', animation: 'pmPulse 2.4s ease-out infinite' }} />
+              {avInit}<span style={{ position: 'absolute', left: -3, top: -3, right: -3, bottom: -3, borderRadius: '50%', border: '1.5px solid var(--brand-accent)', animation: 'pmPulse 2.4s ease-out infinite' }} />
             </span>
             <div style={{ background: 'rgba(255,255,255,.1)', borderRadius: '10px 10px 10px 2px', padding: '8px 10px', display: 'flex', gap: 4 }}>
               <span style={blinkDot} /><span style={{ ...blinkDot, animationDelay: '.2s' }} /><span style={{ ...blinkDot, animationDelay: '.4s' }} />
             </div>
           </div>
-          <div style={{ alignSelf: 'flex-end', background: '#86BC25', borderRadius: '10px 10px 2px 10px', width: '48%', height: 20, animation: 'pmBob 3.2s ease-in-out infinite' }} />
+          <div style={{ alignSelf: 'flex-end', background: 'var(--brand-accent)', borderRadius: '10px 10px 2px 10px', width: '48%', height: 20, animation: 'pmBob 3.2s ease-in-out infinite' }} />
         </div>
       )}
       {cv.kind === 'game' && (
@@ -64,7 +64,7 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
           <div style={{ position: 'relative', width: 60, height: 80, perspective: 300 }}>
             <div style={{ position: 'absolute', inset: 0, transform: 'translate(7px,-5px)', background: '#d5dacf', borderRadius: '2px 4px 4px 2px' }} />
             <div style={{ position: 'absolute', inset: 0, background: '#1a1d18', borderRadius: '2px 4px 4px 2px', color: '#fff', padding: '8px 6px 6px 10px', fontSize: 7.5, fontWeight: 600, lineHeight: 1.3, overflow: 'hidden' }}>
-              <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, background: '#86BC25' }} />{title}
+              <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, background: 'var(--brand-accent)' }} />{title}
             </div>
             <div style={{ position: 'absolute', top: 2, bottom: 2, left: 4, right: 0, background: '#fafbf8', borderRadius: '0 3px 3px 0', transformOrigin: 'left center', animation: 'pmPage 6s ease-in-out infinite', animationDelay: cv.cvDelay, backfaceVisibility: 'hidden', padding: '10px 6px', display: 'flex', flexDirection: 'column', gap: 4 }}>
               <span style={{ height: 2, background: '#d5dacf' }} /><span style={{ height: 2, background: '#d5dacf' }} /><span style={{ height: 2, width: '70%', background: '#d5dacf' }} />
@@ -91,8 +91,8 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
       {cv.kind === 'mentor' && (
         <div style={{ display: 'flex', alignItems: 'center', marginTop: 12 }}>
           <span style={{ width: 34, height: 34, borderRadius: '50%', background: '#1a1d18', color: '#fff', fontSize: 11, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>You</span>
-          <div style={{ position: 'relative', width: 86, height: 0, borderTop: '2px dashed #b3b8ae' }}><span style={{ position: 'absolute', top: -5, width: 8, height: 8, borderRadius: '50%', background: '#86BC25', animation: 'pmTravel 2.6s ease-in-out infinite alternate' }} /></div>
-          <span style={{ width: 34, height: 34, borderRadius: '50%', background: '#86BC25', color: '#10180a', fontSize: 11, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{cv.cvMeta}</span>
+          <div style={{ position: 'relative', width: 86, height: 0, borderTop: '2px dashed #b3b8ae' }}><span style={{ position: 'absolute', top: -5, width: 8, height: 8, borderRadius: '50%', background: 'var(--brand-accent)', animation: 'pmTravel 2.6s ease-in-out infinite alternate' }} /></div>
+          <span style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--brand-accent)', color: '#10180a', fontSize: 11, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{cv.cvMeta}</span>
         </div>
       )}
       {cv.kind === 'web' && (
@@ -102,7 +102,7 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
             <span style={{ height: 5, width: '55%', borderRadius: 2, background: '#1a1d18' }} />
             <span style={{ height: 3, borderRadius: 2, background: '#d5dacf', animation: 'pmBlink 2.4s infinite' }} />
             <span style={{ height: 3, width: '85%', borderRadius: 2, background: '#d5dacf', animation: 'pmBlink 2.4s .3s infinite' }} />
-            <span style={{ height: 3, width: '65%', borderRadius: 2, background: '#86BC25', animation: 'pmBlink 2.4s .6s infinite' }} />
+            <span style={{ height: 3, width: '65%', borderRadius: 2, background: 'var(--brand-accent)', animation: 'pmBlink 2.4s .6s infinite' }} />
           </div>
         </div>
       )}
@@ -119,7 +119,7 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
       {cv.kind === 'exam' && (
         <div style={{ ...row, gap: 16 }}>
           <div style={{ position: 'relative', width: 52, height: 52, borderRadius: '50%', border: '3px solid rgba(255,255,255,.18)' }}>
-            <div style={{ position: 'absolute', inset: -3, borderRadius: '50%', border: '3px solid transparent', borderTopColor: '#86BC25', borderRightColor: '#86BC25', animation: 'pmSpin 6s linear infinite' }} />
+            <div style={{ position: 'absolute', inset: -3, borderRadius: '50%', border: '3px solid transparent', borderTopColor: 'var(--brand-accent)', borderRightColor: 'var(--brand-accent)', animation: 'pmSpin 6s linear infinite' }} />
             <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 600 }}>{cv.cvMeta}</div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: 84 }}>
@@ -141,7 +141,7 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
       {cv.kind === 'teach' && (
         <div style={row}>
           <div style={{ padding: '10px 14px', borderRadius: '14px 14px 14px 3px', background: '#1a1d18', color: '#fff', display: 'flex', gap: 4, alignItems: 'center' }}>
-            {dots.map((d) => <span key={d} style={{ width: 6, height: 6, borderRadius: '50%', background: '#86BC25', animation: 'pmBlink 1.2s ' + d + 's infinite' }} />)}
+            {dots.map((d) => <span key={d} style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--brand-accent)', animation: 'pmBlink 1.2s ' + d + 's infinite' }} />)}
           </div>
           <Meta cv={cv} />
         </div>
@@ -149,7 +149,7 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
       {cv.kind === 'stretch' && (
         <div style={{ ...row, alignItems: 'flex-end' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 52 }}>
-            {[['#d5dacf', 16], ['#b9bfb5', 28], ['#1a1d18', 40], ['#86BC25', 52]].map(([bg, h], k) => <span key={k} style={{ width: 14, height: h, borderRadius: 2, background: bg, animation: k === 3 ? 'pmBob 2.4s ease-in-out infinite' : undefined }} />)}
+            {[['#d5dacf', 16], ['#b9bfb5', 28], ['#1a1d18', 40], ['var(--brand-accent)', 52]].map(([bg, h], k) => <span key={k} style={{ width: 14, height: h, borderRadius: 2, background: bg, animation: k === 3 ? 'pmBob 2.4s ease-in-out infinite' : undefined }} />)}
           </div>
           <Meta cv={cv} pad={2} />
         </div>
@@ -181,8 +181,8 @@ export function CoverArt({ cv, title, avInit }: { cv: Cover; title: string; avIn
       )}
       {cv.kind === 'cert' && (
         <div style={{ position: 'relative', width: 58, height: 58, marginTop: 12 }}>
-          <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '2px dashed #86BC25', animation: 'pmSpin 14s linear infinite' }} />
-          <div style={{ position: 'absolute', inset: 8, borderRadius: '50%', background: '#86BC25', color: '#10180a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, fontWeight: 700 }}>✓</div>
+          <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '2px dashed var(--brand-accent)', animation: 'pmSpin 14s linear infinite' }} />
+          <div style={{ position: 'absolute', inset: 8, borderRadius: '50%', background: 'var(--brand-accent)', color: '#10180a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, fontWeight: 700 }}>✓</div>
         </div>
       )}
     </div>

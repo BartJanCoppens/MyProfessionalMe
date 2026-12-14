@@ -19,7 +19,7 @@ export default function CoursePanel({ co, renderEmbed }: { co: CourseView; rende
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 12, color: '#5a6058' }}><span>{co.pos}</span></div>
           <div role="progressbar" aria-label="Course progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={parseInt(co.progW, 10)} style={{ height: 6, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}>
-            <div style={{ height: '100%', width: co.progW, background: '#86BC25' }} />
+            <div style={{ height: '100%', width: co.progW, background: 'var(--brand-accent)' }} />
           </div>
           <h3 style={{ margin: '4px 0 0', fontSize: 16, fontWeight: 600 }}>{co.title}</h3>
         </div>

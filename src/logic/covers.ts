@@ -3,6 +3,8 @@ import { LEARN_META, MEDIA } from '../data';
 import { fmtTime } from './media';
 import type { Learn } from '../types';
 import type { LearnState } from './learner';
+import { INSTANCE } from '../instance';
+import { accentAlpha } from '../brand';
 
 export type CoverKind = 'pod' | 'reel' | 'avatar' | 'game' | 'book' | 'class' | 'elearn' | 'mentor' | 'web' | 'cert' | 'flash' | 'exam' | 'case' | 'teach' | 'stretch' | 'webinar' | 'aid' | 'explainer' | 'flow' | 'deck';
 type Bar = { bg: string; anim: string };
@@ -33,20 +35,20 @@ export function cover(row: Learn, index: number, state: LearnState, pct0: number
     cvTag: format + ' · ' + lengthLabel(row), cvMeta: '', cvMeta2: '', cvSub: dark ? '#a9b0a5' : '#5a6058',
     eq: [] as { h: string; d: string; dur: string; c: string }[], tiles: [] as { bg: string; d: string }[], lvDots: [] as { bg: string }[], seats: [] as Bar[], segs: [] as Bar[], exBars: [] as { w: string; c: string }[], aidRows: [] as { bg: string }[], stepDots: [] as { bg: string }[],
   };
-  if (kind === 'pod') o.eq = Array.from({ length: 18 }, (_, k) => ({ h: Math.round(14 + rnd(k) * 30) + 'px', d: (-rnd(k + 40) * 1.2).toFixed(2) + 's', dur: (0.9 + rnd(k + 80) * 0.7).toFixed(2) + 's', c: k / 18 < pct / 100 ? '#86BC25' : 'rgba(255,255,255,.32)' }));
+  if (kind === 'pod') o.eq = Array.from({ length: 18 }, (_, k) => ({ h: Math.round(14 + rnd(k) * 30) + 'px', d: (-rnd(k + 40) * 1.2).toFixed(2) + 's', dur: (0.9 + rnd(k + 80) * 0.7).toFixed(2) + 's', c: k / 18 < pct / 100 ? INSTANCE.brand.accent : 'rgba(255,255,255,.32)' }));
   if (kind === 'game') {
     const hot = Math.floor(rnd(3) * 10);
-    o.tiles = Array.from({ length: 10 }, (_, k) => ({ bg: k === hot ? '#86BC25' : k < Math.round(pct / 10) ? 'rgba(134,188,37,.4)' : 'rgba(255,255,255,.1)', d: (k * 0.45).toFixed(2) + 's' }));
-    o.lvDots = [1, 2, 3, 4, 5].map((k) => ({ bg: k <= lvl ? '#86BC25' : 'rgba(255,255,255,.18)' }));
+    o.tiles = Array.from({ length: 10 }, (_, k) => ({ bg: k === hot ? INSTANCE.brand.accent : k < Math.round(pct / 10) ? accentAlpha(0.4) : 'rgba(255,255,255,.1)', d: (k * 0.45).toFixed(2) + 's' }));
+    o.lvDots = [1, 2, 3, 4, 5].map((k) => ({ bg: k <= lvl ? INSTANCE.brand.accent : 'rgba(255,255,255,.18)' }));
   }
   if (kind === 'book') o.cvMeta = source + ' · ~' + Math.round(hours * 32) + ' pages';
   if (kind === 'class') {
     const taken = 14 + Math.floor(rnd(5) * 12), me = Math.floor(rnd(6) * 30);
-    o.seats = Array.from({ length: 30 }, (_, k) => ({ bg: k === me ? '#86BC25' : k < taken ? '#1a1d18' : '#d5dacf', anim: k === me ? 'pmDot 2.4s ease-in-out infinite' : 'none' }));
+    o.seats = Array.from({ length: 30 }, (_, k) => ({ bg: k === me ? INSTANCE.brand.accent : k < taken ? '#1a1d18' : '#d5dacf', anim: k === me ? 'pmDot 2.4s ease-in-out infinite' : 'none' }));
     o.cvMeta = 'Brussels · ' + (30 - taken) + ' seats left';
   }
   if (kind === 'elearn') {
-    o.segs = Array.from({ length: mods }, (_, k) => ({ bg: k < fill ? '#1a1d18' : k === fill && !done ? '#86BC25' : '#d5dacf', anim: k === fill && !done ? 'pmBlink 1.8s ease-in-out infinite' : 'none' }));
+    o.segs = Array.from({ length: mods }, (_, k) => ({ bg: k < fill ? '#1a1d18' : k === fill && !done ? INSTANCE.brand.accent : '#d5dacf', anim: k === fill && !done ? 'pmBlink 1.8s ease-in-out infinite' : 'none' }));
     o.cvMeta = done ? mods + ' of ' + mods + ' modules' : 'Module ' + Math.min(mods, fill + 1) + ' of ' + mods;
   }
   if (kind === 'mentor') o.cvMeta = source.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();

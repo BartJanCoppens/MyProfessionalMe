@@ -17,7 +17,7 @@ export default function ProfileScreen({ vm, fileRef, chatRef }: Props) {
       </div>
 
       <div style={{ background: '#fff', border: '1px solid #e1e5dc', borderRadius: 6, padding: '16px 18px', display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
-        <div style={{ width: 76, height: 76, borderRadius: '50%', flex: 'none', padding: 4, border: '3px solid #86BC25' }}>
+        <div style={{ width: 76, height: 76, borderRadius: '50%', flex: 'none', padding: 4, border: '3px solid var(--brand-accent)' }}>
           <div style={{ width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: vm.avatarBg, color: vm.avatarFg, fontSize: 20, fontWeight: 600 }}>
             <AvatarFace vm={vm} fontSize={20} />
           </div>
@@ -124,7 +124,7 @@ export default function ProfileScreen({ vm, fileRef, chatRef }: Props) {
             {vm.chat.map((m, i) => <ChatBubble key={i} role={m.role}>{m.text}</ChatBubble>)}
             {vm.chatBusy && <ChatBubble role="assistant"><span style={{ color: '#8b918a' }}>Writing a reply</span></ChatBubble>}
             {vm.hasProposal && (
-              <div style={{ border: '1px dashed #86BC25', borderRadius: 6, background: '#fbfdf6', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ border: '1px dashed var(--brand-accent)', borderRadius: 6, background: '#fbfdf6', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ fontSize: 12, fontWeight: 600 }}>Save to your profile?</div>
                 {vm.proposalItems.map((pi) => (
                   <div key={pi.kind + pi.text} style={{ display: 'flex', gap: 8, alignItems: 'baseline', fontSize: 12.5 }}>

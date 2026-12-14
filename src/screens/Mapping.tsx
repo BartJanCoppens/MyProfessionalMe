@@ -109,7 +109,7 @@ function Copilot({ vm }: { vm: VM }) {
   return (
     <div style={{ ...card, flex: '0 1 420px', minWidth: 320, display: 'flex', flexDirection: 'column', position: 'sticky', top: 78, maxHeight: 'calc(100vh - 96px)', overflowY: 'auto' }}>
       <div style={{ padding: '12px 18px', borderBottom: '1px solid #eef0ea', background: '#171a16', color: '#fff', display: 'flex', alignItems: 'center', gap: 10 }}>
-        <span style={{ width: 22, height: 22, borderRadius: 5, background: '#86BC25', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10180a' }} /></span>
+        <span style={{ width: 22, height: 22, borderRadius: 5, background: 'var(--brand-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10180a' }} /></span>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontWeight: 600 }}>Curriculum copilot</div><div style={{ fontSize: 11.5, color: '#a9b0a5' }}>{vm.cpMode} · reads anonymised evaluations, staffing and shared profiles. Proposes; you decide.</div>
           <div style={{ fontSize: 11.5, color: '#c9cec5' }}>{vm.sigCount} open signals · new evaluations are read every night</div>
@@ -141,7 +141,7 @@ function Copilot({ vm }: { vm: VM }) {
           <>
             <ChatBubble role="assistant">{vm.cpReply}</ChatBubble>
             {vm.cpHasOps && (
-              <div style={{ border: '1px dashed #86BC25', borderRadius: 6, background: '#fbfdf6', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ border: '1px dashed var(--brand-accent)', borderRadius: 6, background: '#fbfdf6', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {vm.cpOps.map((op) => (
                   <div key={op.verb + op.text} style={{ fontSize: 12.5, display: 'flex', gap: 8 }}><span style={{ fontWeight: 600, color: '#3f6a0a', flex: 'none' }}>{op.verb}</span><span style={{ textWrap: 'pretty' }}>{op.text}</span></div>
                 ))}
@@ -233,7 +233,7 @@ function Board({ vm }: { vm: VM }) {
         </div>
         <div onDragOver={vm.paletteOver} onDrop={vm.paletteDrop} style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: 10, maxHeight: '60vh', overflow: 'auto', minHeight: 120 }}>
           {vm.palette.map((pi) => (
-            <Hover key={pi.id} draggable={vm.editable} onDragStart={pi.onDragStart} hoverStyle={{ borderColor: '#86BC25' }}
+            <Hover key={pi.id} draggable={vm.editable} onDragStart={pi.onDragStart} hoverStyle={{ borderColor: 'var(--brand-accent)' }}
               style={{ border: '1px solid #c8cdc3', borderRadius: 5, background: '#f7f7f5', padding: '6px 9px', cursor: vm.editable ? 'grab' : 'default', minHeight: 38 }}>
               <div style={{ fontWeight: 500, fontSize: 12, ...ellipsis }}>{pi.title}</div>
               <div style={{ fontSize: 10.5, color: '#8b918a', ...ellipsis }}>{pi.sub}</div>
@@ -252,7 +252,7 @@ function Board({ vm }: { vm: VM }) {
               <div style={{ padding: '10px 12px', borderBottom: '1px solid #eef0ea' }}><div style={{ fontWeight: 600 }}>{sc.name}</div><div style={{ fontSize: 11.5, color: '#5a6058' }}>{sc.summary}</div></div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: 8, flex: 1 }}>
                 {sc.items.map((mi) => (
-                  <Hover key={mi.id} draggable={vm.editable} onDragStart={mi.onDragStart} onClick={mi.onClick} hoverStyle={{ borderColor: '#86BC25' }}
+                  <Hover key={mi.id} draggable={vm.editable} onDragStart={mi.onDragStart} onClick={mi.onClick} hoverStyle={{ borderColor: 'var(--brand-accent)' }}
                     style={{ position: 'relative', border: mi.border, borderRadius: 5, background: mi.bg, padding: '5px 9px', cursor: 'pointer', boxShadow: mi.shadow, opacity: mi.op,
                       transition: 'opacity .15s,box-shadow .15s', animation: 'pmFadeUp .3s ease-out backwards' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>

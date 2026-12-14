@@ -10,7 +10,7 @@ import SafeSvg from './SafeSvg';
 const col: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 12 };
 const box: CSSProperties = { border: '1px solid #e1e5dc', borderRadius: 8, padding: 16, minHeight: 110, display: 'flex', flexDirection: 'column', gap: 8, animation: 'pmFadeUp .3s ease-out' };
 const pill = (on: boolean, done: boolean): CSSProperties => ({ appearance: 'none', font: 'inherit', cursor: 'pointer', border: '1.5px solid #1a1d18', borderRadius: 999, padding: '4px 10px', fontSize: 12, fontWeight: 600,
-  background: on ? '#1a1d18' : done ? '#86BC25' : '#fff', color: on ? '#fff' : '#1a1d18' });
+  background: on ? '#1a1d18' : done ? 'var(--success)' : '#fff', color: on ? '#fff' : '#1a1d18' });
 
 function Ending({ ie }: { ie: ExplainerView }) {
   return (
@@ -35,7 +35,7 @@ export default function ExplainerPanel({ ie }: { ie: ExplainerView }) {
         <div role="group" aria-label="Steps" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 4 }}>
           {ie.pills.map((p, k) => (
             <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              {k > 0 && <span aria-hidden="true" style={{ color: '#86BC25', fontWeight: 700 }}>→</span>}
+              {k > 0 && <span aria-hidden="true" style={{ color: 'var(--brand-accent)', fontWeight: 700 }}>→</span>}
               <button type="button" onClick={p.pick} disabled={p.off} title={p.off ? 'Go through to the last step first' : undefined} aria-current={p.on ? 'step' : undefined} style={{ ...pill(p.on, p.done), opacity: p.off ? 0.45 : 1, cursor: p.off ? 'default' : 'pointer' }}>{p.n ? p.n + ' · ' + p.label : p.label}</button>
             </span>
           ))}

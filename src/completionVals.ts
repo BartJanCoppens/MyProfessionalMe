@@ -11,6 +11,7 @@ import { rotated } from './logic/checkRow';
 import { FEEDBACK_MIN, completionOf, completionText, feedbackProblem, panelOf } from './logic/record';
 import { saveProgress } from './lib/learnerStore';
 import { loadRoster, registerAttendance } from './lib/attendanceStore';
+import { SUCCESS } from './styles/tokens/success';
 
 type Field = ChangeEvent<HTMLInputElement | HTMLTextAreaElement>;
 const key = (L: Logic, id: string) => L.subject.id + '|' + id;
@@ -108,7 +109,7 @@ function quizVals(L: Logic, it: Item) {
         opts: q.opts.map((o, oi) => {
           const picked = p === oi, shown = st.checked && picked;
           return { label: o, picked, pick: () => pick(qi, oi),
-            bd: shown ? (oi === q.a ? '#86BC25' : '#9a2b22') : picked ? '#1a1d18' : '#d5dacf', bg: shown ? (oi === q.a ? '#fbfdf6' : '#fff6f5') : picked ? '#f4f6f1' : '#fff' };
+            bd: shown ? (oi === q.a ? SUCCESS.base : '#9a2b22') : picked ? '#1a1d18' : '#d5dacf', bg: shown ? (oi === q.a ? '#fbfdf6' : '#fff6f5') : picked ? '#f4f6f1' : '#fff' };
         }),
       };
     }),

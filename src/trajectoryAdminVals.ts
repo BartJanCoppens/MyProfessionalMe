@@ -14,6 +14,7 @@ import { adminWarnings } from './logic/trajectoryWarnings';
 import { madeVals } from './trajectoryMadeVals';
 import { aboutPeople } from './logic/reach';
 import { ENROL, ISSUERS, STEP_KINDS, enrolLabel, fmtHours, statusLabel, stepTitle, stones, validLabel } from './logic/trajectoryView';
+import { INSTANCE } from './instance';
 
 type Change = ChangeEvent<HTMLInputElement | HTMLSelectElement>;
 const opt = (value: string, label: string): Opt => ({ value, label });
@@ -87,7 +88,7 @@ export function trajectoryAdminVals(L: Logic) {
   const list = visible.map((x) => {
     const tot = totals(x, byId), on = !!t && x.id === t.id;
     return {
-      id: x.id, name: x.name, on, pick: () => L.setState((st) => ({ trjSel: x.id, trjStep: null, trjPanel: { ...st.trjPanel, focus: null, editing: null, confirm: false, applying: false } })), bg: on ? '#f6f9ef' : '#fff', bar: on ? 'inset 3px 0 0 #86BC25' : 'none',
+      id: x.id, name: x.name, on, pick: () => L.setState((st) => ({ trjSel: x.id, trjStep: null, trjPanel: { ...st.trjPanel, focus: null, editing: null, confirm: false, applying: false } })), bg: on ? '#f6f9ef' : '#fff', bar: on ? `inset 3px 0 0 ${INSTANCE.brand.accent}` : 'none',
       meta: [x.issuer, x.steps.length + ' steps', fmtHours(tot.tot) + (tot.cpd ? ' · ' + tot.cpd + ' CPD units' : ''), x.months + ' months'].filter(Boolean).join(' · '),
       st: x.status === 'live' ? 'accepted' : x.status === 'retired' ? 'na' : 'not-started', stLabel: statusLabel(x.status), enrolLabel: enrolLabel(x.enrol),
       auds: x.maps.length ? x.maps.map((m) => ({ color: lensOf(m[0])?.[2] ?? '#d5dacf', label: (AUD_INFO[m[0]]?.name ?? m[0]) + ' · ' + m[1] + ' · ' + (m[2] === 'mandatory' ? 'mandatory' : 'suggested') })) : [{ color: '#d5dacf', label: 'Not mapped yet' }],
@@ -127,8 +128,8 @@ export function trajectoryAdminVals(L: Logic) {
       meta: [st.lid && LEARN_BY[st.lid] ? LEARN_BY[st.lid][4] + ' · ' + LEARN_BY[st.lid][5] : st.k === 'make' ? 'To create · ' + (st.fmt ?? '') : null,
         h ? (st.k === 'make' ? 'about ' + fmtHours(h) + ' (a proposal)' : fmtHours(h) + (st.k === 'elect' ? ' at least' : '')) : st.k === 'evidence' ? 'Logged on the job' : st.k === 'check' ? 'No study hours' : null,
         st.k === 'make' ? madeVals(L, t, st).status : null, 'by month ' + (st.win || 1), pre >= 0 ? 'after step ' + (pre + 1) : null, st.req || st.k === 'exam' ? null : 'optional'].filter(Boolean).join(' · '),
-      dotBg: st.k === 'exam' ? '#1a1d18' : sel ? '#86BC25' : '#fff', dotFg: st.k === 'exam' ? '#fff' : '#1a1d18', dotBd: st.req || st.k === 'exam' ? '1.5px solid #1a1d18' : '1.5px dashed #8b918a',
-      bd: sel ? '#1a1d18' : '#e1e5dc', ring: sel ? '0 0 0 3px rgba(134,188,37,.45)' : 'none', pick: () => L.setState({ trjStep: sel ? null : st.id }),
+      dotBg: st.k === 'exam' ? '#1a1d18' : sel ? INSTANCE.brand.accent : '#fff', dotFg: st.k === 'exam' ? '#fff' : '#1a1d18', dotBd: st.req || st.k === 'exam' ? '1.5px solid #1a1d18' : '1.5px dashed #8b918a',
+      bd: sel ? '#1a1d18' : '#e1e5dc', ring: sel ? INSTANCE.brand.ring : 'none', pick: () => L.setState({ trjStep: sel ? null : st.id }),
       up: () => edit((x) => ({ ...x, steps: moveStep(x.steps, st.id, -1) })), down: () => edit((x) => ({ ...x, steps: moveStep(x.steps, st.id, 1) })),
       noUp: i === 0, noDown: i === n - 1,
       remove: () => { if (edit((x) => ({ ...x, steps: removeStep(x.steps, st.id) }))) L.setState({ trjStep: null }); },

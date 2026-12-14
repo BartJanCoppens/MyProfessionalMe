@@ -52,7 +52,7 @@ export default function NewTab({ c }: { c: CS }) {
           </div>
           <BundlePicker c={c} />
           {c.nwHasAi && (
-            <div style={{ border: '1px dashed #86BC25', borderRadius: 6, background: '#fff', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8, animation: 'pmFadeUp .3s ease-out' }}>
+            <div style={{ border: '1px dashed var(--brand-accent)', borderRadius: 6, background: '#fff', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8, animation: 'pmFadeUp .3s ease-out' }}>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}><span style={label}>Suggested outline</span><Tag tone="blue">{c.nwAiNote}</Tag></div>
               {c.nwAiOutline.map((ol) => <div key={ol.n} style={{ display: 'flex', gap: 8, fontSize: 12.5 }}><span style={{ fontWeight: 600, color: '#5a6058', flex: 'none' }}>{ol.n}</span><span style={{ textWrap: 'pretty' }}>{ol.text}</span></div>)}
               <div style={{ ...label, marginTop: 2 }}>Sources cited</div>

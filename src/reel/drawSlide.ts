@@ -3,6 +3,7 @@
 // Art. 50). Text wraps with the reel frame's one `lines`. The compositor calls it through `cut.draw`.
 import { AI_MADE } from '../logic/provenance';
 import { FONT, lines } from './drawReel';
+import { INSTANCE } from '../instance';
 
 export type SlidePlan = {
   size: { w: number; h: number }; firm: boolean; voiced: boolean;
@@ -23,7 +24,7 @@ const slideAt = (plan: SlidePlan, t: number) => [...plan.slides].reverse().find(
 export function drawSlideFrame(ctx: CanvasRenderingContext2D, plan: SlidePlan, t: number, images: (HTMLImageElement | null)[]) {
   const { w, h } = plan.size, s = slideAt(plan, t);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-  if (plan.firm) { ctx.fillStyle = '#86BC25'; ctx.fillRect(0, 0, w, 16); }
+  if (plan.firm) { ctx.fillStyle = INSTANCE.brand.accent; ctx.fillRect(0, 0, w, 16); }
   if (!s) return;
   text(ctx, s.title, PAD, 56, 48, 600, plan.firm ? '#4c7a10' : '#1a1d18');
   const img = s.drawing ? images[s.index] : null, shown = s.cues.length ? 1 + s.cues.filter((c) => c <= t - s.start).length : s.bullets.length;

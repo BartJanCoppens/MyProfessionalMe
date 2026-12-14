@@ -24,13 +24,14 @@ import { stillMotion } from './fmtMotion';
 import { changeFormat } from './studioRules';
 import { HUB, studioOf, studioVals } from './studioVals';
 import { grantRules, planBanner } from './trajectoryMade';
+import { SUCCESS } from './styles/tokens/success';
 
 type Input = ChangeEvent<HTMLInputElement>; type Sel = ChangeEvent<HTMLSelectElement>; type Area = ChangeEvent<HTMLTextAreaElement>;
 const ST: Record<string, [string, string, string]> = { published: ['accepted', 'Published', 'check'], review: ['submitted', 'In review', 'dot'], changes: ['clarification', 'Changes requested', 'dot'], draft: ['not-started', 'Draft', 'dot'] };
 const RV: Record<string, [string, string, string]> = { approved: ['accepted', 'Approved', 'check'], changes: ['clarification', 'Changes requested', 'dot'], pending: ['in-progress', 'Reviewing', 'dot'], waiting: ['not-started', 'Waiting', 'dot'] };
 const EMPTY: CreateData = { contributions: [], reviews: [], rules: [], policies: [], peers: 0 };
 const ini = (name: string) => name.split(/[\s.@]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
-const dot = (c: Check) => ({ text: c.text, dot: c.ok ? '#86BC25' : '#e0a100', fg: c.ok ? '#3d423b' : '#7a5000' });
+const dot = (c: Check) => ({ text: c.text, dot: c.ok ? SUCCESS.base : '#e0a100', fg: c.ok ? '#3d423b' : '#7a5000' });
 // A studio reel always publishes its transcript (the scenes' words) and, when voiced, its caption track.
 const REEL_CAPTIONS = dot({ ok: true, text: 'Captions or transcript included' });
 // An avatar's looks and voices are stock ones only (a creator cannot upload or clone a face or voice).
@@ -59,7 +60,7 @@ function createScreen(L: Logic) {
   const contribList = mine.map((c) => {
     const on = c.id === c0?.id, st = ST[c.status];
     return { id: c.id, type: c.type, date: dateLine(c), title: c.title || 'Untitled ' + c.type.toLowerCase(), st: st[0], stLabel: st[1], stIcon: st[2],
-      bd: on ? '#1a1d18' : '#e1e5dc', ring: on ? '0 0 0 3px rgba(134,188,37,.45)' : 'none', open: () => setState({ contribSel: c.id }) };
+      bd: on ? '#1a1d18' : '#e1e5dc', ring: on ? INSTANCE.brand.ring : 'none', open: () => setState({ contribSel: c.id }) };
   });
   const cs = c0 ? mineDetail(L, c0, revsOf(c0.id), d) : null;
 
@@ -73,7 +74,7 @@ function createScreen(L: Logic) {
     const c = byId.get(r.contribution_id)!, on = r0 && revKey(r) === revKey(r0), open = isOpen(r);
     const v = open ? (['in-progress', 'Your turn', 'dot'] as const) : r.verdict === 'approved' ? (['accepted', 'Approved', 'check'] as const) : r.verdict === 'changes' ? (['clarification', 'Changes requested', 'dot'] as const) : (['not-started', 'With the author', 'dot'] as const);
     return { key: revKey(r), type: c.type, author: c.author_name, title: c.title, due: open ? daysWaiting(c.submitted_at, now) : ROLE_OF_STEP[r.step], st: v[0], stLabel: v[1], stIcon: v[2],
-      bd: on ? '#1a1d18' : '#e1e5dc', ring: on ? '0 0 0 3px rgba(134,188,37,.45)' : 'none', open: () => setState({ revSel: revKey(r) }) };
+      bd: on ? '#1a1d18' : '#e1e5dc', ring: on ? INSTANCE.brand.ring : 'none', open: () => setState({ revSel: revKey(r) }) };
   });
   const rs = r0 ? reviewDetail(L, byId.get(r0.contribution_id)!, r0, d, now) : null;
 
@@ -125,7 +126,7 @@ function createScreen(L: Logic) {
     myRules: d.rules.map((r) => ruleSentence(r)),
     goNew: () => (d.rules.length ? setState({ createTab: 'new', editing: null, nw: fresh(), nwKb: [], nwKbQ: '', studio: HUB }) : L.say('Ask an admin for creation rights first')),
     // The full flow, as the design shows it. Peers come from the author's business line (the design said "same domain").
-    reviewSteps: REVIEW_STAGES.map((n, k) => ({ n: String(k + 1), name: n, who: k === 1 ? 'Two colleagues in your line or the content\'s line · 5 working days' : REVIEW_WHO[k], bg: k === 4 ? '#86BC25' : '#1a1d18', fg: k === 4 ? '#10180a' : '#fff' })),
+    reviewSteps: REVIEW_STAGES.map((n, k) => ({ n: String(k + 1), name: n, who: k === 1 ? 'Two colleagues in your line or the content\'s line · 5 working days' : REVIEW_WHO[k], bg: k === 4 ? INSTANCE.brand.accent : '#1a1d18', fg: k === 4 ? '#10180a' : '#fff' })),
     tabs, tab, setTab: (v: string) => (v === 'new' && !canCreate ? L.say('Ask an admin for creation rights first') : v === 'rules' && !isAdmin ? undefined
       : setState(v === 'new' && pristine ? { createTab: v, nw: fresh(), studio: HUB } : { createTab: v })),
     tabMine: tab === 'mine', tabReview: tab === 'review', tabNew: tab === 'new', tabRules: tab === 'rules',

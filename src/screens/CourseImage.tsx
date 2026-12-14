@@ -9,7 +9,7 @@ import { useMediaLinks } from './useMediaLinks';
 export type Spot = { n: number; x: number; y: number; title: string; text: string; on: boolean; pick: () => void };
 const muted: CSSProperties = { fontSize: 12.5, color: '#5a6058' };
 const dot = (on: boolean): CSSProperties => ({ position: 'absolute', transform: 'translate(-50%, -50%)', width: 24, height: 24, padding: 0, borderRadius: '50%', border: '2px solid #fff', font: 'inherit', fontSize: 11,
-  fontWeight: 700, lineHeight: '20px', textAlign: 'center', background: on ? '#86BC25' : '#1a1d18', color: on ? '#1a1d18' : '#fff', boxShadow: '0 0 0 2px rgba(134,188,37,.5)' });
+  fontWeight: 700, lineHeight: '20px', textAlign: 'center', background: on ? 'var(--brand-accent)' : '#1a1d18', color: on ? '#1a1d18' : '#fff', boxShadow: '0 0 0 2px color-mix(in srgb, var(--brand-accent) 50%, transparent)' });
 
 function Picture({ path, alt, spots, play }: { path: string; alt: string; spots: Spot[]; play: boolean }) {
   const links = useMediaLinks(path ? [path] : []);

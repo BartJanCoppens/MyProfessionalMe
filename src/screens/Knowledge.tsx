@@ -164,7 +164,7 @@ function Overview({ kb }: { kb: KB }) {
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {s.sugg.map((sg) => (
                 <Hover key={sg.label} as="button" type="button" onClick={sg.add} hoverStyle={{ background: '#f1f8e4' }}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px', borderRadius: 999, border: '1px dashed #86BC25', background: '#fbfdf6', color: '#3f6a0a', fontFamily: 'inherit', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px', borderRadius: 999, border: '1px dashed var(--brand-accent)', background: '#fbfdf6', color: '#3f6a0a', fontFamily: 'inherit', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                   + {sg.label}<span style={{ fontWeight: 400, color: '#5a6058' }}>{sg.conf}</span>
                 </Hover>
               ))}
@@ -253,7 +253,7 @@ function Models({ kb }: { kb: KB }) {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5 }}><span style={{ fontWeight: 500 }}>Hybrid search</span><span style={{ color: '#5a6058', fontVariantNumeric: 'tabular-nums' }}>{km.hybridText}</span></div>
-            <input type="range" min={0} max={100} step={10} value={km.hybrid} onChange={km.setHybrid} style={{ width: '100%', accentColor: '#86BC25' }} />
+            <input type="range" min={0} max={100} step={10} value={km.hybrid} onChange={km.setHybrid} style={{ width: '100%', accentColor: 'var(--brand-accent)' }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, color: '#8b918a' }}><span>Meaning (vector)</span><span>Exact words (keyword)</span></div>
           </div>
           <Checkbox checked={km.rerank} onChange={km.setRerank} style={chk}>Re-rank passages before generation</Checkbox>
@@ -307,7 +307,7 @@ function TestRetrieval({ kb }: { kb: KB }) {
     <div style={{ ...panel, overflow: 'hidden' }}>
       <div style={{ padding: '12px 20px', borderBottom: '1px solid #eef0ea', background: '#171a16', color: '#fff', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-          <span style={{ width: 22, height: 22, borderRadius: 5, background: '#86BC25', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10180a' }} /></span>
+          <span style={{ width: 22, height: 22, borderRadius: 5, background: 'var(--brand-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10180a' }} /></span>
           <div style={{ minWidth: 0 }}><div style={{ fontWeight: 600 }}>Test retrieval</div><div style={{ fontSize: 11.5, color: '#a9b0a5' }}>{kb.kbTestSub}</div></div>
         </div>
         <div style={{ width: 220 }}><Select size="md" options={kb.kbTestModelOptions} value={kb.kbTestModelId} onChange={kb.kbSetTestModel} /></div>
@@ -327,7 +327,7 @@ function TestRetrieval({ kb }: { kb: KB }) {
                 <div style={{ minWidth: 0 }}><div style={{ fontSize: 12.5, textWrap: 'pretty' }}>{kh.text}</div><div style={{ fontSize: 11.5, color: '#8b918a', marginTop: 2 }}>{kh.src}</div></div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3, alignItems: 'flex-end' }}>
                   <span style={{ fontSize: 11.5, fontVariantNumeric: 'tabular-nums', color: '#5a6058' }}>{kh.score}</span>
-                  <div style={{ width: 80, height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><div style={{ height: '100%', width: kh.w, background: '#86BC25' }} /></div>
+                  <div style={{ width: 80, height: 5, borderRadius: 999, background: '#eef0ec', overflow: 'hidden' }}><div style={{ height: '100%', width: kh.w, background: 'var(--brand-accent)' }} /></div>
                 </div>
               </div>
             ))}

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Avatar, Banner, Button, Card, Checkbox, Eyebrow, Field, FilterChip, Hover, Input, KeyValueList, LinkButton, PageTitle, ProgressRing, SegmentedControl, Select, StatusChip, Tag, Textarea } from '../ds';
 import type { VM } from '../model';
+import { SUCCESS } from '../styles/tokens/success';
 import AiMadeTag from './AiMadeTag';
 import AvatarPanel from './AvatarPanel';
 import { AvatarBadge } from './Map';
@@ -35,11 +36,11 @@ export function LibraryScreen({ vm }: { vm: VM }) {
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}><span style={{ fontWeight: 600, fontSize: 14 }}>Quick learning</span><span style={{ fontSize: 12, color: '#5a6058' }}>{vm.reelSub}</span></div>
           <div style={{ display: 'flex', gap: 10, overflowX: 'auto', padding: '3px 3px 6px' }}>
             {vm.reelStrip.map((rl) => (
-              <Hover key={rl.id} onClick={rl.open} hoverStyle={{ boxShadow: '0 0 0 3px rgba(134,188,37,.45)' }}
+              <Hover key={rl.id} onClick={rl.open} hoverStyle={{ boxShadow: 'var(--brand-ring)' }}
                 style={{ flex: 'none', width: 128, aspectRatio: '9/16', borderRadius: 6, background: '#171a16', color: '#fff', padding: 10, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer', transition: 'box-shadow .15s' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: 10.5, fontWeight: 600, padding: '1px 7px', borderRadius: 999, background: 'rgba(255,255,255,.1)' }}>{rl.len}</span>
-                  {rl.done && <span style={{ width: 16, height: 16, borderRadius: '50%', background: '#86BC25', color: '#10180a', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>}
+                  {rl.done && <span style={{ width: 16, height: 16, borderRadius: '50%', background: 'var(--brand-accent)', color: '#10180a', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>}
                 </div>
                 <div style={{ alignSelf: 'center', width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(255,255,255,.25)', background: 'rgba(255,255,255,.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, paddingLeft: 2 }}>▶</div>
                 <div style={{ minWidth: 0 }}><div style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.25, textWrap: 'pretty' }}>{rl.title}</div><div style={{ fontSize: 10.5, color: '#a9b0a5', marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{rl.by}</div></div>
@@ -74,7 +75,7 @@ export function LibraryScreen({ vm }: { vm: VM }) {
               </div>
             )}
             {it.isMedia && <div style={{ fontSize: 12, color: '#3d423b' }}>{it.mediaLine}</div>}
-            {it.isPeer && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: '#3f6a0a', fontWeight: 500 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#86BC25', flex: 'none' }} />{it.peerLine}</div>}
+            {it.isPeer && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: '#3f6a0a', fontWeight: 500 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--brand-accent)', flex: 'none' }} />{it.peerLine}</div>}
             <div style={{ flex: 1 }} />
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
               <StatusChip status={it.state} label={it.stateLabel} icon={it.stateIcon} />
@@ -136,7 +137,7 @@ export function DetailScreen({ vm }: { vm: VM }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {det.outcomes.map((o) => (
                 <div key={o.t} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                  <svg width="16" height="16" viewBox="0 0 16 16" style={{ flex: 'none', marginTop: 2 }}><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#86BC25" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 16 16" style={{ flex: 'none', marginTop: 2 }}><path d="M3.5 8.5l3 3 6-7" fill="none" stroke={SUCCESS.base} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   <span>{o.t}</span>
                 </div>
               ))}

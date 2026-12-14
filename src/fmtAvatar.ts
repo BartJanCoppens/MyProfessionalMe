@@ -14,6 +14,7 @@ import { contentOf } from './fmtShared';
 import type { PortraitKey } from './reel/portraits';
 import type { AvatarContent, AvatarSpec } from './types';
 import { LANGUAGES } from '../supabase/functions/_shared/avatarRules.ts';
+import { SUCCESS } from './styles/tokens/success';
 
 type Ai = Pick<CompleteOpts, 'enabled' | 'live' | 'ask'>;
 /** learningId: the learner's scenario (a real run); contributionId: a saved draft's practice (a test run); neither: an unsaved preview. looks: to know whether the look has live video. */
@@ -32,7 +33,7 @@ export const bindDeps = (ai: Ai, target: RunTarget | null): RunDeps => ({
 // The seeded learnings' best score per skill (the catalogue's own numbers, as before).
 function skillsOf(a: AvatarSpec): Skill[] {
   const best = a.skills.map((_s, k) => Math.max(0, ...a.attempts.map((x) => x[1][k])));
-  return a.skills.map((name, k) => ({ name, w: (best[k] / 5 * 100) + '%', val: best[k] ? best[k] + ' / 5' : '—', color: best[k] >= a.target ? '#86BC25' : '#e0a100', tgt: (a.target / 5 * 100) + '%' }));
+  return a.skills.map((name, k) => ({ name, w: (best[k] / 5 * 100) + '%', val: best[k] ? best[k] + ' / 5' : '—', color: best[k] >= a.target ? SUCCESS.base : '#e0a100', tgt: (a.target / 5 * 100) + '%' }));
 }
 
 const base = (o: AvatarOpts) => ({ ro: o.ro, test: !o.learningId, counsellor: o.counsellor, learningId: o.learningId, contributionId: o.contributionId });
