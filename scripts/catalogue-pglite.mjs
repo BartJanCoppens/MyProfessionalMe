@@ -3,7 +3,7 @@
 // Checks: only the approved rows remain, rows equal the generated JSON, mappings, second run changes nothing, scan finds zero hits, the guard raises.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { newSupabaseDb, runMigrations } from './pglite-supabase.mjs';
+import { asNewInstanceProject, newSupabaseDb, runMigrations } from './pglite-supabase.mjs';
 
 const root = process.argv[2] || '.';
 const read = (name) => readFileSync(join(root, 'supabase/instances', name), 'utf8');
@@ -12,10 +12,7 @@ const [setup, catalogue, scan] = [read('clearstream.sql'), read('clearstream-cat
 
 const db = await newSupabaseDb();
 try { await runMigrations(db, root); } catch (e) { console.error(e.message); process.exit(1); }
-await db.exec('alter table public.user_roles disable trigger user; delete from auth.users; alter table public.user_roles enable trigger user;');
-await db.exec(`create schema supabase_migrations;
-  create table supabase_migrations.schema_migrations (version text primary key, name text, statements text[]);
-  insert into supabase_migrations.schema_migrations values ('20261030210558', 'auth_and_roles', array['-- Consulting']);`);
+await asNewInstanceProject(db);
 await db.exec(setup);
 // The seeded rows stand in for the live rows the file was generated from; the migrations' seed holds L7.. as they were.
 const results = [];

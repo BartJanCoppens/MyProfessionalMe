@@ -11,14 +11,18 @@ export type CatalogueSqlInput = {
 // Learner and creator data that points at a learning or a bundle without being copied; any row means the copy is refused (nothing is cascaded).
 const GUARDED_TABLES = ['contributions', 'learner_learnings', 'learning_decisions', 'game_runs', 'avatar_runs', 'course_reflections', 'trajectory_plans'];
 const TAG = '$cc$';
-const quote = (text: string) => "'" + text.replace(/'/g, "''") + "'";
+export const quote = (text: string) => "'" + text.replace(/'/g, "''") + "'";
 const idList = (rows: CatalogueRow[]) => rows.map((r) => quote(r.id)).join(', ');
 
 function upsert(table: 'learnings' | 'knowledge_bundles', rows: CatalogueRow[]): string {
-  const prepared = rows.map((row) => {
+  return upsertRows(table, rows.map((row) => {
     if (row.business_line !== null) throw new Error(table + ' ' + row.id + ' has a business_line; the copy only takes rows for every line');
     return { ...row, created_by: null };
-  });
+  }));
+}
+
+// Rows written from their JSON (every column of the table, as given); an unchanged row is left alone. Shared with tcmSql.ts.
+export function upsertRows(table: 'learnings' | 'knowledge_bundles', prepared: CatalogueRow[]): string {
   const json = JSON.stringify(prepared);
   if (json.includes(TAG)) throw new Error('a row contains ' + TAG + ', the quoting of the generated SQL');
   const set = Object.keys(prepared[0]).filter((c) => c !== 'id').map((c) => c + ' = excluded.' + c).join(', ');
@@ -26,8 +30,9 @@ function upsert(table: 'learnings' | 'knowledge_bundles', rows: CatalogueRow[]):
   return `insert into public.${table} select * from jsonb_populate_recordset(null::public.${table}, ${TAG}${json}${TAG}::jsonb)\n  on conflict (id) do update set ${set}\n  where (public.${table}.*) is distinct from (excluded.*);`;
 }
 
-function lastNumber(sequence: string, table: string, prefix: string, floor: number): string {
-  return `select setval('public.${sequence}', greatest((select max(substring(id from 2)::int) from public.${table} where id ~ '^${prefix}[0-9]+$'), ${floor}));`;
+// bigint: the Knowledge screen names a new bundle 'B' + a millisecond timestamp, beyond int.
+export function lastNumber(sequence: string, table: string, prefix: string, floor: number): string {
+  return `select setval('public.${sequence}', greatest((select max(substring(id from 2)::bigint) from public.${table} where id ~ '^${prefix}[0-9]+$'), ${floor}));`;
 }
 
 export function buildCatalogueSql({ learnings, bundles, line, stageByLevel }: CatalogueSqlInput): string {

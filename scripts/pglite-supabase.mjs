@@ -90,3 +90,11 @@ export async function runMigrations(db, root, { from = '', until = '999999999999
 export async function addRealUsers(db) {
   await db.exec(REAL_USERS);
 }
+
+// A new instance project (Phase C checks): no accounts yet, and the CLI's migration history with a statement that names the first company.
+export async function asNewInstanceProject(db) {
+  await db.exec('alter table public.user_roles disable trigger user; delete from auth.users; alter table public.user_roles enable trigger user;');
+  await db.exec(`create schema supabase_migrations;
+  create table supabase_migrations.schema_migrations (version text primary key, name text, statements text[]);
+  insert into supabase_migrations.schema_migrations values ('20261030210558', 'auth_and_roles', array['-- Consulting']);`);
+}
