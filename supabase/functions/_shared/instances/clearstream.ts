@@ -51,6 +51,8 @@ const instance: Instance = {
   },
   brand: CLEARSTREAM_BRAND,
   // Barlow is an open font (SIL OFL) that stands in for Clearstream's licensed DIN Pro; it loads from Google Fonts by URL and no font file is kept here.
+  // Owner-supplied artwork (permission confirmed 14 Dec 2026), unmodified.
+  logo: { src: '/instances/clearstream/clearstream-dbg.png', alt: 'Clearstream, Deutsche Börse Group' },
   font: { family: "'Barlow', 'Helvetica Neue', Arial, sans-serif", href: 'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap' },
   // Clearstream's cards and images round at 15 px and its small controls at about 10 px.
   radius: { md: '10px', lg: '15px' },

@@ -41,6 +41,7 @@ const instance: Instance = {
     copilotExample: '“Energy & utilities seniors” or “people with a people-leader ambition”',
   },
   brand: DEFAULT_BRAND,
+  logo: null,
   font: { family: "'IBM Plex Sans', system-ui, sans-serif", href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap' },
 };
 

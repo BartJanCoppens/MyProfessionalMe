@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { INSTANCE } from './instance';
-import { BrandMark, Button, LinkButton, NavGroupHeader, NavItem, StatusChip, Tag, Toast } from './ds';
+import { BrandLockup, Button, LinkButton, NavGroupHeader, NavItem, StatusChip, Tag, Toast } from './ds';
 import { readConfig } from './config';
 import { allowedScreen, initState, Logic } from './model';
 import type { AppState } from './types';
@@ -193,12 +193,8 @@ const roleLabel = ({ access }: Auth) =>
 function Sidebar({ vm, auth, teamOverdue, canPick, onPick, onBackToMe }: { vm: VM; auth: Auth; teamOverdue: number; canPick: boolean; onPick: () => void; onBackToMe: () => void }) {
   return (
     <aside style={{ width: 248, flex: 'none', background: '#171a16', color: '#c9cec5', display: 'flex', flexDirection: 'column', position: 'sticky', top: 0, height: '100vh', overflow: 'hidden' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '20px 20px 14px', flex: 'none' }}>
-        <BrandMark />
-        <div>
-          <div style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.1, color: '#fff' }}>{INSTANCE.appName}</div>
-          <div style={{ fontSize: 11, color: '#858c82', letterSpacing: '.04em', textTransform: 'uppercase' }}>{INSTANCE.tagline}</div>
-        </div>
+      <div style={{ padding: '20px 20px 14px', flex: 'none' }}>
+        <BrandLockup logo={INSTANCE.logo} logoHeight={24} appName={INSTANCE.appName} tagline={INSTANCE.tagline} nameColor="#fff" taglineColor="#858c82" />
       </div>
       {/* Only the middle scrolls: the brand above and who you are (and who is signed in) below stay in place. */}
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingBottom: 12 }}>

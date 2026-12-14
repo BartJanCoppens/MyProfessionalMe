@@ -282,6 +282,25 @@ export function BrandMark({ size = 28, style }: { size?: number; style?: CSSProp
   );
 }
 
+// The brand block of the sidebar and sign-in: the company logo above the app name, or the brand mark beside it.
+// Logo rules (none supplied by the company): clear space of at least its lowercase height (about 0.3 of its height), never under 20 px high, aspect ratio kept.
+export function BrandLockup({ logo, logoHeight, appName, tagline, nameColor, taglineColor }: { logo: { src: string; alt: string } | null; logoHeight: number; appName: string; tagline: string; nameColor?: string; taglineColor: string }) {
+  const height = Math.max(20, logoHeight);
+  const text = (
+    <div>
+      <div style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.1, color: nameColor }}>{appName}</div>
+      <div style={{ fontSize: 11, color: taglineColor, letterSpacing: '.04em', textTransform: 'uppercase' }}>{tagline}</div>
+    </div>
+  );
+  if (!logo) return <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><BrandMark />{text}</div>;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10 }}>
+      <img src={logo.src} alt={logo.alt} style={{ height, width: 'auto', maxWidth: '100%', margin: Math.ceil(height * 0.3) + 'px 0', display: 'block' }} />
+      {text}
+    </div>
+  );
+}
+
 export function Eyebrow({ children, tone = 'secondary', wide = false, size = 12, style }: { children?: ReactNode; tone?: 'secondary' | 'muted' | 'green'; wide?: boolean; size?: number; style?: CSSProperties }) {
   const color = tone === 'muted' ? 'var(--tc-ink-5)' : tone === 'green' ? 'var(--tc-green-mid)' : 'var(--tc-ink-3)';
   return <div style={{ fontSize: size, fontWeight: 600, color, textTransform: 'uppercase', letterSpacing: wide ? '.05em' : '.04em', whiteSpace: 'nowrap', ...style }}>{children}</div>;

@@ -611,3 +611,6 @@ The plan's Phase A decisions, recorded here. The conversion itself is in the Tas
 
 ## Clearstream instance: palette (Task D.1, 14 Dec 2026)
 - **Accessibility outranks the site's cyan.** *What:* Clearstream's button hover is `#1d4a85`, not the site's cyan `#00a5c0` (white on it is 2.94:1); the cyan is kept only as `shellMark` for the readiness bar and active nav border on the dark shell (`#245ca6` is about 2.8:1 there, below 3:1). *Why:* WCAG AA (4.5:1 text, 3:1 marks), tested for every instance in `src/logic/contrast.test.ts`. *Alternative:* the cyan hover as briefed, rejected on contrast.
+
+## Clearstream instance: logo (Task D.2, 14 Dec 2026)
+- **Logo permission confirmed by the owner on 14 Dec 2026; artwork unmodified (`public/instances/clearstream/clearstream-dbg.png`). No Clearstream usage rules or white-on-dark version were supplied, so the rule used is: clear space of at least the lowercase height (0.3 of the logo height), never under 20 px high, aspect ratio kept.** The grey and teal read on the dark shell (at least 3:1, tested). A build drops the other instances' `public/instances/<id>/` files (vite.config.ts), so the default build does not hold the image. *Alternative:* none; replace the artwork if Clearstream supplies a white-on-dark version.
