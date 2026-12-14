@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:scan": "node --experimental-strip-types --no-warnings scripts/bundle-scan.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
